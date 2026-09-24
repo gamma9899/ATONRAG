@@ -1,0 +1,12 @@
+[project]
+name = "doc-insight-agent"
+version = "0.1.0"
+description = "SIGA-RAG core insight engine — 6-stage pipeline (plan→extract→derive→synthesize→check)"
+requires-python = ">=3.11"
+dependencies = [
+    "shared-doc-kit",
+    "doc-normalize-tool",
+    "doc-read-tool",
+    "pyyaml>=6.0",
+    "openai>=1.30",
+]

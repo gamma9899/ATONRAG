@@ -1,0 +1,201 @@
+# DemoCorp Pipeline Definition — §16.7 Scenarios #1–#3
+params_hint:
+  time_scope: "2099Q9"
+  entity: "DemoCorp"
+
+objective: "{time_scope} {entity} 실적 분석 및 인사이트 도출"
+entity: "DemoCorp"
+foreign_entities:
+  - "PeerAlpha"
+  - "PeerBeta"
+
+phases:
+  - id: authoritative
+    name: "공식 실적 수집"
+    required: true
+  - id: third_party_collect
+    name: "제3자 예상치 수집"
+    required: false
+  - id: aggregate
+    name: "지표 종합 및 분석"
+    required: true
+
+quality:
+  min_cell_rate: 0.8
+  min_confirmed_slots: 2
+
+scenarios:
+  - id: scenario_post_summary
+    question: "2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)"
+    keywords:
+      - "실적"
+      - "요약"
+      - "공식"
+      - "전체"
+    params:
+      time_scope: "2099Q9"
+      materialization_phase: post
+      segment_focus: false
+    outline_ids:
+      - sec_conclusion
+      - sec_authoritative
+      - sec_authoritative_bridge
+      - sec_third_party_agg
+      - sec_highlights
+      - sec_strategy
+
+  - id: scenario_post_segment_summary
+    question: "2099Q9 부문별 실적 요약 (공식 반영 후)"
+    keywords:
+      - "부문"
+      - "세그먼트"
+      - "사업부"
+    params:
+      time_scope: "2099Q9"
+      materialization_phase: post
+      segment_focus: true
+    outline_ids:
+      - sec_conclusion
+      - sec_authoritative
+      - sec_authoritative_bridge
+      - sec_highlights
+
+  - id: scenario_pre_release_estimate
+    question: "2099Q9 예상 실적 (공식 발표 전)"
+    keywords:
+      - "예상"
+      - "전망"
+      - "컨센서스"
+      - "프리뷰"
+    params:
+      time_scope: "2099Q9"
+      materialization_phase: preview
+      segment_focus: false
+    outline_ids:
+      - sec_conclusion
+      - sec_third_party_agg
+      - sec_third_party_bridge
+      - sec_highlights
+
+outline:
+  - id: sec_conclusion
+    title: "핵심 결론"
+    form: text
+    why: "실적 총평 및 주요 지표 요약"
+
+  - id: sec_authoritative
+    title: "공식 확정 실적"
+    form: table
+    columns:
+      - "항목"
+      - "2099Q9"
+      - "2099Q8"
+      - "QoQ"
+    column_roles:
+      - label
+      - value
+      - prev
+      - qoq_pct
+
+  - id: sec_authoritative_bridge
+    title: "실적 상세 해석"
+    form: text
+    bridge: true
+    bridge_after: sec_authoritative
+
+  - id: sec_third_party_agg
+    title: "시장 예상치 비교"
+    form: table
+    columns:
+      - "항목"
+      - "시장예상"
+      - "공식실적"
+      - "달성률"
+
+  - id: sec_third_party_bridge
+    title: "예상치 차이 분석"
+    form: text
+    bridge: true
+    bridge_after: sec_third_party_agg
+
+  - id: sec_highlights
+    title: "경영진 코멘터리 및 하이라이트"
+    form: text
+
+  - id: sec_strategy
+    title: "향후 전략 및 가이던스"
+    form: text
+
+slots:
+  - id: slot_authoritative_total
+    kind: structured
+    name: "총매출"
+    synonyms:
+      - "매출액"
+      - "매출"
+      - "revenue"
+      - "sales"
+    unit: "억원"
+    section_id: sec_authoritative
+    phase_id: authoritative
+    collect_tags:
+      - authoritative_structured
+    in_table: true
+    fixed: true
+    required: true
+
+  - id: slot_authoritative_profit
+    kind: structured
+    name: "영업이익"
+    synonyms:
+      - "영업익"
+      - "operating profit"
+      - "OP"
+    unit: "억원"
+    section_id: sec_authoritative
+    phase_id: authoritative
+    collect_tags:
+      - authoritative_structured
+    in_table: true
+    fixed: true
+    required: true
+
+  - id: slot_third_party_metric
+    kind: structured
+    name: "예상매출"
+    synonyms:
+      - "컨센서스"
+      - "consensus"
+      - "preview revenue"
+    unit: "억원"
+    section_id: sec_third_party_agg
+    phase_id: third_party_collect
+    collect_tags:
+      - third_party_preview
+    in_table: true
+    required: false
+
+  - id: slot_narrative_highlight
+    kind: unstructured
+    name: "주요 하이라이트"
+    synonyms:
+      - "핵심 성과"
+      - "사업 성과"
+      - "주요 성과"
+    section_id: sec_highlights
+    collect_tags:
+      - transcript
+      - narrative_only
+    required: false
+
+methods:
+  - id: m_qoq
+    kind: compute
+    op: qoq_pct
+    args: {}
+
+derive: []
+
+golden_cells:
+  slot_authoritative_total: "1,234"
+  slot_authoritative_profit: "456"

@@ -1,0 +1,6 @@
+[project]
+name = "parse-harness"
+version = "0.1.0"
+description = "SIGA-RAG parse harness — PDF split parse, chart router (Phase C)"
+requires-python = ">=3.11"
+dependencies = ["shared-doc-kit"]

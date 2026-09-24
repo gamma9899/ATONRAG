@@ -1,0 +1,6 @@
+[project]
+name = "siga-chat"
+version = "0.1.0"
+description = "SIGA-RAG Chat application — LangGraph + SSE API (Phase E)"
+requires-python = ">=3.11"
+dependencies = []

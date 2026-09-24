@@ -1,0 +1,9 @@
+[project]
+name = "doc-normalize-tool"
+version = "0.1.0"
+description = "SIGA-RAG document normalize tool — cache-first PDF/xlsx/html → blocks + grids"
+requires-python = ">=3.11"
+dependencies = [
+    "shared-doc-kit",
+    "pypdf>=4.0",
+]

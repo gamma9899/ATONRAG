@@ -1,0 +1,9 @@
+[project]
+name = "doc-read-tool"
+version = "0.1.0"
+description = "SIGA-RAG document read tool — insight working memory"
+requires-python = ">=3.11"
+dependencies = [
+    "shared-doc-kit",
+    "doc-normalize-tool",
+]

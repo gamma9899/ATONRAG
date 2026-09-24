@@ -1,0 +1,6 @@
+[project]
+name = "doc-index-tool"
+version = "0.1.0"
+description = "SIGA-RAG document index tool — L2 search (Phase B)"
+requires-python = ">=3.11"
+dependencies = ["shared-doc-kit"]

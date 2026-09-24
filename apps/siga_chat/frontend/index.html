@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGA-RAG Enterprise Intelligence Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-badge">SIGA-RAG</div>
+        <h1>Structured Insight Intelligence</h1>
+      </div>
+      <div class="header-controls">
+        <label for="agent-select">에이전트 선택:</label>
+        <select id="agent-select" class="select-input">
+          <option value="demo_corp">DemoCorp Financial Analyst</option>
+        </select>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="backend-status">Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Chat Transcript Area -->
+      <section class="chat-section">
+        <div id="messages-container" class="messages-container">
+          <div class="welcome-card">
+            <h2>NEW SIGA-RAG 에이전트 시스템에 오신 것을 환영합니다</h2>
+            <p>비정형/정형 문서를 구조화된 인사이트로 분석하며, 결정론적 L1 코어 루프와 L2/L3 보조 검색을 제공합니다.</p>
+            <div class="quick-prompts">
+              <span class="prompt-chip" data-prompt="2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)">2099Q9 전체 실적 요약</span>
+              <span class="prompt-chip" data-prompt="2099Q9 부문별 실적 요약 (공식 반영 후)">2099Q9 부문별 실적</span>
+              <span class="prompt-chip" data-prompt="2099Q9 예상 실적 (공식 발표 전)">2099Q9 예상 실적 비교</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Timeline Tracker (§6.4) -->
+        <div id="timeline-tracker" class="timeline-tracker hidden">
+          <div class="timeline-header">
+            <span class="timeline-title">파이프라인 실행 스테이지:</span>
+            <span id="current-stage-badge" class="stage-badge">accepted</span>
+          </div>
+          <div class="stages-progress">
+            <div class="stage-step" data-stage="accepted"><span class="step-dot"></span><span class="step-label">접수</span></div>
+            <div class="stage-step" data-stage="prepare"><span class="step-dot"></span><span class="step-label">준비</span></div>
+            <div class="stage-step" data-stage="plan"><span class="step-dot"></span><span class="step-label">계획</span></div>
+            <div class="stage-step" data-stage="extract"><span class="step-dot"></span><span class="step-label">추출</span></div>
+            <div class="stage-step" data-stage="derive"><span class="step-dot"></span><span class="step-label">계산</span></div>
+            <div class="stage-step" data-stage="synthesize"><span class="step-dot"></span><span class="step-label">합성</span></div>
+            <div class="stage-step" data-stage="check"><span class="step-dot"></span><span class="step-label">검증</span></div>
+            <div class="stage-step" data-stage="done"><span class="step-dot"></span><span class="step-label">완료</span></div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <form id="chat-form" class="chat-form">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="query-input"
+              class="query-input"
+              placeholder="분석할 질문을 입력하세요 (예: 2099Q9 전체 실적을 요약해줘)..."
+              autocomplete="off"
+            />
+            <button type="submit" id="send-button" class="send-button">
+              <span>전송</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Sidebar: Scorecard & Audit Details -->
+      <aside class="audit-sidebar">
+        <div class="sidebar-card">
+          <h3>품질 검증 스코어카드 (§19.5)</h3>
+          <div id="scorecard-content" class="scorecard-content">
+            <p class="empty-hint">분석 쿼리가 실행되면 검증 결과와 셀 확정률이 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>경고 및 검증 로그</h3>
+          <div id="warnings-content" class="warnings-content">
+            <p class="empty-hint">경고 없음</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

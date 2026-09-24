@@ -1,0 +1,26 @@
+{
+  "agent_id": "demo_corp",
+  "files": [
+    {
+      "rel_path": "authoritative/demo_authoritative.pdf",
+      "local_path": "/Users/aa/sigar/eval/fixtures/demo_authoritative.pdf",
+      "tags": [
+        "authoritative_structured"
+      ]
+    },
+    {
+      "rel_path": "previews/demo_preview.csv",
+      "local_path": "/Users/aa/sigar/eval/fixtures/demo_preview.csv",
+      "tags": [
+        "third_party_preview"
+      ]
+    },
+    {
+      "rel_path": "transcripts/demo_transcript.txt",
+      "local_path": "/Users/aa/sigar/eval/fixtures/demo_transcript.txt",
+      "tags": [
+        "transcript"
+      ]
+    }
+  ]
+}
