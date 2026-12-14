@@ -100,3 +100,24 @@ def test_agentic_single_hop_and_multi_hop_neovolt(tmp_path: Path, monkeypatch) -
     assert "울산2공장" in res_multi["final_answer"]
     assert "18" in res_multi["final_answer"]
     assert "2026_1Q_경영실적_최종본_v3.pptx" in res_multi["final_answer"]
+
+
+def test_tabular_query_tool_multi_entity_comparison(tmp_path: Path) -> None:
+    from doc_insight_agent.agentic.tools import TabularQueryTool
+
+    files = generate_neovolt_fixtures(tmp_path / "neovolt")
+    tool = TabularQueryTool()
+    res = tool.run(
+        table_meta={
+            "node_id": "A-TBL-01",
+            "table_name": "production_lines",
+            "source_doc": "2026_월별_생산라인_실적.csv",
+            "query_ref": f"csv://{files['csv']}",
+        },
+        context_terms=["울산1공장", "울산2공장", "청주공장"],
+    )
+    assert res["matched_rows"] == 120
+    assert res["applied_filter"] == {"plant": ["울산1공장", "울산2공장", "청주공장"]}
+    assert res["breakdown_by_filter"]["울산1공장"]["2026Q1"]["avg_yield_pct"] == 94.0
+    assert res["breakdown_by_filter"]["울산2공장"]["2026Q1"]["avg_yield_pct"] == 84.5
+    assert res["breakdown_by_filter"]["청주공장"]["2026Q1"]["avg_yield_pct"] == 93.2

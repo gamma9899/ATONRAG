@@ -106,14 +106,26 @@ def _synthesize_deterministic_answer(
                 f"- **{tr.get('table_name')}** (`{tr.get('source_doc')}`, "
                 f"총 {tr.get('total_rows')}행 중 {tr.get('matched_rows')}행 조회{flt_txt})"
             )
-            groups = tr.get("groups") or {}
-            if groups:
-                recent_keys = sorted(groups.keys())[-2:]
-                summary_parts = []
-                for gk in recent_keys:
-                    metrics_str = ", ".join(f"{k}={v}" for k, v in groups[gk].items() if k != "count")
-                    summary_parts.append(f"{gk}({metrics_str})")
-                lines.append(f"  - 기간별 집계: {' → '.join(summary_parts)}")
+            breakdown = tr.get("breakdown_by_filter") or {}
+            if breakdown:
+                for entity_val, entity_groups in breakdown.items():
+                    recent_keys = sorted(entity_groups.keys())[-2:]
+                    summary_parts = []
+                    for gk in recent_keys:
+                        metrics_str = ", ".join(
+                            f"{k}={v}" for k, v in entity_groups[gk].items() if k != "count"
+                        )
+                        summary_parts.append(f"{gk}({metrics_str})")
+                    lines.append(f"  - **{entity_val}**: {' → '.join(summary_parts)}")
+            else:
+                groups = tr.get("groups") or {}
+                if groups:
+                    recent_keys = sorted(groups.keys())[-2:]
+                    summary_parts = []
+                    for gk in recent_keys:
+                        metrics_str = ", ".join(f"{k}={v}" for k, v in groups[gk].items() if k != "count")
+                        summary_parts.append(f"{gk}({metrics_str})")
+                    lines.append(f"  - 기간별 집계: {' → '.join(summary_parts)}")
         lines.append("")
 
     return "\n".join(lines).strip()

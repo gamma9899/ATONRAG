@@ -195,31 +195,37 @@ class TabularQueryTool:
                 "applied_filter": None,
             }
 
-        # Automatically detect matching categorical filter values from context terms
+        # Automatically detect matching categorical filter value(s) from context terms
         ctx_text = " ".join(context_terms or []).lower()
         ctx_tokens = set(_tokenize(ctx_text))
         filter_col: str | None = None
-        filter_val: str | None = None
+        matched_vals: list[str] = []
 
         for col in headers:
             distinct_vals = {str(r.get(col, "")).strip() for r in rows[:200] if r.get(col) is not None}
             # Consider categorical string columns with reasonable cardinality
             if 1 < len(distinct_vals) <= 30:
-                for val in sorted(distinct_vals, key=len, reverse=True):
-                    if len(val) >= 2 and (val.lower() in ctx_text or val.lower() in ctx_tokens):
-                        # Only filter when it isn't purely numeric
-                        if not re.match(r"^\d+(?:\.\d+)?$", val):
-                            filter_col = col
-                            filter_val = val
-                            break
-            if filter_col:
-                break
+                hits = [
+                    val
+                    for val in sorted(distinct_vals)
+                    if len(val) >= 2
+                    and not re.match(r"^\d+(?:\.\d+)?$", val)
+                    and (val.lower() in ctx_text or val.lower() in ctx_tokens)
+                ]
+                if hits:
+                    filter_col = col
+                    matched_vals = hits
+                    break
 
-        filtered_rows = (
-            [r for r in rows if str(r.get(filter_col, "")).strip() == filter_val]
-            if filter_col and filter_val
-            else rows
-        )
+        if filter_col and matched_vals:
+            matched_set = set(matched_vals)
+            filtered_rows = [r for r in rows if str(r.get(filter_col, "")).strip() in matched_set]
+            applied_filter: dict[str, Any] | None = (
+                {filter_col: matched_vals[0]} if len(matched_vals) == 1 else {filter_col: matched_vals}
+            )
+        else:
+            filtered_rows = rows
+            applied_filter = None
 
         # Group by period/year-prefix or explicit column for deterministic trend comparison
         gb_col = group_by
@@ -244,46 +250,69 @@ class TabularQueryTool:
             if sample_vals and parsed_ok >= max(1, len(sample_vals) // 2):
                 numeric_cols.append(col)
 
-        groups: dict[str, dict[str, float]] = {}
-        if gb_col:
-            buckets: dict[str, list[dict[str, Any]]] = {}
-            for r in filtered_rows:
-                raw_g = str(r.get(gb_col, "")).strip()
-                # Collapse YYYY-MM into YYYY-QN when applicable for clean quarterly comparison
-                m_ym = re.match(r"^(\d{4})-(\d{2})$", raw_g)
-                if m_ym:
-                    q_num = (int(m_ym.group(2)) - 1) // 3 + 1
-                    g_key = f"{m_ym.group(1)}Q{q_num}"
-                else:
-                    g_key = raw_g or "ALL"
-                buckets.setdefault(g_key, []).append(r)
-
-            for g_key in sorted(buckets.keys()):
-                b_rows = buckets[g_key]
-                agg: dict[str, float] = {"count": float(len(b_rows))}
-                for nc in numeric_cols:
-                    vals = []
-                    for br in b_rows:
-                        try:
-                            vals.append(float(str(br[nc]).replace(",", "")))
-                        except (ValueError, TypeError, KeyError):
-                            pass
-                    if vals:
-                        mean_val = OPS["mean"](vals, {})
-                        if mean_val is not None:
-                            agg[f"avg_{nc}"] = round(mean_val, 2)
-                groups[g_key] = agg
+        groups = self._aggregate_period_groups(filtered_rows, gb_col, numeric_cols)
+        breakdown_by_filter: dict[str, dict[str, dict[str, float]]] | None = None
+        if filter_col and len(matched_vals) >= 2:
+            breakdown_by_filter = {
+                val: self._aggregate_period_groups(
+                    [r for r in filtered_rows if str(r.get(filter_col, "")).strip() == val],
+                    gb_col,
+                    numeric_cols,
+                )
+                for val in matched_vals
+            }
 
         return {
             "node_id": table_meta.get("node_id"),
             "table_name": table_meta.get("table_name"),
             "source_doc": table_meta.get("source_doc"),
             "query_ref": query_ref,
-            "applied_filter": {filter_col: filter_val} if filter_col else None,
+            "applied_filter": applied_filter,
             "matched_rows": len(filtered_rows),
             "total_rows": len(rows),
             "groups": groups,
+            "breakdown_by_filter": breakdown_by_filter,
         }
+
+    def _aggregate_period_groups(
+        self,
+        target_rows: list[dict[str, Any]],
+        gb_col: str | None,
+        numeric_cols: list[str],
+    ) -> dict[str, dict[str, float]]:
+        """Aggregate numeric columns by period/group column using deterministic OPS.mean."""
+        groups: dict[str, dict[str, float]] = {}
+        if not gb_col:
+            return groups
+
+        buckets: dict[str, list[dict[str, Any]]] = {}
+        for r in target_rows:
+            raw_g = str(r.get(gb_col, "")).strip()
+            # Collapse YYYY-MM into YYYY-QN when applicable for clean quarterly comparison
+            m_ym = re.match(r"^(\d{4})-(\d{2})$", raw_g)
+            if m_ym:
+                q_num = (int(m_ym.group(2)) - 1) // 3 + 1
+                g_key = f"{m_ym.group(1)}Q{q_num}"
+            else:
+                g_key = raw_g or "ALL"
+            buckets.setdefault(g_key, []).append(r)
+
+        for g_key in sorted(buckets.keys()):
+            b_rows = buckets[g_key]
+            agg: dict[str, float] = {"count": float(len(b_rows))}
+            for nc in numeric_cols:
+                vals = []
+                for br in b_rows:
+                    try:
+                        vals.append(float(str(br[nc]).replace(",", "")))
+                    except (ValueError, TypeError, KeyError):
+                        pass
+                if vals:
+                    mean_val = OPS["mean"](vals, {})
+                    if mean_val is not None:
+                        agg[f"avg_{nc}"] = round(mean_val, 2)
+            groups[g_key] = agg
+        return groups
 
 
 class CrossCheckTool:

@@ -314,6 +314,43 @@
     .sse-line.ev-cc { border-left-color: var(--green); }
     .sse-tag { font-weight: 700; margin-right: 6px; }
 
+    /* Batch Stage Skeleton Canvas */
+    .batch-stage-canvas {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .bstage-card {
+      background: #0b111e; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 10px; padding: 14px 16px; animation: fadeCard 0.25s ease-out;
+    }
+    .bstage-card.st-ab { border-left-color: var(--green); }
+    .bstage-card.st-ont { border-left-color: var(--purple); }
+    .bstage-card.st-treg { border-left-color: var(--amber); }
+    .bstage-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: var(--text);
+    }
+    .bstage-badge {
+      font-family: var(--mono); font-size: 0.72rem; padding: 2px 9px; border-radius: 999px;
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--blue);
+    }
+    .bstage-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 820px) { .bstage-two-col { grid-template-columns: 1fr; } }
+    .bstage-code {
+      background: #060911; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-family: var(--mono); font-size: 0.75rem; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-word; line-height: 1.5;
+    }
+    .exec-report-block.exec-flash {
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.65), 0 10px 28px rgba(16, 185, 129, 0.16);
+      border-color: var(--green);
+      transition: all 0.25s ease;
+    }
+    @keyframes fadeCard {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Architecture cards */
     .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     @media (max-width: 960px) { .arch-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -451,6 +488,19 @@
             </div>
             <div id="batch-treg-cards" class="tool-registry-grid"></div>
             <div id="batch-summary-cells" class="score-grid"></div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Visual Batch Transformation Skeleton Viewer -->
+        <div class="batch-stage-canvas">
+          <div class="panel-title">
+            <span>🔬 단계별 배치 변환 뼈대 뷰어 (원천 9파일 → A/B 1차 가공 JSON+exp/RAG → 2차 온톨로지 · Tool Registry)</span>
+            <span id="batch-canvas-badge" style="font-size:0.75rem; color:var(--muted);">단계별 구조 시각화 대기 중</span>
+          </div>
+          <div id="batch-stage-cards" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:0.86rem; color:var(--muted); padding:8px 4px;">
+              상단 <strong>▶ 배치 파이프라인 단계별 실행</strong> 버튼을 클릭하면, 원천 파일이 A 경로(JSON+<code>exp</code>)·B 경로(RAG+<code>linked_a_nodes</code>)·경량 온톨로지(<code>supersedes</code>)·Batch Tool Registry로 변환되는 실제 데이터 뼈대가 단계별로 펼쳐집니다.
+            </div>
           </div>
         </div>
 
@@ -892,43 +942,160 @@
       });
     }
 
+    function appendBatchStageCard(cls, badge, title, bodyHtml) {
+      const box = document.getElementById("batch-stage-cards");
+      const card = document.createElement("div");
+      card.className = `bstage-card ${cls}`;
+      card.innerHTML = `<div class="bstage-head"><span>${title}</span><span class="bstage-badge">${escapeHtml(badge)}</span></div>${bodyHtml}`;
+      box.appendChild(card);
+    }
+
     document.getElementById("run-batch-btn").addEventListener("click", async () => {
       const myId = ++activeBatchRun;
       const done = new Set();
       const bs = BUNDLE.batch_summary || {};
+      const facts = BUNDLE.a_facts || [];
+      const tables = BUNDLE.a_tables || [];
+      const chunks = BUNDLE.b_chunks || [];
+      const edges = (BUNDLE.ontology && BUNDLE.ontology.edges) || [];
+      const nodeMap = Object.fromEntries(((BUNDLE.ontology && BUNDLE.ontology.nodes) || []).map(n => [n.node_id, n]));
+      const supEdges = edges.filter(e => e.relation === "supersedes");
+
       document.getElementById("batch-console").innerHTML = "";
+      document.getElementById("batch-stage-cards").innerHTML = "";
       document.getElementById("batch-status-badge").textContent = "Ingesting...";
+      document.getElementById("batch-canvas-badge").textContent = "변환 뼈대 생성 중...";
       renderBatchToolRegistry([]);
 
+      // Stage 0: Raw Pool
       setBatchStage("raw", done);
       appendBatchLog("ev-ont", "Stage 0: 원천 스캔", "네오볼트 파편화 원천 Pool 9개 파일 감지 (pptx×2, xlsx×2, docx×2, pdf, csv, sqlite) + 불완전 골든셋 4건");
-      await sleepMs(260); if (myId !== activeBatchRun) return;
+      appendBatchStageCard(
+        "",
+        "STAGE 0 · RAW POOL",
+        "0. 파편화된 현업 원천 데이터 Pool 스캔 (총 9파일 + 불완전 골든셋 4건)",
+        `<div class="bstage-two-col">
+          <div class="bstage-code">[보고서 형식 Pool (표+서술 혼재 · 5종)]
+• 2026_1Q_경영실적_최종본_v3.pptx (확정 v3)
+• 2026_1Q_경영실적_초안_v1.pptx (구버전 초안)
+• 202604_배터리원가_이슈보고서.pdf
+• 202604_배터리원가_분석노트.docx
+• 2026_2Q_경영전략_및_수주전망_회의록.docx</div>
+          <div class="bstage-code">[테이블/DB &amp; 골든셋 Pool (4종 + 1종)]
+• 2026_사업부별_매출집계_임시.xlsx (잠정 · OP 누락)
+• 2026_글로벌_수주파이프라인_트래커.xlsx (수주 3건)
+• 2026_월별_생산라인_실적.csv / _rdb.sqlite (120행)
+• neovolt_golden_set.json (질문만 있는 불완전 항목 포함)</div>
+        </div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("raw");
 
+      // Stage 1: Format-agnostic Routing
       setBatchStage("route", done);
       appendBatchLog("ev-kw", "Stage 1: 형식 무관 파싱", "확장자 무관 전수 OOXML/PDF/CSV/SQLite 파싱 → 표·수치 Queue vs 비정형 서술 Queue vs >50행 대용량 Queue 분리");
-      await sleepMs(260); if (myId !== activeBatchRun) return;
+      appendBatchStageCard(
+        "",
+        "STAGE 1 · DUAL ROUTER",
+        "1. 확장자 무관 파싱 &amp; 정형 / 비정형 Queue 분리 (동일 source_doc 공통키 보존)",
+        `<div class="bstage-code">예시: [2026_1Q_경영실적_최종본_v3.pptx] ──▶ OOXML 파서 (표·문단 동시 분해)
+  ├──▶ [정형 Queue (A)]   slide_1 표(매출 4,250억 / OP 340억 / 순이익 255억) ──▶ source_doc 보존
+  └──▶ [비정형 Queue (B)] slide_2 경영진 코멘트 서술 문단 ─────────────────▶ source_doc 보존
+
+예시: [2026_월별_생산라인_실적.csv (120행)] ──▶ Row Threshold(&gt;50행) 감지
+  └──▶ [대용량 Table Queue (A-Meta)] 원천 전체를 JSON화하지 않고 스키마·query_ref 메타만 분리 등록</div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("route");
 
+      // Stage 2A/2B: Primary Processing
       setBatchStage("track_ab", done);
-      const sampleExp = (BUNDLE.a_facts && BUNDLE.a_facts[0] && BUNDLE.a_facts[0].exp) || "";
+      const sampleFact = facts.find(f => f.status === "confirmed" && String(f.key).includes("영업이익")) || facts[0] || {};
+      const sampleTbl = tables[0] || {};
+      const sampleChunk = chunks.find(c => (c.linked_a_nodes || []).length > 0) || chunks[0] || {};
+      const sampleExp = sampleFact.exp || "";
       appendBatchLog("ev-ont", "Stage 2A (A경로)", `APathFact ${bs.a_facts_count}건 + APathTableMeta ${bs.a_tables_count}건 생성 · exp 예시: "${sampleExp.slice(0, 85)}..."`);
-      await sleepMs(240); if (myId !== activeBatchRun) return;
       appendBatchLog("ev-cc", "Stage 2B (B경로)", `BPathChunk ${bs.b_chunks_count}건 BM25+벡터 색인 및 동일 source_doc 기반 linked_a_nodes 교차 바인딩 완료`);
-      await sleepMs(240); if (myId !== activeBatchRun) return;
+      appendBatchStageCard(
+        "st-ab",
+        "STAGE 2A / 2B · DUAL-TRACK",
+        `2A/2B. 1차 가공 실제 JSON+exp 뼈대 (${bs.a_facts_count} A-Facts · ${bs.a_tables_count} Tables · ${bs.b_chunks_count} B-Chunks)`,
+        `<div class="bstage-two-col">
+          <div>
+            <div style="font-size:0.78rem; color:var(--blue); font-weight:700; margin-bottom:5px;">[A 경로 산출물] APathFact + exp &amp; APathTableMeta</div>
+            <div class="bstage-code">${escapeHtml(JSON.stringify({
+              node_id: sampleFact.node_id,
+              source_doc: sampleFact.source_doc,
+              key: sampleFact.key,
+              value: sampleFact.value,
+              as_of: sampleFact.as_of,
+              status: sampleFact.status,
+              exp: sampleFact.exp
+            }, null, 2))}
+--- 대용량 메타(APathTableMeta) ---
+node_id: ${escapeHtml(sampleTbl.node_id || "A-TBL-01")} | rows: ${sampleTbl.row_count || 120} | query_ref: ${escapeHtml(String(sampleTbl.query_ref || "").split("/").slice(-1)[0])}</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; color:var(--green); font-weight:700; margin-bottom:5px;">[B 경로 산출물] BPathChunk + linked_a_nodes 교차 바인딩</div>
+            <div class="bstage-code">${escapeHtml(JSON.stringify({
+              chunk_id: sampleChunk.chunk_id,
+              source_doc: sampleChunk.source_doc,
+              loc: sampleChunk.loc,
+              text: String(sampleChunk.text || "").slice(0, 120) + "...",
+              linked_a_nodes: sampleChunk.linked_a_nodes || []
+            }, null, 2))}</div>
+          </div>
+        </div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("track_ab");
 
+      // Stage 3: Lightweight Ontology & Supersedes
       setBatchStage("ontology", done);
       appendBatchLog("ev-kw", "Stage 3 (온톨로지 증강)", `exp 주도 개념·인과 엣지 구축 → 총 ${bs.nodes_count}노드 · ${bs.edges_count}엣지 생성 (3-Way 충돌 포함 ${bs.supersedes_count}개 supersedes 자동 판별)`);
-      await sleepMs(260); if (myId !== activeBatchRun) return;
+      const supLines = supEdges.slice(0, 4).map(e => {
+        const srcN = nodeMap[e.src] || {};
+        const dstN = nodeMap[e.dst] || {};
+        return `• [채택 ★] ${e.src} (${srcN.label || ""}) ──supersedes──▶ [배제 ✕] ${e.dst} (${dstN.label || ""})`;
+      }).join("\n");
+      appendBatchStageCard(
+        "st-ont",
+        "STAGE 3 · ONTOLOGY & SUPERSEDES",
+        `3. 2차 가공: exp 주도 경량 온톨로지 구축 (${bs.nodes_count}노드 · ${bs.edges_count}엣지 · ${bs.supersedes_count}건 supersedes)`,
+        `<div class="bstage-code">[자동 생성된 3-Way 버전 충돌 배제 엣지 실례 (OntologyStore 실제 데이터)]
+${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
+
+[관계망 확장 결과]
+• exp 텍스트 + 도메인 파생어 ──▶ Concept ↔ APathFact(has_metric) / Concept ↔ Concept(derived_from, caused_by)
+• 동일 source_doc 기반 ───────▶ APathFact ↔ BPathChunk(same_source_doc) 교차 연결
+• 불완전 골든셋 4건 ──────────▶ 경로 누락 항목은 안전 스킵, 유효 키워드만 golden_hint 가중치 부여</div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("ontology");
 
+      // Stage 4: Tool Registry
       setBatchStage("treg", done);
       renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"]);
       appendBatchLog("ev-hop", "Stage 4 (Tool Registry)", `데이터 소스별 전용 접근 도구 5종 자동 등록 완료 (120행 생산DB -> TabularQueryTool Read-Only 타겟 바인딩)`);
+      appendBatchStageCard(
+        "st-treg",
+        "STAGE 4 · TOOL REGISTRY",
+        "4. Batch Tool Registry 자동 등록 완료 — 런타임 동적 워크플로우 조립 준비 완료",
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:#cbd5e1;">
+          <div>
+            • 온톨로지(${bs.nodes_count}노드) → <code>OntologyExpandTool</code> · A 팩트(${bs.a_facts_count}건) → <code>APathFactTool</code> · B 청크(${bs.b_chunks_count}건) → <code>BPathRagTool</code><br>
+            • 120행 생산 DB(<code>${escapeHtml(sampleTbl.node_id || "A-TBL-01")}</code>) → <code>TabularQueryTool</code> · 수치 검증 룰 → <code>CrossCheckTool</code>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="jump-artifacts-inline">🔎 아래 75노드·445엣지·120행 실물 탐색하기 ↓</button>
+        </div>`
+      );
+      document.getElementById("jump-artifacts-inline").addEventListener("click", () => {
+        document.getElementById("artifact-explorer-anchor").scrollIntoView({ behavior: "smooth" });
+      });
       done.add("treg");
       setBatchStage("treg", done);
       document.getElementById("batch-status-badge").textContent = "Ingest Complete ✓";
+      document.getElementById("batch-canvas-badge").textContent = "5단계 변환 뼈대 생성 완료 ✓";
     });
 
     // Raw Source Data Inspector
@@ -1238,14 +1405,34 @@
         superseded: "※ <code>supersedes</code> 다중 배제: <code>경영실적_초안_v1.pptx</code> (4,180억) 및 <code>사업부별_매출집계_임시.xlsx</code> (4,120억) 전량 제외",
         reportHtml: `
           <div class="exec-summary-callout">
-            <strong>정합성 감사 결론:</strong> 2026년 1분기 네오볼트 공식 확정 매출액은 <strong>4,250억원</strong>입니다. 파일시스템에 잔존하던 마감 전 <code>v1 초안(4,180억)</code>과 미갱신 <code>임시 엑셀(4,120억)</code>은 온톨로지 <code>supersedes</code> 엣지에 의해 자동 배제되었으며, 임시 엑셀의 사업부 합계(EV셀 2,720억 + ESS 1,400억 = 4,120억)와 최종 확정본 간 <strong>130억원 차이</strong>는 마감 반영 누락분으로 구분 보고합니다.
+            <strong>정합성 감사 결론:</strong> 2026년 1분기 네오볼트 공식 확정 매출액은 <strong>4,250억원</strong>(영업이익 340억원 · 순이익 255억원)입니다. 사내 공유 폴더에 혼재하던 마감 전 <code>v1 초안(4,180억)</code>과 미갱신 <code>임시 엑셀(4,120억)</code>은 온톨로지 <code>supersedes</code> 엣지에 의해 전량 자동 배제되었으며, 임시 엑셀의 사업부 합계(EV셀 2,720억 + ESS 1,400억 = 4,120억)와 최종 확정본 간 <strong>130억원 차이</strong>는 마감 조정 누락분으로 구분 보고합니다.
           </div>
+          <h4>1. 3-Way 원천 버전 정합성 감사표 (Authority Ranking &amp; <code>supersedes</code> 판별)</h4>
           <table>
-            <tr><th>파일명 (원천)</th><th>상태 / 버전</th><th>매출액</th><th>영업이익</th><th>온톨로지 판별 결과</th></tr>
-            <tr><td><code>2026_1Q_경영실적_최종본_v3.pptx</code></td><td><strong>확정 (v3)</strong></td><td><strong>4,250억원</strong></td><td><strong>340억원</strong></td><td style="color:#34d399;"><strong>★ 최종 권위 데이터 채택</strong></td></tr>
-            <tr><td><code>2026_1Q_경영실적_초안_v1.pptx</code></td><td>초안 (v1)</td><td>4,180억원</td><td>370억원</td><td style="color:#fb7185;">✕ 배제 (supersedes: higher_authority_version)</td></tr>
-            <tr><td><code>2026_사업부별_매출집계_임시.xlsx</code></td><td>잠정 (임시)</td><td>4,120억원</td><td>누락</td><td style="color:#fb7185;">✕ 배제 (EV셀 2,720 + ESS 1,400 참고치 분리)</td></tr>
+            <tr><th>원천 파일명</th><th>문서 상태 / 버전</th><th>매출액 (26Q1)</th><th>영업이익</th><th>당기순이익</th><th>온톨로지 판별 결과</th></tr>
+            <tr><td><code>2026_1Q_경영실적_최종본_v3.pptx</code></td><td><strong>확정 (confirmed · v3)</strong></td><td><strong>4,250억원</strong></td><td><strong>340억원</strong></td><td><strong>255억원</strong></td><td style="color:#34d399;"><strong>★ 최상위 권위 확정본 채택</strong></td></tr>
+            <tr><td><code>2026_1Q_경영실적_초안_v1.pptx</code></td><td>초안 (provisional · v1)</td><td>4,180억원</td><td>370억원</td><td>미기재</td><td style="color:#fb7185;">✕ 배제 (<code>supersedes</code>: 구버전 초안)</td></tr>
+            <tr><td><code>2026_사업부별_매출집계_임시.xlsx</code></td><td>잠정 (provisional · 임시)</td><td>4,120억원</td><td>누락</td><td>누락</td><td style="color:#fb7185;">✕ 배제 (<code>supersedes</code>: 미갱신 잠정치)</td></tr>
           </table>
+          <h4>2. 마감 전 초안 · 사업부 임시 집계와의 수치 괴리 분해 (Reconciliation)</h4>
+          <table>
+            <tr><th>비교 대상 항목</th><th>임시 / 초안 수치</th><th>v3 최종 확정 수치</th><th>차이 (Delta)</th><th>괴리 원인 및 감사 주석</th></tr>
+            <tr><td>전사 매출액 vs 임시 엑셀(EV셀 2,720 + ESS 1,400)</td><td>4,120억원 (잠정)</td><td><strong>4,250억원</strong></td><td style="color:#34d399;"><strong>+130억원</strong></td><td>분기 마감 정산분(EV셀·ESS 추가 출하) 임시 xlsx 미반영</td></tr>
+            <tr><td>전사 매출액 vs 경영실적 초안 v1</td><td>4,180억원 (초안)</td><td><strong>4,250억원</strong></td><td style="color:#34d399;"><strong>+70억원</strong></td><td>최종 결산 확정 매출 반영 완료</td></tr>
+            <tr><td>전사 영업이익 vs 경영실적 초안 v1</td><td>370억원 (초안)</td><td><strong>340억원</strong></td><td style="color:#fb7185;"><strong>-30억원</strong></td><td>리튬 단가 급등 및 울산2공장 수율 손실 추가 인식</td></tr>
+          </table>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--blue);">3. A↔B 환각 차단 게이트 &amp; <code>exp</code> 고유성 검증</strong><br><br>
+              • B 경로 임베딩 검색 시 <code>초안 v1</code>과 <code>임시 xlsx</code> 문구가 함께 검색되었으나, <code>linked_a_nodes</code> 교차 검증에서 <code>status=confirmed, version=3</code> 가중치가 적용되어 오인용을 0건으로 차단했습니다.<br>
+              • 각 팩트마다 부여된 <code>exp</code> 문장에 <em>"마감 전 임시/초안 여부"</em>와 <em>"공식 확정본 여부"</em>가 명시되어 동일 <code>(key, as_of)</code> 충돌을 결정론적으로 해소했습니다.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--amber);">4. 데이터 거버넌스 및 현업 프로세스 개선 권고</strong><br><br>
+              • <strong>단기 조치</strong>: 사업부 임시 집계 엑셀(<code>EV셀 2,720억 + ESS 1,400억</code>)은 분기 확정 이후 참조 시 반드시 <em>"참고용 잠정 세부 내역"</em> 라벨을 유지하도록 격리합니다.<br>
+              • <strong>중장기 DX</strong>: 마감 확정 시점마다 <code>v3 최종본</code>의 <code>supersedes</code> 이력을 감사 로그로 남겨 현업이 구버전 경로를 수동으로 지우지 않아도 챗봇 오답을 방지합니다.
+            </div>
+          </div>
         `,
         scorecard: [
           { label: "Quality Gate", val: "PASS" },
@@ -1278,15 +1465,33 @@
         superseded: "",
         reportHtml: `
           <div class="exec-summary-callout">
-            <strong>전사 생산성 진단:</strong> 120행 생산실적 DB 전수 집계 결과 <strong>울산1공장(94.0%)</strong>과 <strong>청주공장(93.2%)</strong>은 안정적이나, <strong>울산2공장</strong>만 26Q1 수율이 <strong>84.5%(-6.7%p)</strong>로 하락하며 전사 수익성을 압박했습니다. 경영진은 5월 라인 안정화를 거쳐 2분기 <strong>91.0%</strong> 회복을 목표로 연간 <strong>3,800억원 CAPEX</strong>를 집행합니다.
+            <strong>전사 생산성 및 투자 진단:</strong> 120행 생산실적 DB 전수 집계 결과 <strong>울산1공장(94.0%)</strong>과 <strong>청주공장(93.2%)</strong>은 벤치마크 수준을 유지했으나, <strong>울산2공장</strong>만 26Q1 수율이 <strong>84.5%(-6.7%p)</strong>로 하락하고 불량률이 <strong>5.4%</strong>까지 상승하며 전사 수익성을 압박했습니다. 경영진은 5월 라인 안정화로 2분기 목표 수율 <strong>91.0%</strong>를 회복하고, 연간 <strong>3,800억원 CAPEX</strong> 중 1Q 920억원 집행에 이어 잔여 투자를 계획대로 진행합니다.
           </div>
+          <h4>1. 120행 생산실적 DB 전 공장 수율 · 불량률 벤치마크 (<code>TabularQueryTool</code> 실시간 집계)</h4>
           <table>
-            <tr><th>공장 (라인 수)</th><th>2025Q4 수율</th><th>2026Q1 수율</th><th>수율 QoQ</th><th>2026Q1 불량률</th><th>2Q 목표 수율</th></tr>
-            <tr><td>울산1공장 (3라인)</td><td>94.0%</td><td>94.0%</td><td>0.0%p</td><td>1.5%</td><td>유지</td></tr>
-            <tr><td><strong>울산2공장 (3라인)</strong></td><td>91.2%</td><td style="color:#fb7185;"><strong>84.5%</strong></td><td style="color:#fb7185;"><strong>-6.7%p</strong></td><td style="color:#fb7185;"><strong>5.4%</strong></td><td style="color:#34d399;"><strong>91.0% (+6.5%p 목표)</strong></td></tr>
-            <tr><td>청주공장 (4라인)</td><td>93.2%</td><td>93.2%</td><td>0.0%p</td><td>1.8%</td><td>유지</td></tr>
+            <tr><th>공장명 (조회 행)</th><th>2025Q4 평균 수율</th><th>2026Q1 평균 수율</th><th>수율 QoQ</th><th>2026Q1 불량률</th><th>2분기 목표 수율 / 진단</th></tr>
+            <tr><td>울산1공장 (36행)</td><td>94.0%</td><td>94.0%</td><td>0.0%p</td><td>1.5%</td><td>유지 (전사 최고 안정 라인)</td></tr>
+            <tr><td><strong>울산2공장 (36행)</strong></td><td>91.2%</td><td style="color:#fb7185;"><strong>84.5%</strong></td><td style="color:#fb7185;"><strong>-6.7%p</strong></td><td style="color:#fb7185;"><strong>5.4%</strong></td><td style="color:#34d399;"><strong>91.0% (+6.5%p 정상화 집중)</strong></td></tr>
+            <tr><td>청주공장 (48행)</td><td>93.2%</td><td>93.2%</td><td>0.0%p</td><td>1.8%</td><td>유지 (ESS/소형 셀 안정 가동)</td></tr>
           </table>
-          <p style="margin-top:8px; font-size:0.86rem; color:#cbd5e1;">• <strong>투자 집행 현황</strong>: 2026년 1분기 CAPEX 920억원 기집행, 연간 총 <strong>3,800억원</strong> 투자 유지 (<code>2026_2Q_경영전략_및_수주전망_회의록.docx</code>)</p>
+          <h4>2. 원가 · 수율 복합 압박 교차 진단 (원가 노트 ↔ 생산 DB ↔ 재무실적)</h4>
+          <table>
+            <tr><th>압박 요인</th><th>정량 지표 변화</th><th>직접 영향 영역</th><th>근거 문서</th></tr>
+            <tr><td>울산2공장 신규 EV셀 라인 램프업 지연</td><td>수율 91.2% → <strong>84.5% (-6.7%p)</strong></td><td>고정비 부담 &amp; 불량 폐기 손실 확대</td><td><code>2026_월별_생산라인_실적.csv</code> · <code>원가노트.docx</code></td></tr>
+            <tr><td>탄산리튬 매입 단가 급등</td><td>12.5 → <strong>14.75 USD/kg (+18.0%)</strong></td><td>재료원가 상승 (OPM -2.1%p 하락 주원인)</td><td><code>202604_배터리원가_분석노트.docx</code> / <code>.pdf</code></td></tr>
+          </table>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--green);">3. 울산2공장 2분기 수율 정상화 로드맵</strong><br><br>
+              • <strong>단기 목표</strong>: 5월 중 신규 EV셀 라인 공정 파라미터 튜닝을 완료해 26Q1 <strong>84.5% → 26Q2 91.0% (+6.5%p)</strong> 회복<br>
+              • <strong>실적 레버리지</strong>: 수율 정상화와 리튬 장기공급계약(LTA) 헤지 병행 시 2분기 영업이익률(OPM)을 1Q 8.0%에서 <strong>10.5% (+2.5%p)</strong>로 개선 기대 (<code>2Q_전략회의록.docx</code>)
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--blue);">4. 연간 CAPEX 3,800억원 집행 및 투자 전략</strong><br><br>
+              • <strong>집행 현황</strong>: 2026년 연간 총 CAPEX 계획 <strong>3,800억원</strong> 중 1분기 <strong>920억원(진척률 24.2%)</strong> 기집행 (잔여 2,880억원)<br>
+              • <strong>투자 배분</strong>: 울산2공장 3세대 EV셀 수율 안정화 설비 보완 및 북미 <strong>ApexAuto</strong> / 유럽 <strong>EuroGrid</strong> 대응 라인 고도화에 우선 투입
+            </div>
+          </div>
         `,
         scorecard: [
           { label: "Quality Gate", val: "PASS" },
@@ -1296,24 +1501,71 @@
       }
     };
 
-    function renderScenario(key, customQuery = null) {
+    let activeScenarioRun = 0;
+    function renderScenarioReadyState() {
+      document.getElementById("sim-status-badge").textContent = "실행 대기 중 (Ready)";
+      document.getElementById("sim-status-badge").style.color = "var(--amber)";
+      document.getElementById("kw-container").innerHTML = `<span style="font-size:0.82rem; color:var(--muted);">상단 칩으로 질의를 고르거나 직접 입력한 뒤 <strong>▶ 시나리오 실행</strong> 버튼을 누르면 파생어 전개 및 온톨로지 탐색이 시작됩니다.</span>`;
+      document.getElementById("ontology-svg").innerHTML = "";
+      document.getElementById("node-inspector").textContent = "시나리오 실행 후 온톨로지 노드를 클릭하면 exp 메타데이터와 원천 출처가 표시됩니다.";
+      document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => `
+        <div class="treg-card">
+          <div class="treg-name">${escapeHtml(t.tool_id)}</div>
+          <div class="treg-role">${escapeHtml(t.role)}</div>
+        </div>`).join("");
+      document.getElementById("hops-container").innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:6px 2px;">아직 실행 전입니다. <strong>▶ 시나리오 실행</strong> 클릭 시 동적 멀티홉 계획과 Tool 호출 내역이 표시됩니다.</div>`;
+      document.getElementById("superseded-container").innerHTML = "";
+      document.getElementById("scorecard-container").innerHTML = "";
+      document.getElementById("exec-report-title").textContent = "경영 인텔리전스 종합 분석 보고서 (실행 대기 중)";
+      document.getElementById("exec-report-meta").textContent = "▶ 시나리오 실행 버튼을 누르면 다중 문서 기반 보고서가 생성됩니다.";
+      document.getElementById("exec-report-body").innerHTML = `<span style="color:var(--muted); font-size:0.87rem;">위 예시 질의를 선택하고 <strong>▶ 시나리오 실행</strong> 버튼을 클릭하면, 1단계 파생어/온톨로지 탐색과 Tool 실행 이후 이 블록에 4섹션 구조화 보고서가 렌더링됩니다.</span>`;
+    }
+
+    async function renderScenario(key, customQuery = null) {
+      const myRun = ++activeScenarioRun;
       const sc = SCENARIOS[key];
+      const badge = document.getElementById("sim-status-badge");
+      const reportBlock = document.getElementById("exec-report-block");
+      reportBlock.classList.remove("exec-flash");
+
       document.getElementById("sim-input").value = customQuery !== null ? customQuery : sc.query;
       document.getElementById("sim-pending-hint").textContent = "";
-      document.getElementById("sim-status-badge").textContent = "✓ 시나리오 실행 완료 · Quality PASS";
+
+      // Step 1: Keyword Expansion
+      badge.textContent = "실행 중 (1/4): 파생어 전개...";
+      badge.style.color = "var(--amber)";
+      document.getElementById("ontology-svg").innerHTML = "";
+      document.getElementById("hops-container").innerHTML = `<div style="font-size:0.82rem; color:var(--amber);">1단계: 추상 키워드 파생어 전개 중...</div>`;
+      document.getElementById("superseded-container").innerHTML = "";
+      document.getElementById("scorecard-container").innerHTML = "";
+      document.getElementById("exec-report-body").innerHTML = `<span style="color:var(--amber); font-size:0.87rem;">에이전틱 멀티홉 근거 수집 후 보고서를 조립하는 중입니다...</span>`;
 
       document.getElementById("kw-container").innerHTML = `
         <div class="kw-row"><span style="color:var(--muted);">핵심 키워드:</span> ${sc.coreKws.map(k => `<span class="kw-badge kw-core">${escapeHtml(k)}</span>`).join("")}</div>
         <div class="kw-row"><span style="color:var(--muted);">파생어 전개:</span> ${sc.derivedKws.map(k => `<span class="kw-badge kw-derived">${escapeHtml(k)}</span>`).join("")}</div>
       `;
+      document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => {
+        const isUsed = t.tool_id === "OntologyExpandTool";
+        return `
+          <div class="treg-card ${isUsed ? "used" : ""}">
+            <div class="treg-name">${isUsed ? "★ " : ""}${escapeHtml(t.tool_id)}</div>
+            <div class="treg-role">${escapeHtml(t.role)}</div>
+          </div>`;
+      }).join("");
+      await sleepMs(160); if (myRun !== activeScenarioRun) return;
 
+      // Step 2: Ontology Network Graph
+      badge.textContent = "실행 중 (2/4): 온톨로지 네트워크 탐색...";
       renderSvgGraph(
         document.getElementById("ontology-svg"),
         document.getElementById("node-inspector"),
         sc.nodes,
         sc.edges
       );
+      await sleepMs(180); if (myRun !== activeScenarioRun) return;
 
+      // Step 3: Dynamic Multi-Hop + Tool Registry + CrossCheck
+      badge.textContent = "실행 중 (3/4): 동적 멀티홉 & Cross-Check...";
       document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => {
         const isUsed = sc.usedTools.includes(t.tool_id);
         return `
@@ -1337,10 +1589,16 @@
       document.getElementById("scorecard-container").innerHTML = sc.scorecard.map(c => `
         <div class="score-cell"><span style="color:var(--muted);">${escapeHtml(c.label)}</span><span class="score-val">${escapeHtml(c.val)}</span></div>
       `).join("");
+      await sleepMs(180); if (myRun !== activeScenarioRun) return;
 
+      // Step 4: Executive Report Synthesis
+      badge.textContent = "✓ 시나리오 실행 완료 · Quality PASS";
+      badge.style.color = "var(--green)";
       document.getElementById("exec-report-title").textContent = sc.reportTitle;
       document.getElementById("exec-report-meta").textContent = sc.reportMeta;
       document.getElementById("exec-report-body").innerHTML = sc.reportHtml;
+      reportBlock.classList.add("exec-flash");
+      setTimeout(() => reportBlock.classList.remove("exec-flash"), 900);
     }
 
     // Rule #2: Clicking chip ONLY fills input! Does NOT execute!
@@ -1367,7 +1625,7 @@
       }
     });
 
-    renderScenario("exec_multihop");
+    renderScenarioReadyState();
 
     // =========================================================================
     // TAB B2: LIVE CLIENT-SIDE STREAMING CORE ENGINE SANDBOX (NO-LLM)
@@ -1671,6 +1929,8 @@
 
       document.getElementById("live-pending-hint").textContent = "";
       document.getElementById("sse-console").innerHTML = "";
+      document.getElementById("live-ontology-svg").innerHTML = "";
+      document.getElementById("live-node-inspector").textContent = "온톨로지 BFS 탐색 중... 완료되면 노드가 표시됩니다.";
       document.getElementById("live-superseded").innerHTML = "";
       document.getElementById("live-scorecard").innerHTML = "";
       document.getElementById("live-evidence-body").innerHTML = "<span style='color:var(--muted);'>실시간 코어 연산 중...</span>";
@@ -1696,12 +1956,19 @@
       await sleepMs(220); if (myRun !== activeLiveRunId) return;
       done.add("keyword_expand");
 
-      // Stage 3: ontology_network
+      // Stage 3: ontology_network (1st SVG render immediately on BFS completion!)
       setLiveStage("ontology_network", done);
       const ontRes = runOntologyBfsReal([...core, ...derived], query);
       usedTools.push("OntologyExpandTool");
       renderLiveToolStrip(usedTools);
-      appendSseLog("ev-ont", "event: ontology_network", `OntologyStore(75노드/445엣지) 2-Hop BFS 완료: 방문 노드 ${ontRes.visitedCount}개 · 엣지 ${ontRes.edgeCount}개 · 활성 A팩트 ${ontRes.activeFacts.length}건 · supersedes 배제 ${ontRes.supersededFacts.length}건`);
+      const preGraph = buildDynamicSvgNodes(ontRes, core, []);
+      renderSvgGraph(
+        document.getElementById("live-ontology-svg"),
+        document.getElementById("live-node-inspector"),
+        preGraph.svgNodes,
+        preGraph.svgEdges
+      );
+      appendSseLog("ev-ont", "event: ontology_network", `OntologyStore(75노드/445엣지) 2-Hop BFS 완료 & 1차 서브그래프 렌더링: 방문 노드 ${ontRes.visitedCount}개 · 엣지 ${ontRes.edgeCount}개 · 활성 A팩트 ${ontRes.activeFacts.length}건 · supersedes 배제 ${ontRes.supersededFacts.length}건`);
       await sleepMs(220); if (myRun !== activeLiveRunId) return;
       done.add("ontology_network");
 
@@ -1715,7 +1982,7 @@
       await sleepMs(220); if (myRun !== activeLiveRunId) return;
       done.add("hop_1");
 
-      // Stage 5: Dynamic Re-Hop
+      // Stage 5: Dynamic Re-Hop (expand SVG with B-path chunks!)
       const divergent = preDerived.some(d => (d.qoq_pct || 0) > 0) && preDerived.some(d => (d.qoq_pct || 0) < 0);
       const hasTabular = ontRes.aTables.length > 0 || /수율|불량|공장|청주|울산/.test(query);
       const needsCausal = divergent || /원인|리스크|수주|가이던스|비교|추이|CAPEX|ApexAuto/i.test(query);
@@ -1732,19 +1999,25 @@
         await sleepMs(220); if (myRun !== activeLiveRunId) return;
 
         if (hasTabular) tabResults = runTabularQueryReal(query, bChunks);
-        appendSseLog("ev-hop", "event: hop_result (Hop 2)", `B경로 청크 ${bChunks.length}건 수집${tabResults ? ` · 120행 테이블 [${tabResults.map(t => `${t.plant}:${t.matchedRows}행`).join(", ")}] 실시간 집계 완료` : ""}`);
+        const dynGraph = buildDynamicSvgNodes(ontRes, core, bChunks);
+        renderSvgGraph(
+          document.getElementById("live-ontology-svg"),
+          document.getElementById("live-node-inspector"),
+          dynGraph.svgNodes,
+          dynGraph.svgEdges
+        );
+        appendSseLog("ev-hop", "event: hop_result (Hop 2)", `B경로 청크 ${bChunks.length}건 수집 & 그래프 확장${tabResults ? ` · 120행 테이블 [${tabResults.map(t => `${t.plant}:${t.matchedRows}행`).join(", ")}] 실시간 집계 완료` : ""}`);
         await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      } else {
+        const dynGraph = buildDynamicSvgNodes(ontRes, core, bChunks);
+        renderSvgGraph(
+          document.getElementById("live-ontology-svg"),
+          document.getElementById("live-node-inspector"),
+          dynGraph.svgNodes,
+          dynGraph.svgEdges
+        );
       }
       done.add("replan");
-
-      // Render dynamic SVG Ontology Network for the Live Sandbox
-      const dynGraph = buildDynamicSvgNodes(ontRes, core, bChunks);
-      renderSvgGraph(
-        document.getElementById("live-ontology-svg"),
-        document.getElementById("live-node-inspector"),
-        dynGraph.svgNodes,
-        dynGraph.svgEdges
-      );
 
       // Stage 6: CrossCheck & derive.OPS
       setLiveStage("cross_check", done);
