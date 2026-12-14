@@ -258,9 +258,9 @@
 
       <div class="sim-controls">
         <div class="scenario-chips">
-          <button class="chip-btn active" data-sc="multihop">🔥 복합 Multi-Hop: 1분기 재무성과 변화 및 수익성 하락 원인</button>
-          <button class="chip-btn" data-sc="conflict">🛡️ 확정 vs 잠정 충돌: 네오볼트 1분기 확정 매출액</button>
-          <button class="chip-btn" data-sc="tabular">🗄️ 대용량 테이블 드릴다운: 울산2공장 1분기 수율 추이</button>
+          <button type="button" class="chip-btn active" data-sc="multihop">🔥 복합 Multi-Hop: 1분기 재무성과 변화 및 수익성 하락 원인</button>
+          <button type="button" class="chip-btn" data-sc="conflict">🛡️ 확정 vs 잠정 충돌: 네오볼트 1분기 확정 매출액</button>
+          <button type="button" class="chip-btn" data-sc="tabular">🗄️ 대용량 테이블 드릴다운: 울산2공장 1분기 수율 추이</button>
         </div>
         <form id="sim-form" class="query-bar">
           <input id="sim-input" type="text" value="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?" />
@@ -286,7 +286,7 @@
         <div class="panel">
           <div class="panel-title">
             <span>🤖 Tool Registry 기반 멀티홉 추론 &amp; 교차검증 결과</span>
-            <span style="font-size:0.76rem; color:var(--green);">Quality PASS</span>
+            <span id="sim-status-badge" style="font-size:0.76rem; color:var(--green);">Quality PASS</span>
           </div>
           <div id="hops-container" style="display:flex; flex-direction:column; gap:8px;"></div>
           <div id="superseded-container"></div>
@@ -503,7 +503,7 @@
         ],
         superseded: "",
         answerHtml: `
-          <strong>울산2공장 월별 생산라인 실적 동적 집계 (`TabularQueryTool`)</strong>
+          <strong>울산2공장 월별 생산라인 실적 동적 집계 (<code>TabularQueryTool</code>)</strong>
           <table>
             <tr><th>기간 (집계)</th><th>평균 수율 (yield_pct)</th><th>평균 불량률</th><th>집계 행 수</th></tr>
             <tr><td>2025Q4</td><td>91.2%</td><td>2.1%</td><td>9행 (3개 라인 × 3개월)</td></tr>
@@ -528,12 +528,19 @@
       a_table: { fill: "#451a03", stroke: "#fbbf24", text: "#fef3c7" }
     };
 
-    function renderScenario(key) {
+    function renderScenario(key, customQuery = null) {
       const sc = SCENARIOS[key];
-      document.getElementById("sim-input").value = sc.query;
+      document.getElementById("sim-input").value = customQuery !== null ? customQuery : sc.query;
       document.querySelectorAll(".chip-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.sc === key);
       });
+
+      const badge = document.getElementById("sim-status-badge");
+      if (badge) {
+        badge.textContent = "✓ 시뮬레이션 완료 · Quality PASS";
+        badge.style.opacity = "0.5";
+        setTimeout(() => { badge.style.opacity = "1"; }, 120);
+      }
 
       // 1. Keywords
       const kwHtml = `
@@ -562,19 +569,23 @@
         svgHtml += `<text x="${mx}" y="${my + 3}" text-anchor="middle" fill="${e.color}" font-size="9.5" font-family="JetBrains Mono, monospace">${e.label}</text>`;
       });
 
+      const firstFact = sc.nodes.find(n => n.kind === "a_fact") || sc.nodes[0];
+
       sc.nodes.forEach(n => {
         const st = NODE_COLORS[n.kind];
         const dash = n.kind === "superseded" ? 'stroke-dasharray="4,3"' : '';
+        const isSel = n.id === firstFact.id;
+        const sw = isSel ? "3.0" : "1.6";
         if (n.kind === "concept") {
           svgHtml += `
             <g class="svg-node" data-nid="${n.id}">
-              <ellipse cx="${n.x}" cy="${n.y}" rx="74" ry="20" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.8" />
+              <ellipse cx="${n.x}" cy="${n.y}" rx="74" ry="20" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" />
               <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="11" font-weight="600">${n.label}</text>
             </g>`;
         } else {
           svgHtml += `
             <g class="svg-node" data-nid="${n.id}">
-              <rect x="${n.x - 84}" y="${n.y - 18}" width="168" height="36" rx="7" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.6" ${dash} />
+              <rect x="${n.x - 84}" y="${n.y - 18}" width="168" height="36" rx="7" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" ${dash} />
               <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="10.5" font-weight="600">${n.label}</text>
             </g>`;
         }
@@ -582,12 +593,18 @@
       svg.innerHTML = svgHtml;
 
       const inspector = document.getElementById("node-inspector");
-      const firstFact = sc.nodes.find(n => n.kind === "a_fact") || sc.nodes[0];
       inspector.textContent = JSON.stringify({ node_id: firstFact.id, kind: firstFact.kind, source_doc: firstFact.source, exp: firstFact.exp }, null, 2);
 
       svg.querySelectorAll(".svg-node").forEach(el => {
         el.addEventListener("click", () => {
-          const n = nodeMap[el.dataset.nid];
+          const nid = el.getAttribute("data-nid");
+          const n = nodeMap[nid];
+          if (!n) return;
+          svg.querySelectorAll(".svg-node rect, .svg-node ellipse").forEach(shape => {
+            shape.setAttribute("stroke-width", "1.6");
+          });
+          const activeShape = el.querySelector("rect, ellipse");
+          if (activeShape) activeShape.setAttribute("stroke-width", "3.0");
           inspector.textContent = JSON.stringify({ node_id: n.id, kind: n.kind, label: n.label, source_doc: n.source, exp: n.exp }, null, 2);
         });
       });
@@ -612,18 +629,23 @@
     }
 
     document.querySelectorAll(".chip-btn").forEach(btn => {
-      btn.addEventListener("click", () => renderScenario(btn.dataset.sc));
+      btn.addEventListener("click", () => renderScenario(btn.getAttribute("data-sc")));
     });
 
     document.getElementById("sim-form").addEventListener("submit", e => {
       e.preventDefault();
-      const q = document.getElementById("sim-input").value;
-      if (q.includes("수율") || q.includes("울산") || q.includes("공장")) {
-        renderScenario("tabular");
-      } else if (q.includes("확정 매출") || (q.includes("매출") && !q.includes("원인") && !q.includes("수익성"))) {
-        renderScenario("conflict");
+      const rawQ = document.getElementById("sim-input").value.trim();
+      const q = rawQ || SCENARIOS.multihop.query;
+      const isTabular = q.includes("수율") || q.includes("울산") || q.includes("공장") || q.includes("라인") || q.includes("불량");
+      const isCausalOrMargin = q.includes("원인") || q.includes("수익성") || q.includes("변화") || q.includes("영업이익");
+      const isConflict = (q.includes("확정") || q.includes("잠정") || q.includes("임시") || q.includes("매출")) && !isCausalOrMargin;
+
+      if (isTabular && !q.includes("재무성과")) {
+        renderScenario("tabular", rawQ || null);
+      } else if (isConflict) {
+        renderScenario("conflict", rawQ || null);
       } else {
-        renderScenario("multihop");
+        renderScenario("multihop", rawQ || null);
       }
     });
 
