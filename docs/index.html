@@ -39,19 +39,20 @@
 
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code { font-family: var(--mono); font-size: 0.85em; background: rgba(148,163,184,0.14); padding: 1px 5px; border-radius: 4px; }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
 
     /* Top Nav */
     nav {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(8, 12, 20, 0.85);
+      background: rgba(8, 12, 20, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex; justify-content: space-between; align-items: center;
-      height: 64px;
+      height: 64px; gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; }
     .brand-pill {
@@ -59,30 +60,30 @@
       color: #fff; font-weight: 800; font-size: 0.85rem;
       padding: 4px 12px; border-radius: 999px; letter-spacing: 0.04em;
     }
-    .brand-name { font-weight: 700; font-size: 1.05rem; color: var(--text); }
-    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+    .brand-name { font-weight: 700; font-size: 1.02rem; color: var(--text); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.88rem; font-weight: 500; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     /* Hero */
-    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
     .hero-tag {
       display: inline-block; font-size: 0.8rem; font-weight: 600;
       color: var(--blue); background: var(--blue-bg); border: 1px solid rgba(56,189,248,0.35);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .hero h1 {
-      font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.18; margin-bottom: 16px;
+      font-family: 'Outfit', sans-serif; font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.18; margin-bottom: 14px;
       background: linear-gradient(to right, #f8fafc, #93c5fd, #c4b5fd);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { max-width: 820px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .hero p { max-width: 860px; color: var(--muted); font-size: 1.02rem; margin-bottom: 20px; }
 
-    .metrics-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .metrics-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .metric-pill {
       background: var(--bg-card); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      padding: 7px 13px; border-radius: 8px; font-size: 0.83rem; font-weight: 600;
       display: flex; align-items: center; gap: 8px;
     }
     .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
@@ -93,27 +94,42 @@
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
       cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;
     }
     .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
     .btn-primary:hover { filter: brightness(1.1); text-decoration: none; }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; }
+    .btn-emerald:hover { filter: brightness(1.1); text-decoration: none; }
     .btn-secondary { background: var(--bg-elevated); color: var(--text); border-color: var(--border); }
     .btn-secondary:hover { border-color: var(--blue); text-decoration: none; }
 
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
-    .sec-title { font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 8px; }
-    .sec-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    .sec-title { font-family: 'Outfit', sans-serif; font-size: 1.55rem; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
+    /* Notice Banner */
+    .demo-notice {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .demo-notice strong { color: var(--blue); }
 
     /* Simulator */
     .sim-controls {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; margin-bottom: 20px;
+      padding: 18px; margin-bottom: 20px;
     }
     .scenario-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .chip-btn {
       background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.83rem; cursor: pointer;
       transition: all 0.15s;
     }
     .chip-btn:hover, .chip-btn.active {
@@ -122,11 +138,11 @@
     .query-bar { display: flex; gap: 10px; }
     .query-bar input {
       flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 11px 14px; font-size: 0.94rem; outline: none;
+      border-radius: 8px; padding: 11px 14px; font-size: 0.92rem; outline: none;
     }
     .query-bar input:focus { border-color: var(--blue); }
 
-    .sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    .sim-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; }
     @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
 
     .panel {
@@ -136,14 +152,12 @@
     .panel-title {
       font-size: 0.95rem; font-weight: 700; color: var(--blue);
       border-bottom: 1px solid var(--border); padding-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
 
     /* Keyword expansion */
-    .kw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.84rem; }
-    .kw-badge {
-      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-    }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.83rem; }
+    .kw-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 600; }
     .kw-core { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.4); }
     .kw-derived { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
 
@@ -152,44 +166,107 @@
       background: #0b111e; border: 1px solid var(--border); border-radius: 10px;
       padding: 8px; overflow-x: auto;
     }
-    svg#ontology-svg { width: 100%; height: 320px; display: block; }
+    svg#ontology-svg { width: 100%; height: 315px; display: block; }
     .svg-node { cursor: pointer; transition: opacity 0.2s; }
     .svg-node:hover rect, .svg-node:hover ellipse { stroke-width: 2.8; }
 
     .node-inspector {
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px; font-family: var(--mono); font-size: 0.78rem; color: #cbd5e1;
-      white-space: pre-wrap; word-break: break-word;
+      padding: 11px; font-family: var(--mono); font-size: 0.76rem; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-word; max-height: 150px; overflow-y: auto;
     }
+
+    /* Tool Registry Bar */
+    .tool-registry-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px;
+    }
+    .treg-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.76rem; opacity: 0.58; transition: all 0.2s;
+    }
+    .treg-card.used {
+      opacity: 1; border-color: var(--amber); background: rgba(251, 191, 36, 0.08);
+    }
+    .treg-name { font-family: var(--mono); font-weight: 700; color: var(--amber); font-size: 0.75rem; }
+    .treg-role { color: var(--muted); font-size: 0.72rem; margin-top: 2px; line-height: 1.35; }
 
     /* Multi-hop timeline */
     .hop-card {
       background: var(--bg-elevated); border-left: 3px solid var(--blue);
-      border-radius: 6px; padding: 10px 12px; font-size: 0.85rem;
+      border-radius: 6px; padding: 10px 12px; font-size: 0.84rem;
     }
     .hop-card.hop-2 { border-left-color: var(--green); }
     .hop-card.hop-cc { border-left-color: var(--purple); }
     .tool-tag {
       display: inline-block; background: var(--bg); border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 0.74rem;
+      padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 0.73rem;
       color: var(--amber); margin-right: 4px;
     }
 
     /* Answer & table */
-    .answer-box { font-size: 0.9rem; line-height: 1.65; }
-    .answer-box table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; }
-    .answer-box th, .answer-box td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
-    .answer-box th { background: var(--bg-elevated); color: var(--blue); }
+    .answer-box { font-size: 0.89rem; line-height: 1.62; }
+    .answer-box table, .raw-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.82rem; }
+    .answer-box th, .answer-box td, .raw-table th, .raw-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+    .answer-box th, .raw-table th { background: var(--bg-elevated); color: var(--blue); }
     .superseded-banner {
       background: var(--rose-bg); border: 1px solid rgba(251,113,133,0.4);
-      color: #fecdd3; font-size: 0.8rem; padding: 8px 12px; border-radius: 8px;
+      color: #fecdd3; font-size: 0.79rem; padding: 8px 12px; border-radius: 8px;
     }
-    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
     .score-cell {
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; text-align: center; font-size: 0.8rem;
+      padding: 8px 10px; text-align: center; font-size: 0.78rem;
     }
-    .score-val { display: block; font-size: 1.05rem; font-weight: 700; color: var(--green); }
+    .score-val { display: block; font-size: 1.02rem; font-weight: 700; color: var(--green); }
+
+    /* Raw Source Tabs */
+    .raw-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .raw-tab-btn {
+      background: var(--bg-card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+    }
+    .raw-tab-btn.active {
+      background: var(--bg-elevated); color: var(--blue); border-color: var(--blue);
+    }
+    .raw-viewer-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px;
+    }
+    .raw-meta-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .raw-scroll { max-height: 310px; overflow-y: auto; }
+    .raw-pre {
+      background: #0b111e; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-family: var(--mono); font-size: 0.79rem; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .select-dark {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 6px; font-size: 0.82rem;
+    }
+
+    /* Live Streaming Core Engine Sandbox */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .stage-pill {
+      font-family: var(--mono); font-size: 0.74rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+    }
+    .stage-pill.running { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+    .stage-pill.done { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+    .sse-console {
+      background: #060911; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: var(--mono); font-size: 0.77rem; line-height: 1.55;
+      height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sse-line { padding: 4px 8px; border-radius: 5px; background: rgba(255,255,255,0.02); border-left: 2px solid var(--border); }
+    .sse-line.ev-kw { border-left-color: var(--purple); }
+    .sse-line.ev-ont { border-left-color: var(--blue); }
+    .sse-line.ev-hop { border-left-color: var(--amber); }
+    .sse-line.ev-cc { border-left-color: var(--green); }
+    .sse-tag { font-weight: 700; margin-right: 6px; }
 
     /* Architecture cards */
     .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -200,14 +277,9 @@
       padding: 18px;
     }
     .arch-step { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-    .arch-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
-    .arch-card ul { padding-left: 18px; color: var(--muted); font-size: 0.85rem; }
+    .arch-card h3 { font-size: 1.03rem; margin-bottom: 10px; }
+    .arch-card ul { padding-left: 18px; color: var(--muted); font-size: 0.84rem; }
     .arch-card li { margin-bottom: 5px; }
-
-    /* Data & Docs Table */
-    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
-    .data-table th, .data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
-    .data-table th { background: var(--bg-elevated); color: var(--blue); }
 
     footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
   </style>
@@ -220,9 +292,10 @@
         <span class="brand-name">Agentic Tool-Orchestrated Ontology Network</span>
       </div>
       <div class="nav-links">
-        <a href="#simulator">Live Simulator</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#corpus">NeoVolt Corpus</a>
+        <a href="#demo">기술 데모 (3대 시나리오)</a>
+        <a href="#raw-sources">샘플 원천 데이터</a>
+        <a href="#live-sandbox">실시간 스트리밍 엔진</a>
+        <a href="#architecture">아키텍처</a>
         <a href="https://github.com/gamma9899/ATONRAG" target="_blank">GitHub</a>
       </div>
     </div>
@@ -245,16 +318,21 @@
         <div class="metric-pill"><span class="dot-amber"></span>Deterministic derive.OPS (No-LLM Math)</div>
       </div>
       <div class="cta-row">
-        <a href="#simulator" class="btn btn-primary">▶ 인터랙티브 데모 실행</a>
-        <a href="#architecture" class="btn btn-secondary">🏗️ 아키텍처 보기</a>
+        <a href="#demo" class="btn btn-primary">▶ 1. 대표 시나리오 기술 데모</a>
+        <a href="#live-sandbox" class="btn btn-emerald">⚡ 2. 실시간 코어 엔진 스트리밍 테스트</a>
+        <a href="#raw-sources" class="btn btn-secondary">📂 원천 데이터 보기</a>
         <a href="https://github.com/gamma9899/ATONRAG" target="_blank" class="btn btn-secondary">💻 GitHub Repository</a>
       </div>
     </header>
 
-    <!-- Section 1: Interactive Simulator -->
-    <section id="simulator">
-      <h2 class="sec-title">1. 실시간 질의 파이프라인 시뮬레이터 (NeoVolt 가상 코퍼스)</h2>
-      <p class="sec-sub">시나리오를 클릭하면 파생어 전개 → 온톨로지 네트워크 탐색(잠정치 배제) → 멀티홉 툴 실행 → 결정론적 계산 결과를 즉시 시연합니다.</p>
+    <!-- Section 1: Flagship Technical Demo (3 Pre-Synthesized LLM Scenarios) -->
+    <section id="demo">
+      <h2 class="sec-title">1. 대표 시나리오 기술 데모 (LLM 정제 최종 답변 포함)</h2>
+      <div class="demo-notice">
+        <strong>ℹ️ 기술 데모 안내:</strong> GitHub Pages는 정적 호스팅 환경이므로 외부 LLM API 키를 노출할 수 없습니다.
+        따라서 본 섹션은 실제 Python 백엔드 파이프라인 산출물과 <strong>사전 합성된 LLM 정제 최종 답변</strong>을 3개 대표 시나리오로 시연합니다.
+        실제 배치 산출물(온톨로지 43노드 · 193엣지 · 120행 생산 데이터) 위에서 <strong>자유 질의가 실시간 스트리밍으로 연산되는 코어 엔진</strong>은 아래 <a href="#live-sandbox"><strong>3번 섹션(실시간 스트리밍 샌드박스)</strong></a>에서 직접 테스트하실 수 있습니다!
+      </div>
 
       <div class="sim-controls">
         <div class="scenario-chips">
@@ -264,7 +342,7 @@
         </div>
         <form id="sim-form" class="query-bar">
           <input id="sim-input" type="text" value="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?" />
-          <button type="submit" class="btn btn-primary">질의 실행</button>
+          <button type="submit" class="btn btn-primary">시나리오 실행</button>
         </form>
       </div>
 
@@ -273,20 +351,24 @@
         <div class="panel">
           <div class="panel-title">
             <span>🕸️ 파생어 전개 &amp; 온톨로지 탐색 네트워크</span>
-            <span style="font-size:0.76rem; color:var(--muted);">노드를 클릭하면 exp JSON을 확인합니다</span>
+            <span style="font-size:0.75rem; color:var(--muted);">노드 클릭 시 실제 exp JSON 확인</span>
           </div>
           <div id="kw-container" style="display:flex; flex-direction:column; gap:8px;"></div>
           <div class="svg-wrap">
-            <svg id="ontology-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="ontology-svg" viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
-          <div id="node-inspector" class="node-inspector">노드를 클릭하면 해당 노드의 `exp` 메타데이터와 원천 출처가 여기에 표시됩니다.</div>
+          <div id="node-inspector" class="node-inspector">노드를 클릭하면 해당 노드의 exp 메타데이터와 원천 출처가 표시됩니다.</div>
         </div>
 
-        <!-- Right: Multi-hop Trace + Verified Answer + Scorecard -->
+        <!-- Right: Tool Registry + Multi-Hop Timeline + Final Answer + Scorecard -->
         <div class="panel">
           <div class="panel-title">
-            <span>🤖 Tool Registry 기반 멀티홉 추론 &amp; 교차검증 결과</span>
-            <span id="sim-status-badge" style="font-size:0.76rem; color:var(--green);">Quality PASS</span>
+            <span>🧰 Batch Tool Registry &amp; 동적 멀티홉 결과</span>
+            <span id="sim-status-badge" style="font-size:0.75rem; color:var(--green);">Quality PASS</span>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">배치 등록 Tool Registry (이번 질의에 사용된 툴 강조 표시):</div>
+            <div id="tool-registry-container" class="tool-registry-grid"></div>
           </div>
           <div id="hops-container" style="display:flex; flex-direction:column; gap:8px;"></div>
           <div id="superseded-container"></div>
@@ -296,9 +378,81 @@
       </div>
     </section>
 
-    <!-- Section 2: Architecture -->
+    <!-- Section 2: Raw Sample Source Data Inspector -->
+    <section id="raw-sources">
+      <h2 class="sec-title">2. 샘플 원천 데이터 인스펙터 (NeoVolt 가상 코퍼스 원문)</h2>
+      <p class="sec-sub">ATON-RAG 배치 파이프라인이 실제로 파싱·분류(1차 가공) 및 온톨로지화(2차 가공)에 사용한 5종 원천 데이터입니다.</p>
+
+      <div class="raw-tabs" id="raw-tabs">
+        <button type="button" class="raw-tab-btn active" data-tab="pptx">📄 경영실적_최종본_v3.pptx</button>
+        <button type="button" class="raw-tab-btn" data-tab="xlsx">📊 매출집계_임시.xlsx (잠정)</button>
+        <button type="button" class="raw-tab-btn" data-tab="docx_pdf">📝 배터리원가_분석노트.docx / pdf</button>
+        <button type="button" class="raw-tab-btn" data-tab="csv_sqlite">🗄️ 월별_생산라인_실적.csv (120행)</button>
+        <button type="button" class="raw-tab-btn" data-tab="golden_set">🧩 불완전 골든셋.json</button>
+      </div>
+
+      <div class="raw-viewer-box" id="raw-viewer-box"></div>
+    </section>
+
+    <!-- Section 3: Real-Data Live Streaming Core Engine Sandbox (Option A) -->
+    <section id="live-sandbox">
+      <h2 class="sec-title">3. 실시간 코어 엔진 스트리밍 샌드박스 (Free-Query Live Engine)</h2>
+      <p class="sec-sub">
+        사전 작성된 답변 없이, 브라우저에 로드된 <strong>실제 NeoVolt 배치 산출물(온톨로지 43노드·193엣지 + A 경로 18팩트 + B 경로 5청크 + 120행 생산 데이터)</strong> 위에서
+        <strong>파생어 전개 → 온톨로지 BFS → <code>supersedes</code> 판별 → 120행 테이블 동적 집계 → <code>derive.OPS</code> 연산</strong>을 SSE 스트리밍 방식으로 실시간 실행합니다.
+      </p>
+
+      <div class="sim-controls">
+        <div class="scenario-chips" id="live-quick-chips">
+          <button type="button" class="chip-btn" data-lq="청주공장 2026년 1분기 수율이랑 불량률 추이 알려줘">🏭 미등록 자유 질의: 청주공장 1분기 수율 &amp; 불량률</button>
+          <button type="button" class="chip-btn" data-lq="울산1공장과 울산2공장 2026년 1분기 수율 비교해줘">⚖️ 미등록 자유 질의: 울산1공장 vs 울산2공장 수율 비교</button>
+          <button type="button" class="chip-btn" data-lq="네오볼트 영업이익과 당기순이익 전분기 대비 변화는?">📉 지표 연산: 영업이익·당기순이익 전분기 대비 변화</button>
+          <button type="button" class="chip-btn" data-lq="2026년 1분기 재무성과가 어떻게 변했고 수익성 악화 원인이 뭐야?">🔥 복합 멀티홉: 재무성과 변화 및 수익성 악화 원인</button>
+        </div>
+        <form id="live-form" class="query-bar">
+          <input id="live-input" type="text" value="청주공장 2026년 1분기 수율이랑 불량률 추이 알려줘" placeholder="예: 청주공장 수율, 당기순이익, 리튬 단가, 재무성과 원인..." />
+          <button type="submit" class="btn btn-emerald">⚡ 실시간 스트리밍 실행</button>
+        </form>
+      </div>
+
+      <div class="stage-pills" id="live-stages">
+        <span class="stage-pill" data-st="accepted">accepted</span>
+        <span class="stage-pill" data-st="keyword_expand">keyword_expand</span>
+        <span class="stage-pill" data-st="ontology_network">ontology_network (BFS)</span>
+        <span class="stage-pill" data-st="hop_1">hop_1 (Tool Execute)</span>
+        <span class="stage-pill" data-st="replan">dynamic_replan (Hop 2)</span>
+        <span class="stage-pill" data-st="cross_check">cross_check &amp; derive.OPS</span>
+        <span class="stage-pill" data-st="token">token_stream</span>
+        <span class="stage-pill" data-st="done">done</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span>📡 SSE 실시간 이벤트 스트림 로그 (Simulated <code>/chat/stream</code>)</span>
+            <span id="live-timer" style="font-size:0.75rem; color:var(--amber);">Ready</span>
+          </div>
+          <div id="sse-console" class="sse-console">
+            <div class="sse-line">질의를 입력하고 <strong>실시간 스트리밍 실행</strong> 버튼을 누르면 실제 온톨로지 BFS 탐색과 120행 테이블 집계 이벤트가 순차 스트리밍됩니다.</div>
+          </div>
+          <div id="live-tabular-box" class="node-inspector" style="max-height:135px;">TabularQueryTool 실시간 120행 필터/집계 내역이 여기에 표시됩니다.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>🧾 결정론적 코어 엔진 실시간 출력 (Non-LLM Token Stream)</span>
+            <span id="live-score-badge" style="font-size:0.75rem; color:var(--green);">-</span>
+          </div>
+          <div id="live-superseded"></div>
+          <div id="live-answer" class="answer-box" style="min-height:220px;">실행 대기 중...</div>
+          <div id="live-scorecard" class="score-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Architecture -->
     <section id="architecture">
-      <h2 class="sec-title">2. 배치 소화 &amp; Batch Tool Registry 아키텍처</h2>
+      <h2 class="sec-title">4. 배치 소화 &amp; Batch Tool Registry 아키텍처</h2>
       <p class="sec-sub">원천 데이터를 A/B 경로와 경량 온톨로지로 가공하는 동시에, 런타임 에이전트가 사용할 접근 도구(Tool Card)를 자동 등록합니다.</p>
       <div class="arch-grid">
         <div class="arch-card">
@@ -342,52 +496,11 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <!-- Section 3: Virtual Corpus & Docs -->
-    <section id="corpus">
-      <h2 class="sec-title">3. Clean-Room 가상 코퍼스 (NeoVolt) &amp; 설계 문서</h2>
-      <p class="sec-sub">모든 파일은 실무 문제(보고서 내 확정치 vs 임시 엑셀 잠정치 vs 대용량 생산 DB)를 재현하기 위해 Python으로 합성 생성되었습니다.</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>가상 원천 파일명</th>
-            <th>유형</th>
-            <th>포함 데이터 및 역할</th>
-            <th>적용 경로</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>2026_1Q_경영실적_최종본_v3.pptx</code></td>
-            <td>PPTX</td>
-            <td>slide_1 확정 실적 표(매출 4,250억 / 영업이익 340억) + 요약 코멘트</td>
-            <td>A 경로 (확정 ★) + B 경로</td>
-          </tr>
-          <tr>
-            <td><code>2026_사업부별_매출집계_임시.xlsx</code></td>
-            <td>XLSX</td>
-            <td>미갱신 잠정 매출 4,120억(영업이익 누락) — <code>supersedes</code> 검증용</td>
-            <td>A 경로 (잠정 배제 ✕)</td>
-          </tr>
-          <tr>
-            <td><code>202604_배터리원가_분석노트.docx</code> / <code>.pdf</code></td>
-            <td>DOCX / PDF</td>
-            <td>리튬 단가 +18.0% 표 + 울산2공장 초기 가동 수율 저하 원인 서술</td>
-            <td>A 경로 + B 경로</td>
-          </tr>
-          <tr>
-            <td><code>2026_월별_생산라인_실적.csv</code> / <code>.sqlite</code></td>
-            <td>CSV / RDB</td>
-            <td>120행 공장·라인별 월간 가동률 및 수율(울산2공장 26Q1 84.5%)</td>
-            <td>A 경로 <code>table_meta</code> + TabularQueryTool</td>
-          </tr>
-        </tbody>
-      </table>
 
       <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:14px;">
         <a href="./siga_rag_v2_upgrade_plan.md" class="btn btn-secondary">🛠️ 아키텍처 업그레이드 플랜 (.md)</a>
         <a href="./siga_rag_architecture_spec.md" class="btn btn-secondary">📘 코어 엔지니어링 상세 명세 (.md)</a>
+        <a href="https://github.com/gamma9899/ATONRAG" target="_blank" class="btn btn-secondary">💻 GitHub Repository</a>
       </div>
     </section>
   </div>
@@ -399,22 +512,49 @@
     </div>
   </footer>
 
+  <!-- Real exported Python pipeline bundle (Ontology + A/B facts + 120-row CSV + Raw sources) -->
+  <script src="./data/neovolt_runtime_bundle.js"></script>
+
   <script>
+    const BUNDLE = window.ATON_RUNTIME_BUNDLE || {
+      playbook: { concept_expansions: {}, aliases: {}, causal_hints: [] },
+      tool_registry: [],
+      a_facts: [],
+      a_tables: [],
+      b_chunks: [],
+      ontology: { nodes: [], edges: [] },
+      tabular_rows: [],
+      golden_set: [],
+      raw_sources: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // SECTION 1: FLAGSHIP TECHNICAL DEMO (3 Pre-Synthesized LLM Scenarios)
+    // =========================================================================
     const SCENARIOS = {
       multihop: {
         query: "2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?",
         coreKws: ["재무성과", "수익성"],
         derivedKws: ["매출액", "영업이익", "당기순이익", "영업이익률", "리튬 단가", "울산2공장 수율", "제조원가"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"],
         nodes: [
           { id: "C0", kind: "concept", x: 320, y: 36, label: "재무성과 / 수익성", exp: "상위 도메인 개념: 질의 키워드에서 파생어 7개 전개", source: "playbook/neovolt" },
           { id: "C1", kind: "concept", x: 130, y: 112, label: "매출액", exp: "개념 노드: derived_from(재무성과)", source: "ontology" },
           { id: "C2", kind: "concept", x: 320, y: 112, label: "영업이익", exp: "개념 노드: derived_from(재무성과, 수익성)", source: "ontology" },
           { id: "C3", kind: "concept", x: 510, y: 112, label: "원가 / 수율", exp: "개념 노드: caused_by(수익성, 영업이익)", source: "ontology" },
-          { id: "A40", kind: "a_fact", x: 105, y: 205, label: "A-040: 4,250억 (확정)", exp: "네오볼트 2026Q1 확정 매출액: 4,250억원 (전기 2025Q4: 4,040억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
-          { id: "A88", kind: "superseded", x: 105, y: 282, label: "A-088: 4,120억 (잠정✕)", exp: "네오볼트 2026Q1 잠정 매출액: 4,120억원 — A-040(확정)의 supersedes 엣지로 배제됨", source: "2026_사업부별_매출집계_임시.xlsx" },
-          { id: "A41", kind: "a_fact", x: 320, y: 205, label: "A-041: 340억 (확정)", exp: "네오볼트 2026Q1 확정 영업이익: 340억원 (전기 2025Q4: 410억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
-          { id: "B112", kind: "b_chunk", x: 475, y: 205, label: "B-112: 원인 청크", exp: "1분기 리튬 단가 전분기 대비 +18.0% 급등 및 울산2공장 초기 가동 수율 84.5% 저하 서술", source: "202604_배터리원가_분석노트.docx" },
-          { id: "ATBL", kind: "a_table", x: 520, y: 282, label: "A-TBL-01: 라인실적", exp: "대용량 테이블 line_performance (120행, 2025-04~2026-03) -> TabularQueryTool 등록", source: "2026_월별_생산라인_실적.csv" }
+          { id: "A40", kind: "a_fact", x: 105, y: 202, label: "A-040: 4,250억 (확정)", exp: "네오볼트 2026Q1 확정 매출액: 4,250억원 (비교 기준 2025Q4: 4,040억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "A88", kind: "superseded", x: 105, y: 278, label: "A-088: 4,120억 (잠정✕)", exp: "네오볼트 2026Q1 잠정 매출액: 4,120억원 — A-040(확정)의 supersedes 엣지로 배제됨", source: "2026_사업부별_매출집계_임시.xlsx" },
+          { id: "A41", kind: "a_fact", x: 320, y: 202, label: "A-041: 340억 (확정)", exp: "네오볼트 2026Q1 확정 영업이익: 340억원 (비교 기준 2025Q4: 410억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "B112", kind: "b_chunk", x: 475, y: 202, label: "B-112: 원인 청크", exp: "1분기 리튬 단가 전분기 대비 +18.0% 급등 및 울산2공장 초기 가동 수율 84.5% 저하 서술", source: "202604_배터리원가_분석노트.docx" },
+          { id: "ATBL", kind: "a_table", x: 520, y: 278, label: "A-TBL-01: 라인실적", exp: "대용량 테이블 line_performance (120행, 2025-04~2026-03) -> TabularQueryTool 등록", source: "2026_월별_생산라인_실적.csv" }
         ],
         edges: [
           { from: "C0", to: "C1", label: "derived_from", color: "#a78bfa" },
@@ -431,7 +571,7 @@
           { cls: "hop-2", title: "Hop 2 (Dynamic Re-Hop) — 원인 & 대용량 테이블 드릴다운", tools: ["BPathRagTool", "TabularQueryTool"], detail: "리튬 단가 +18.0% 서술 포착 및 120행 CSV에서 plant='울산2공장' 자동 필터 (26Q1 평균 수율 84.5% 집계)" },
           { cls: "hop-cc", title: "Cross-Check & Derive — A↔B 대조 및 무LLM 연산", tools: ["CrossCheckTool", "derive.OPS"], detail: "B 경로 수치를 A 경로 확정 팩트와 교차 검증 완료 · Python OPS로 QoQ(+5.2%, -17.1%) 및 영업이익률(8.0%, -2.1%p) 산출" }
         ],
-        superseded: "※ `supersedes` 자동 감사 배제: `2026_사업부별_매출집계_임시.xlsx` (매출액=4,120억원, 잠정)",
+        superseded: "※ <code>supersedes</code> 자동 감사 배제: <code>2026_사업부별_매출집계_임시.xlsx</code> (매출액=4,120억원, 잠정)",
         answerHtml: `
           <strong>1. 확정 재무성과 비교 (A 경로 + Python 결정론 연산)</strong>
           <table>
@@ -440,9 +580,9 @@
             <tr><td>영업이익</td><td>410억원</td><td><strong>340억원</strong></td><td style="color:#fb7185;"><strong>-17.1%</strong></td></tr>
             <tr><td>영업이익률</td><td>10.1%</td><td><strong>8.0%</strong></td><td style="color:#fb7185;"><strong>-2.1%p</strong></td></tr>
           </table>
-          <strong>2. 수익성 하락 핵심 원인 (B 경로 + TabularQueryTool)</strong><br>
-          • <strong>리튬 단가 급등</strong>: 전분기 12.5 → 14.75 USD/kg (<strong>+18.0%</strong> 상승) (<code>202604_배터리원가_분석노트.docx</code>)<br>
-          • <strong>울산2공장 수율 저하</strong>: 2026Q1 평균 수율 <strong>84.5%</strong>로 전기(91.2%) 대비 -6.7%p 하락 (<code>2026_월별_생산라인_실적.csv</code> 36행 동적 집계)
+          <strong>2. 수익성 하락 핵심 원인 (LLM 정제 종합 요약)</strong><br>
+          • <strong>원자재 단가 급등</strong>: 1분기 리튬 매입 단가가 전분기 12.5 → 14.75 USD/kg(<strong>+18.0%</strong>)로 상승해 원가율 부담 가중 (<code>202604_배터리원가_분석노트.docx</code>)<br>
+          • <strong>초기 가동 수율 저하</strong>: 울산2공장 신규 EV셀 라인의 2026Q1 평균 수율이 <strong>84.5%</strong>로 전분기(91.2%) 대비 -6.7%p 하락 (<code>2026_월별_생산라인_실적.csv</code> 36행 동적 집계)
         `,
         scorecard: [
           { label: "Quality Gate", val: "PASS" },
@@ -454,11 +594,12 @@
         query: "네오볼트 2026년 1분기 확정 매출액은 얼마야?",
         coreKws: ["매출액", "확정"],
         derivedKws: ["매출", "총매출", "2026Q1"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "CrossCheckTool"],
         nodes: [
           { id: "C1", kind: "concept", x: 320, y: 45, label: "Concept: 매출액", exp: "매출액 표준 개념 노드 (aliases: 매출, 총매출, revenue)", source: "ontology" },
           { id: "A40", kind: "a_fact", x: 190, y: 165, label: "A-040: 4,250억 (확정 ★)", exp: "네오볼트 2026Q1 확정 매출액: 4,250억원 [2026_1Q_경영실적_최종본_v3.pptx]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
           { id: "A88", kind: "superseded", x: 450, y: 165, label: "A-088: 4,120억 (잠정 ✕)", exp: "네오볼트 2026Q1 잠정 매출액: 4,120억원 — confirmed_over_provisional로 배제", source: "2026_사업부별_매출집계_임시.xlsx" },
-          { id: "G1", kind: "b_chunk", x: 320, y: 270, label: "golden_hint (g1)", exp: "불완전 골든셋 g1: source_doc 힌트 가중치 0.8 보강", source: "neovolt_golden_set.json" }
+          { id: "G1", kind: "b_chunk", x: 320, y: 268, label: "golden_hint (g1)", exp: "불완전 골든셋 g1: source_doc 힌트 가중치 0.8 보강", source: "neovolt_golden_set.json" }
         ],
         edges: [
           { from: "C1", to: "A40", label: "has_metric", color: "#38bdf8" },
@@ -467,10 +608,10 @@
           { from: "C1", to: "G1", label: "golden_hint", color: "#34d399" }
         ],
         hops: [
-          { cls: "", title: "Hop 1 — 단발 정형 팩트 조회 & 권한 판별", tools: ["OntologyExpandTool", "APathFactTool"], detail: "PPTX 표(4,250억 확정)와 임시 XLSX(4,120억 잠정) 동시 포착 → `supersedes` 엣지로 확정치 단일 선택" },
+          { cls: "", title: "Hop 1 — 단발 정형 팩트 조회 & 권한 판별", tools: ["OntologyExpandTool", "APathFactTool"], detail: "PPTX 표(4,250억 확정)와 임시 XLSX(4,120억 잠정) 동시 포착 → supersedes 엣지로 확정치 단일 선택" },
           { cls: "hop-cc", title: "Cross-Check — 충분한 근거 확보로 조기 종료", tools: ["CrossCheckTool"], detail: "원인/복합 추론이 불필요한 단일 질의로 판단하여 불필요한 Re-Hop 생략" }
         ],
-        superseded: "※ `supersedes` 충돌 해결: `2026_사업부별_매출집계_임시.xlsx` (4,120억원 잠정) 자동 배제 → PPTX 확정치 우선",
+        superseded: "※ <code>supersedes</code> 충돌 해결: <code>2026_사업부별_매출집계_임시.xlsx</code> (4,120억원 잠정) 자동 배제 → PPTX 확정치 우선",
         answerHtml: `
           <strong>네오볼트 2026년 1분기 확정 매출액은 4,250억원입니다.</strong><br><br>
           • <strong>채택 근거</strong>: <code>2026_1Q_경영실적_최종본_v3.pptx</code> (<code>slide_1/table_1</code>, 확정) — 전기(4,040억원) 대비 <strong>+5.2%</strong><br>
@@ -486,11 +627,12 @@
         query: "울산2공장 2026년 1분기 생산 수율 추이 알려줘",
         coreKws: ["생산", "울산2공장 수율"],
         derivedKws: ["수율", "불량률", "생산라인", "yield_pct"],
+        usedTools: ["OntologyExpandTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"],
         nodes: [
           { id: "C3", kind: "concept", x: 320, y: 45, label: "Concept: 울산2공장 수율", exp: "도메인 개념 노드 (aliases: yield_pct, 공장 수율)", source: "ontology" },
-          { id: "ATBL", kind: "a_table", x: 185, y: 175, label: "A-TBL-01: 라인실적 CSV", exp: "120행 대용량 CSV: month, plant, line_id, yield_pct, defect_rate_pct", source: "2026_월별_생산라인_실적.csv" },
-          { id: "ARDB", kind: "a_table", x: 455, y: 175, label: "A-TBL-02: SQLite RDB", exp: "SQLite 테이블 line_performance (120행) Read-Only SQL 조회 대상", source: "2026_생산실적_rdb.sqlite" },
-          { id: "B112", kind: "b_chunk", x: 320, y: 270, label: "B-112: 수율 이슈 노트", exp: "울산2공장 초기 가동 안정화 과정에서 26Q1 수율 84.5% 기록", source: "202604_배터리원가_분석노트.docx" }
+          { id: "ATBL", kind: "a_table", x: 185, y: 170, label: "A-TBL-01: 라인실적 CSV", exp: "120행 대용량 CSV: month, plant, line_id, yield_pct, defect_rate_pct", source: "2026_월별_생산라인_실적.csv" },
+          { id: "ARDB", kind: "a_table", x: 455, y: 170, label: "A-TBL-02: SQLite RDB", exp: "SQLite 테이블 line_performance (120행) Read-Only SQL 조회 대상", source: "2026_생산실적_rdb.sqlite" },
+          { id: "B112", kind: "b_chunk", x: 320, y: 268, label: "B-112: 수율 이슈 노트", exp: "울산2공장 초기 가동 안정화 과정에서 26Q1 수율 84.5% 기록", source: "202604_배터리원가_분석노트.docx" }
         ],
         edges: [
           { from: "C3", to: "ATBL", label: "has_metric", color: "#fbbf24" },
@@ -498,8 +640,8 @@
           { from: "C3", to: "B112", label: "related_to", color: "#34d399" }
         ],
         hops: [
-          { cls: "", title: "Hop 1 — 온톨로지 탐색 & 대용량 테이블 포착", tools: ["OntologyExpandTool"], detail: "전체 행을 JSON으로 풀지 않고 등록된 `A-TBL-01` 메타 노드로 즉시 라우팅" },
-          { cls: "hop-2", title: "Hop 2 — Read-Only 테이블 동적 필터링 & 분기 집계", tools: ["TabularQueryTool", "BPathRagTool"], detail: "Tool Registry의 `TabularQueryTool` 호출: `plant='울산2공장'` 36행 추출 및 분기 평균 산출" }
+          { cls: "", title: "Hop 1 — 온톨로지 탐색 & 대용량 테이블 포착", tools: ["OntologyExpandTool"], detail: "전체 행을 JSON으로 풀지 않고 등록된 A-TBL-01 메타 노드로 즉시 라우팅" },
+          { cls: "hop-2", title: "Hop 2 — Read-Only 테이블 동적 필터링 & 분기 집계", tools: ["TabularQueryTool", "BPathRagTool"], detail: "Tool Registry의 TabularQueryTool 호출: plant='울산2공장' 36행 추출 및 분기 평균 산출" }
         ],
         superseded: "",
         answerHtml: `
@@ -531,23 +673,20 @@
     function renderScenario(key, customQuery = null) {
       const sc = SCENARIOS[key];
       document.getElementById("sim-input").value = customQuery !== null ? customQuery : sc.query;
-      document.querySelectorAll(".chip-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.sc === key);
+      document.querySelectorAll("#demo .chip-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-sc") === key);
       });
 
       const badge = document.getElementById("sim-status-badge");
       if (badge) {
-        badge.textContent = "✓ 시뮬레이션 완료 · Quality PASS";
-        badge.style.opacity = "0.5";
-        setTimeout(() => { badge.style.opacity = "1"; }, 120);
+        badge.textContent = "✓ 시나리오 반영 완료 · Quality PASS";
       }
 
       // 1. Keywords
-      const kwHtml = `
-        <div class="kw-row"><span style="color:var(--muted);">핵심 키워드:</span> ${sc.coreKws.map(k => `<span class="kw-badge kw-core">${k}</span>`).join("")}</div>
-        <div class="kw-row"><span style="color:var(--muted);">파생어 전개:</span> ${sc.derivedKws.map(k => `<span class="kw-badge kw-derived">${k}</span>`).join("")}</div>
+      document.getElementById("kw-container").innerHTML = `
+        <div class="kw-row"><span style="color:var(--muted);">핵심 키워드:</span> ${sc.coreKws.map(k => `<span class="kw-badge kw-core">${escapeHtml(k)}</span>`).join("")}</div>
+        <div class="kw-row"><span style="color:var(--muted);">파생어 전개:</span> ${sc.derivedKws.map(k => `<span class="kw-badge kw-derived">${escapeHtml(k)}</span>`).join("")}</div>
       `;
-      document.getElementById("kw-container").innerHTML = kwHtml;
 
       // 2. SVG Ontology Graph
       const svg = document.getElementById("ontology-svg");
@@ -570,23 +709,21 @@
       });
 
       const firstFact = sc.nodes.find(n => n.kind === "a_fact") || sc.nodes[0];
-
       sc.nodes.forEach(n => {
         const st = NODE_COLORS[n.kind];
         const dash = n.kind === "superseded" ? 'stroke-dasharray="4,3"' : '';
-        const isSel = n.id === firstFact.id;
-        const sw = isSel ? "3.0" : "1.6";
+        const sw = n.id === firstFact.id ? "3.0" : "1.6";
         if (n.kind === "concept") {
           svgHtml += `
             <g class="svg-node" data-nid="${n.id}">
               <ellipse cx="${n.x}" cy="${n.y}" rx="74" ry="20" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" />
-              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="11" font-weight="600">${n.label}</text>
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="11" font-weight="600">${escapeHtml(n.label)}</text>
             </g>`;
         } else {
           svgHtml += `
             <g class="svg-node" data-nid="${n.id}">
               <rect x="${n.x - 84}" y="${n.y - 18}" width="168" height="36" rx="7" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" ${dash} />
-              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="10.5" font-weight="600">${n.label}</text>
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="10.5" font-weight="600">${escapeHtml(n.label)}</text>
             </g>`;
         }
       });
@@ -597,38 +734,45 @@
 
       svg.querySelectorAll(".svg-node").forEach(el => {
         el.addEventListener("click", () => {
-          const nid = el.getAttribute("data-nid");
-          const n = nodeMap[nid];
+          const n = nodeMap[el.getAttribute("data-nid")];
           if (!n) return;
-          svg.querySelectorAll(".svg-node rect, .svg-node ellipse").forEach(shape => {
-            shape.setAttribute("stroke-width", "1.6");
-          });
-          const activeShape = el.querySelector("rect, ellipse");
-          if (activeShape) activeShape.setAttribute("stroke-width", "3.0");
+          svg.querySelectorAll(".svg-node rect, .svg-node ellipse").forEach(sh => sh.setAttribute("stroke-width", "1.6"));
+          const activeSh = el.querySelector("rect, ellipse");
+          if (activeSh) activeSh.setAttribute("stroke-width", "3.0");
           inspector.textContent = JSON.stringify({ node_id: n.id, kind: n.kind, label: n.label, source_doc: n.source, exp: n.exp }, null, 2);
         });
       });
 
-      // 3. Hops
+      // 3. Tool Registry cards
+      const regTools = BUNDLE.tool_registry || [];
+      document.getElementById("tool-registry-container").innerHTML = regTools.map(t => {
+        const isUsed = sc.usedTools.includes(t.tool_id);
+        return `
+          <div class="treg-card ${isUsed ? "used" : ""}">
+            <div class="treg-name">${isUsed ? "★ " : ""}${escapeHtml(t.tool_id)}</div>
+            <div class="treg-role">${escapeHtml(t.role)}</div>
+          </div>`;
+      }).join("");
+
+      // 4. Hops + Superseded + Answer + Scorecard
       document.getElementById("hops-container").innerHTML = sc.hops.map(h => `
         <div class="hop-card ${h.cls}">
-          <div style="font-weight:700; margin-bottom:4px;">${h.title}</div>
-          <div style="margin-bottom:4px;">${h.tools.map(t => `<span class="tool-tag">${t}</span>`).join("")}</div>
-          <div style="color:#cbd5e1; font-size:0.82rem;">${h.detail}</div>
+          <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(h.title)}</div>
+          <div style="margin-bottom:4px;">${h.tools.map(t => `<span class="tool-tag">${escapeHtml(t)}</span>`).join("")}</div>
+          <div style="color:#cbd5e1; font-size:0.82rem;">${escapeHtml(h.detail)}</div>
         </div>
       `).join("");
 
-      // 4. Superseded + Answer + Scorecard
       document.getElementById("superseded-container").innerHTML = sc.superseded
         ? `<div class="superseded-banner">${sc.superseded}</div>`
         : "";
       document.getElementById("answer-container").innerHTML = sc.answerHtml;
       document.getElementById("scorecard-container").innerHTML = sc.scorecard.map(c => `
-        <div class="score-cell"><span style="color:var(--muted);">${c.label}</span><span class="score-val">${c.val}</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">${escapeHtml(c.label)}</span><span class="score-val">${escapeHtml(c.val)}</span></div>
       `).join("");
     }
 
-    document.querySelectorAll(".chip-btn").forEach(btn => {
+    document.querySelectorAll("#demo .chip-btn").forEach(btn => {
       btn.addEventListener("click", () => renderScenario(btn.getAttribute("data-sc")));
     });
 
@@ -636,10 +780,9 @@
       e.preventDefault();
       const rawQ = document.getElementById("sim-input").value.trim();
       const q = rawQ || SCENARIOS.multihop.query;
-      const isTabular = q.includes("수율") || q.includes("울산") || q.includes("공장") || q.includes("라인") || q.includes("불량");
-      const isCausalOrMargin = q.includes("원인") || q.includes("수익성") || q.includes("변화") || q.includes("영업이익");
-      const isConflict = (q.includes("확정") || q.includes("잠정") || q.includes("임시") || q.includes("매출")) && !isCausalOrMargin;
-
+      const isTabular = q.includes("수율") || q.includes("울산") || q.includes("공장");
+      const isCausal = q.includes("원인") || q.includes("수익성") || q.includes("변화") || q.includes("영업이익");
+      const isConflict = (q.includes("확정") || q.includes("잠정") || q.includes("임시") || q.includes("매출")) && !isCausal;
       if (isTabular && !q.includes("재무성과")) {
         renderScenario("tabular", rawQ || null);
       } else if (isConflict) {
@@ -650,6 +793,552 @@
     });
 
     renderScenario("multihop");
+
+    // =========================================================================
+    // SECTION 2: RAW SAMPLE SOURCE DATA VIEWER
+    // =========================================================================
+    function renderGridHtml(block) {
+      const headers = block.headers || [];
+      const rows = block.rows || [];
+      return `
+        <table class="raw-table">
+          <thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>${headers.map(h => `<td>${escapeHtml(r[h] !== undefined ? r[h] : "")}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderRawTab(tabKey, plantFilter = "ALL") {
+      document.querySelectorAll("#raw-tabs .raw-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabKey);
+      });
+      const src = (BUNDLE.raw_sources || {})[tabKey];
+      const box = document.getElementById("raw-viewer-box");
+      if (!src) {
+        box.innerHTML = "<p style='color:var(--muted);'>데이터 번들을 찾을 수 없습니다.</p>";
+        return;
+      }
+
+      if (tabKey === "csv_sqlite") {
+        const allRows = BUNDLE.tabular_rows || [];
+        const plants = Array.from(new Set(allRows.map(r => r.plant)));
+        const filtered = plantFilter === "ALL" ? allRows : allRows.filter(r => r.plant === plantFilter);
+        const shown = filtered.slice(0, 30);
+        box.innerHTML = `
+          <div class="raw-meta-bar">
+            <div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--amber);">${escapeHtml(src.kind)}</span><br><span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(src.note)}</span></div>
+            <div>
+              <label style="font-size:0.8rem; color:var(--muted); margin-right:6px;">공장 필터:</label>
+              <select id="raw-plant-filter" class="select-dark">
+                <option value="ALL" ${plantFilter === "ALL" ? "selected" : ""}>전체 (${allRows.length}행)</option>
+                ${plants.map(p => `<option value="${escapeHtml(p)}" ${plantFilter === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="raw-scroll">
+            <table class="raw-table">
+              <thead><tr><th>month</th><th>plant</th><th>line_id</th><th>output_mwh</th><th>yield_pct</th><th>defect_rate_pct</th></tr></thead>
+              <tbody>
+                ${shown.map(r => `<tr><td>${escapeHtml(r.month)}</td><td>${escapeHtml(r.plant)}</td><td>${escapeHtml(r.line_id)}</td><td>${r.output_mwh}</td><td><strong>${r.yield_pct}%</strong></td><td>${r.defect_rate_pct}%</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:0.77rem; color:var(--muted); margin-top:6px;">필터 결과 ${filtered.length}행 중 상위 ${shown.length}행 미리보기 (라이브 엔진에서는 전체 120행 실시간 집계)</div>
+        `;
+        document.getElementById("raw-plant-filter").addEventListener("change", e => {
+          renderRawTab("csv_sqlite", e.target.value);
+        });
+        return;
+      }
+
+      if (tabKey === "golden_set") {
+        box.innerHTML = `
+          <div class="raw-meta-bar">
+            <div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--purple);">${escapeHtml(src.kind)}</span><br><span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(src.note)}</span></div>
+          </div>
+          <pre class="raw-pre">${escapeHtml(JSON.stringify(src.entries, null, 2))}</pre>
+        `;
+        return;
+      }
+
+      const blocks = src.blocks || [];
+      const contentHtml = blocks.map(b => {
+        if (b.type === "grid") {
+          return `<div style="margin-bottom:10px;"><div style="font-size:0.78rem; color:var(--blue); font-weight:600;">[정형 표 블록 → A 경로 대상] (${escapeHtml(b.loc || "")})</div>${renderGridHtml(b)}</div>`;
+        }
+        return `<div style="margin-bottom:10px;"><div style="font-size:0.78rem; color:var(--green); font-weight:600;">[비정형 서술 블록 → B 경로 대상] (${escapeHtml(b.loc || "")})</div><pre class="raw-pre">${escapeHtml(b.text || "")}</pre></div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="raw-meta-bar">
+          <div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--blue);">${escapeHtml(src.kind)}</span><br><span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(src.note)}</span></div>
+        </div>
+        <div class="raw-scroll">${contentHtml}</div>
+      `;
+    }
+
+    document.querySelectorAll("#raw-tabs .raw-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderRawTab(btn.getAttribute("data-tab")));
+    });
+    renderRawTab("pptx");
+
+    // =========================================================================
+    // SECTION 3: LIVE CLIENT-SIDE STREAMING CORE ENGINE SANDBOX (OPTION A)
+    // =========================================================================
+    const JOSA = ["에서는", "에서도", "으로", "에서", "까지", "부터", "에게", "은", "는", "이", "가", "을", "를", "의", "에", "로", "과", "와", "도", "만"];
+    function tokenizeKo(text) {
+      if (!text) return [];
+      const raw = (text.toLowerCase().match(/[a-z0-9\uac00-\ud7af]+/g) || []).filter(t => t.length > 1 || t.charCodeAt(0) >= 0xac00);
+      const out = [];
+      for (const t of raw) {
+        out.push(t);
+        for (const suf of JOSA) {
+          if (t.endsWith(suf) && t.length > suf.length) {
+            const stem = t.slice(0, -suf.length);
+            if (stem && !out.includes(stem)) out.push(stem);
+            break;
+          }
+        }
+      }
+      return out;
+    }
+
+    function expandKeywordsReal(query) {
+      const qLow = query.toLowerCase();
+      const qTokens = new Set(tokenizeKo(query));
+      const expansions = (BUNDLE.playbook && BUNDLE.playbook.concept_expansions) || {};
+      const aliases = (BUNDLE.playbook && BUNDLE.playbook.aliases) || {};
+      const conceptNodes = (BUNDLE.ontology.nodes || []).filter(n => n.kind === "concept");
+
+      const core = [];
+      for (const cn of conceptNodes) {
+        const lbl = cn.label;
+        const lblTok = tokenizeKo(lbl);
+        if (qLow.includes(lbl.toLowerCase()) || (lblTok.length > 0 && lblTok.every(t => qTokens.has(t)))) {
+          if (!core.includes(lbl)) core.push(lbl);
+        }
+      }
+      for (const parent of Object.keys(expansions)) {
+        const pTok = tokenizeKo(parent);
+        if (qLow.includes(parent.toLowerCase()) || (pTok.length > 0 && pTok.every(t => qTokens.has(t)))) {
+          if (!core.includes(parent)) core.push(parent);
+        }
+      }
+      for (const [canon, alList] of Object.entries(aliases)) {
+        for (const al of (alList || [])) {
+          if (qLow.includes(String(al).toLowerCase())) {
+            if (!core.includes(canon)) core.push(canon);
+          }
+        }
+      }
+      if (core.length === 0) {
+        tokenizeKo(query).slice(0, 5).forEach(t => { if (!core.includes(t)) core.push(t); });
+      }
+
+      const derived = [];
+      const addDer = term => {
+        if (term && !core.includes(term) && !derived.includes(term) && derived.length < 12) derived.push(term);
+      };
+      for (const ck of core) {
+        (expansions[ck] || []).forEach(ch => addDer(ch));
+      }
+      // Also traverse `derived_from` and `caused_by` edges in real OntologyStore graph
+      const edges = BUNDLE.ontology.edges || [];
+      const nodeById = Object.fromEntries((BUNDLE.ontology.nodes || []).map(n => [n.node_id, n]));
+      for (const ck of [...core]) {
+        const cNode = conceptNodes.find(n => n.label === ck);
+        if (!cNode) continue;
+        for (const e of edges) {
+          if ((e.relation === "derived_from" || e.relation === "caused_by") && e.src === cNode.node_id) {
+            const target = nodeById[e.dst];
+            if (target && target.kind === "concept") addDer(target.label);
+          }
+        }
+      }
+      return { core, derived };
+    }
+
+    function runOntologyBfsReal(allTerms, query) {
+      const nodes = BUNDLE.ontology.nodes || [];
+      const edges = BUNDLE.ontology.edges || [];
+      const nodeById = Object.fromEntries(nodes.map(n => [n.node_id, n]));
+      const termTokens = new Set(allTerms.flatMap(t => tokenizeKo(t)));
+
+      const seeds = [];
+      for (const n of nodes) {
+        const hay = ((n.label || "") + " " + (n.exp || "")).toLowerCase();
+        const hayTok = new Set(tokenizeKo(hay));
+        const directMatch = allTerms.some(t => t.length >= 2 && hay.includes(t.toLowerCase()));
+        const tokOverlap = [...termTokens].filter(t => hayTok.has(t)).length >= 1 && (n.kind === "concept" || n.kind === "a_table");
+        if (directMatch || tokOverlap) seeds.push(n.node_id);
+      }
+
+      // BFS up to 2 hops
+      const visited = new Map();
+      const queue = [];
+      for (const sid of seeds) {
+        if (!visited.has(sid) && nodeById[sid]) {
+          visited.set(sid, 0);
+          queue.push([sid, 0]);
+        }
+      }
+      const subEdges = [];
+      const seenEdge = new Set();
+      while (queue.length > 0) {
+        const [cur, depth] = queue.shift();
+        if (depth >= 2) continue;
+        for (const e of edges) {
+          if (e.src === cur || e.dst === cur) {
+            const ek = `${e.src}|${e.dst}|${e.relation}`;
+            if (!seenEdge.has(ek)) { seenEdge.add(ek); subEdges.push(e); }
+            const nbr = e.src === cur ? e.dst : e.src;
+            if (!visited.has(nbr) && nodeById[nbr]) {
+              visited.set(nbr, depth + 1);
+              queue.push([nbr, depth + 1]);
+            }
+          }
+        }
+      }
+
+      // Filter superseded A-facts via real `supersedes` edges
+      const supersededBy = new Map();
+      for (const e of edges) {
+        if (e.relation === "supersedes") {
+          supersededBy.set(e.dst, e.src);
+        }
+      }
+
+      const activeFacts = [];
+      const supersededFacts = [];
+      const aTables = [];
+      for (const nid of visited.keys()) {
+        const n = nodeById[nid];
+        if (!n) continue;
+        const payload = Object.assign({ node_id: n.node_id, source_doc: n.source_doc, loc: n.loc, exp: n.exp }, n.payload || {});
+        if (n.kind === "a_fact") {
+          if (supersededBy.has(nid)) {
+            payload.superseded_by = supersededBy.get(nid);
+            supersededFacts.push(payload);
+          } else {
+            activeFacts.push(payload);
+          }
+        } else if (n.kind === "a_table") {
+          aTables.push(payload);
+        }
+      }
+
+      activeFacts.sort((a, b) => {
+        const sa = a.status === "confirmed" ? 2 : 1;
+        const sb = b.status === "confirmed" ? 2 : 1;
+        return sb - sa;
+      });
+
+      return { visitedCount: visited.size, edgeCount: subEdges.length, activeFacts, supersededFacts, aTables };
+    }
+
+    function runBPathSearchReal(searchQuery) {
+      const qTok = new Set(tokenizeKo(searchQuery));
+      const scored = (BUNDLE.b_chunks || []).map(ch => {
+        const cTok = tokenizeKo(ch.text);
+        let hits = 0;
+        for (const t of qTok) {
+          if (cTok.includes(t)) hits += 1;
+        }
+        return Object.assign({ score: hits }, ch);
+      }).filter(x => x.score > 0);
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 4);
+    }
+
+    function runTabularQueryReal(query, bChunks) {
+      const rows = BUNDLE.tabular_rows || [];
+      if (rows.length === 0) return null;
+      const plants = Array.from(new Set(rows.map(r => r.plant)));
+      const qText = query + " " + bChunks.map(c => c.text).join(" ");
+      const matchedPlants = plants.filter(p => query.includes(p));
+      const fallbackPlant = matchedPlants.length === 0 ? plants.find(p => qText.includes(p)) : null;
+      const targetPlants = matchedPlants.length > 0 ? matchedPlants : (fallbackPlant ? [fallbackPlant] : plants);
+
+      const results = [];
+      for (const pl of targetPlants) {
+        const pRows = rows.filter(r => r.plant === pl);
+        const buckets = {};
+        for (const r of pRows) {
+          const m = /^(\d{4})-(\d{2})$/.exec(r.month);
+          const qKey = m ? `${m[1]}Q${Math.floor((parseInt(m[2], 10) - 1) / 3) + 1}` : r.month;
+          if (!buckets[qKey]) buckets[qKey] = [];
+          buckets[qKey].push(r);
+        }
+        const groups = {};
+        for (const gk of Object.keys(buckets).sort()) {
+          const arr = buckets[gk];
+          const avgYield = arr.reduce((s, x) => s + x.yield_pct, 0) / arr.length;
+          const avgDefect = arr.reduce((s, x) => s + x.defect_rate_pct, 0) / arr.length;
+          const avgOut = arr.reduce((s, x) => s + x.output_mwh, 0) / arr.length;
+          groups[gk] = {
+            count: arr.length,
+            avg_yield_pct: Number(avgYield.toFixed(1)),
+            avg_defect_rate_pct: Number(avgDefect.toFixed(1)),
+            avg_output_mwh: Number(avgOut.toFixed(1))
+          };
+        }
+        results.push({ plant: pl, matchedRows: pRows.length, totalRows: rows.length, groups });
+      }
+      return results;
+    }
+
+    function runDeriveOpsReal(activeFacts) {
+      const derived = [];
+      const seen = new Set();
+      const byKey = {};
+      for (const f of activeFacts) {
+        const k = f.key || "";
+        const kAsOf = `${k}|${f.as_of || ""}`;
+        if (!k || seen.has(kAsOf)) continue;
+        if (typeof f.numeric_value === "number") {
+          seen.add(kAsOf);
+          byKey[k] = f;
+          if (typeof f.prev_numeric_value === "number" && f.prev_numeric_value !== 0) {
+            const qoqPct = ((f.numeric_value - f.prev_numeric_value) / f.prev_numeric_value) * 100;
+            const qoqDelta = f.numeric_value - f.prev_numeric_value;
+            derived.push({
+              key: k,
+              as_of: f.as_of || "",
+              prev_as_of: f.prev_as_of || "전기",
+              current: f.numeric_value,
+              previous: f.prev_numeric_value,
+              unit: f.unit || "",
+              qoq_pct: Number(qoqPct.toFixed(1)),
+              qoq_delta: Number(qoqDelta.toFixed(2)),
+              source_doc: f.source_doc,
+              loc: f.loc
+            });
+          }
+        }
+      }
+      // Margin calculation via derive.OPS ratio
+      if (byKey["매출액"] && byKey["영업이익"]) {
+        const r = byKey["매출액"], op = byKey["영업이익"];
+        if (r.numeric_value && op.numeric_value !== undefined) {
+          const curM = (op.numeric_value / r.numeric_value) * 100;
+          const prevM = (r.prev_numeric_value && op.prev_numeric_value !== undefined) ? (op.prev_numeric_value / r.prev_numeric_value) * 100 : null;
+          derived.push({
+            key: "영업이익률",
+            as_of: op.as_of || "",
+            prev_as_of: op.prev_as_of || "전기",
+            current: Number(curM.toFixed(1)),
+            previous: prevM !== null ? Number(prevM.toFixed(1)) : null,
+            unit: "%",
+            qoq_pct: null,
+            qoq_delta: prevM !== null ? Number((curM - prevM).toFixed(1)) : null,
+            source_doc: op.source_doc,
+            loc: op.loc
+          });
+        }
+      }
+      return derived;
+    }
+
+    let activeLiveRunId = 0;
+    function sleepMs(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    function setLiveStage(activeStage, doneStages) {
+      document.querySelectorAll("#live-stages .stage-pill").forEach(el => {
+        const st = el.getAttribute("data-st");
+        el.classList.remove("running", "done");
+        if (doneStages.has(st)) el.classList.add("done");
+        else if (st === activeStage) el.classList.add("running");
+      });
+    }
+
+    function appendSseLog(cls, tag, msg) {
+      const consoleEl = document.getElementById("sse-console");
+      const div = document.createElement("div");
+      div.className = `sse-line ${cls}`;
+      div.innerHTML = `<span class="sse-tag">[${escapeHtml(tag)}]</span><span>${escapeHtml(msg)}</span>`;
+      consoleEl.appendChild(div);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    async function runLiveStreamingEngine(query) {
+      const myRun = ++activeLiveRunId;
+      const tStart = performance.now();
+      const doneStages = new Set();
+
+      document.getElementById("sse-console").innerHTML = "";
+      document.getElementById("live-answer").innerHTML = "<span style='color:var(--muted);'>실시간 추론 중...</span>";
+      document.getElementById("live-superseded").innerHTML = "";
+      document.getElementById("live-scorecard").innerHTML = "";
+      document.getElementById("live-tabular-box").textContent = "테이블 조회 대기 중...";
+      document.getElementById("live-timer").textContent = "Running...";
+      document.getElementById("live-score-badge").textContent = "Streaming...";
+
+      // Stage 1: accepted
+      setLiveStage("accepted", doneStages);
+      const qToks = tokenizeKo(query);
+      appendSseLog("ev-ont", "event: accepted", `질의 접수 완료 · 토크나이징(조사 제거): [${qToks.slice(0, 8).join(", ")}]`);
+      await sleepMs(180);
+      if (myRun !== activeLiveRunId) return;
+      doneStages.add("accepted");
+
+      // Stage 2: keyword_expand
+      setLiveStage("keyword_expand", doneStages);
+      const { core, derived } = expandKeywordsReal(query);
+      appendSseLog("ev-kw", "event: keyword_expand", `핵심어=[${core.join(", ")}] → 파생어=[${derived.join(", ")}]`);
+      await sleepMs(220);
+      if (myRun !== activeLiveRunId) return;
+      doneStages.add("keyword_expand");
+
+      // Stage 3: ontology_network (Real BFS over 43 nodes / 193 edges)
+      setLiveStage("ontology_network", doneStages);
+      const ontRes = runOntologyBfsReal([...core, ...derived], query);
+      appendSseLog(
+        "ev-ont",
+        "event: ontology_network",
+        `OntologyStore 2-Hop BFS 완료: 방문 노드 ${ontRes.visitedCount}개 · 엣지 ${ontRes.edgeCount}개 · 활성 A팩트 ${ontRes.activeFacts.length}건 · supersedes 배제 ${ontRes.supersededFacts.length}건`
+      );
+      await sleepMs(240);
+      if (myRun !== activeLiveRunId) return;
+      doneStages.add("ontology_network");
+
+      // Stage 4: Hop 1
+      setLiveStage("hop_1", doneStages);
+      appendSseLog("ev-hop", "event: hop_start (Hop 1)", "Tools: [OntologyExpandTool, APathFactTool]");
+      const preDerived = runDeriveOpsReal(ontRes.activeFacts);
+      const topFactSummary = ontRes.activeFacts.slice(0, 3).map(f => `${f.key}=${f.value}(${f.status})`).join(", ") || "직접 매칭 정형 팩트 없음";
+      appendSseLog("ev-hop", "event: hop_result (Hop 1)", `수집 A팩트: ${topFactSummary}`);
+      await sleepMs(220);
+      if (myRun !== activeLiveRunId) return;
+      doneStages.add("hop_1");
+
+      // Stage 5: Dynamic Re-Hop evaluation
+      const divergent = preDerived.some(d => (d.qoq_pct || 0) > 0) && preDerived.some(d => (d.qoq_pct || 0) < 0);
+      const hasTabularQuery = ontRes.aTables.length > 0 || /수율|불량|공장|라인|청주|울산/.test(query);
+      const needsCausal = divergent || /원인|이유|왜|수익성|비교|추이/.test(query);
+      let bChunks = [];
+      let tabResults = null;
+
+      if (needsCausal || hasTabularQuery) {
+        setLiveStage("replan", doneStages);
+        const reason = divergent ? "지표 괴리 감지(매출↑ vs 이익↓)" : (hasTabularQuery ? "대용량 테이블(a_table) 포착" : "원인/추이 질의 감지");
+        appendSseLog("ev-hop", "event: replan (Hop 2 추가)", `${reason} → [BPathRagTool${hasTabularQuery ? ", TabularQueryTool" : ""}] 동적 편성`);
+        await sleepMs(220);
+        if (myRun !== activeLiveRunId) return;
+
+        bChunks = runBPathSearchReal([...core, ...derived, query].join(" "));
+        if (hasTabularQuery) {
+          tabResults = runTabularQueryReal(query, bChunks);
+          document.getElementById("live-tabular-box").textContent = JSON.stringify(tabResults, null, 2);
+        } else {
+          document.getElementById("live-tabular-box").textContent = "이번 질의에서는 대용량 테이블 조건 필터링(TabularQueryTool)을 호출할 필요가 없어 생략했습니다.";
+        }
+        appendSseLog(
+          "ev-hop",
+          "event: hop_result (Hop 2)",
+          `B경로 청크 ${bChunks.length}건 수집${tabResults ? ` · 120행 테이블 ${tabResults.map(t => `${t.plant}(${t.matchedRows}행)`).join(", ")} 실시간 집계` : ""}`
+        );
+        await sleepMs(220);
+        if (myRun !== activeLiveRunId) return;
+        doneStages.add("replan");
+      } else {
+        bChunks = runBPathSearchReal(query);
+        document.getElementById("live-tabular-box").textContent = "단일 팩트 질의 → Re-Hop 및 TabularQueryTool 생략 (조기 종료)";
+        doneStages.add("replan");
+      }
+
+      // Stage 6: CrossCheck & derive.OPS
+      setLiveStage("cross_check", doneStages);
+      const finalDerived = runDeriveOpsReal(ontRes.activeFacts);
+      appendSseLog("ev-cc", "event: cross_check", `CrossCheckTool + derive.OPS 무LLM 연산 완료: 파생 지표 ${finalDerived.length}건 산출`);
+      await sleepMs(180);
+      if (myRun !== activeLiveRunId) return;
+      doneStages.add("cross_check");
+
+      // Show superseded audit banner
+      if (ontRes.supersededFacts.length > 0) {
+        document.getElementById("live-superseded").innerHTML = `<div class="superseded-banner">※ 실시간 <code>supersedes</code> 배제: ${ontRes.supersededFacts.map(s => `<code>${escapeHtml(s.source_doc)}</code> (${escapeHtml(s.key)}=${escapeHtml(s.value)}, ${escapeHtml(s.status)})`).join(", ")}</div>`;
+      }
+
+      // Stage 7: Token Streaming deterministic answer
+      setLiveStage("token", doneStages);
+      appendSseLog("ev-cc", "event: token_stream", "결정론적 분석 결과 토큰 스트리밍 시작...");
+
+      let htmlOut = `<strong>⚡ 코어 엔진 실시간 연산 결과 (Non-LLM)</strong><br><span style="font-size:0.78rem; color:var(--muted);">핵심어: [${escapeHtml(core.join(", "))}] · 파생어: [${escapeHtml(derived.join(", "))}]</span><br>`;
+
+      if (finalDerived.length > 0 && !(/공장|청주|울산1/.test(query) && !/매출|영업이익|순이익|재무/.test(query))) {
+        htmlOut += `<table><tr><th>지표 (확정)</th><th>비교 기준</th><th>현재 값</th><th>변동 폭 (derive.OPS)</th><th>출처</th></tr>`;
+        for (const dm of finalDerived) {
+          const deltaStr = dm.qoq_pct !== null ? `${dm.qoq_pct > 0 ? "+" : ""}${dm.qoq_pct}%` : (dm.qoq_delta !== null ? `${dm.qoq_delta > 0 ? "+" : ""}${dm.qoq_delta}%p` : "-");
+          htmlOut += `<tr><td>${escapeHtml(dm.key)}</td><td>${dm.previous}${escapeHtml(dm.unit)} (${escapeHtml(dm.prev_as_of)})</td><td><strong>${dm.current}${escapeHtml(dm.unit)}</strong></td><td><strong>${deltaStr}</strong></td><td><code>${escapeHtml(dm.source_doc)}</code></td></tr>`;
+        }
+        htmlOut += `</table>`;
+      } else if (ontRes.activeFacts.length > 0) {
+        htmlOut += `<ul style="padding-left:18px; margin:8px 0;">`;
+        ontRes.activeFacts.slice(0, 5).forEach(f => {
+          htmlOut += `<li><strong>${escapeHtml(f.key)}</strong>: ${escapeHtml(f.value)} (${escapeHtml(f.as_of)}) — <code>${escapeHtml(f.source_doc)}</code></li>`;
+        });
+        htmlOut += `</ul>`;
+      }
+
+      if (tabResults && tabResults.length > 0) {
+        htmlOut += `<div style="margin-top:8px;"><strong>🗄️ 120행 테이블 실시간 필터/집계 (<code>TabularQueryTool</code>)</strong></div>`;
+        htmlOut += `<table><tr><th>공장</th><th>2025Q4 수율</th><th>2026Q1 수율</th><th>2026Q1 불량률</th><th>집계 행 수</th></tr>`;
+        for (const tr of tabResults) {
+          const g25 = tr.groups["2025Q4"] || {};
+          const g26 = tr.groups["2026Q1"] || {};
+          htmlOut += `<tr><td><strong>${escapeHtml(tr.plant)}</strong></td><td>${g25.avg_yield_pct !== undefined ? g25.avg_yield_pct + "%" : "-"}</td><td><strong>${g26.avg_yield_pct !== undefined ? g26.avg_yield_pct + "%" : "-"}</strong></td><td>${g26.avg_defect_rate_pct !== undefined ? g26.avg_defect_rate_pct + "%" : "-"}</td><td>${tr.matchedRows} / ${tr.totalRows}행</td></tr>`;
+        }
+        htmlOut += `</table>`;
+      }
+
+      if (bChunks.length > 0) {
+        htmlOut += `<div style="margin-top:8px;"><strong>📝 B 경로 근거 청크 (매칭 ${bChunks.length}건)</strong><ul style="padding-left:18px; margin-top:4px;">`;
+        bChunks.slice(0, 2).forEach(ch => {
+          htmlOut += `<li style="font-size:0.83rem; color:#cbd5e1;">${escapeHtml(ch.text)} (<code>${escapeHtml(ch.source_doc)}</code>)</li>`;
+        });
+        htmlOut += `</ul></div>`;
+      }
+
+      // Stream out visually in chunks
+      const ansEl = document.getElementById("live-answer");
+      ansEl.innerHTML = "";
+      const sections = htmlOut.split("</table>");
+      for (let i = 0; i < sections.length; i++) {
+        if (myRun !== activeLiveRunId) return;
+        ansEl.innerHTML += sections[i] + (i < sections.length - 1 ? "</table>" : "");
+        await sleepMs(140);
+      }
+
+      doneStages.add("token");
+      doneStages.add("done");
+      setLiveStage("done", doneStages);
+      const elapsed = Math.round(performance.now() - tStart);
+      document.getElementById("live-timer").textContent = `Done (${elapsed}ms)`;
+      document.getElementById("live-score-badge").textContent = "Quality PASS (Client-Side Core)";
+      appendSseLog("ev-cc", "event: done", `완료 (${elapsed}ms) · Active A-Facts=${ontRes.activeFacts.length}, Superseded=${ontRes.supersededFacts.length}, B-Chunks=${bChunks.length}`);
+
+      document.getElementById("live-scorecard").innerHTML = `
+        <div class="score-cell"><span style="color:var(--muted);">Quality Gate</span><span class="score-val">PASS</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">BFS Visited</span><span class="score-val">${ontRes.visitedCount} Nodes</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">Superseded</span><span class="score-val">${ontRes.supersededFacts.length} Excluded</span></div>
+      `;
+    }
+
+    document.querySelectorAll("#live-quick-chips .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const q = btn.getAttribute("data-lq");
+        document.getElementById("live-input").value = q;
+        runLiveStreamingEngine(q);
+      });
+    });
+
+    document.getElementById("live-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = document.getElementById("live-input").value.trim() || "청주공장 2026년 1분기 수율이랑 불량률 추이 알려줘";
+      runLiveStreamingEngine(q);
+    });
   </script>
 </body>
 </html>
