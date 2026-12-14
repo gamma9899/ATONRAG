@@ -331,13 +331,14 @@ def ensure_v2_agent_stores(
     base_dir = Path(cache_root) / agent.agent_id
     ont_path = base_dir / "ontology.sqlite"
     idx_path = base_dir / "index.sqlite"
+    norm_dir = base_dir / "normalized_docs"
 
     playbook_cfg: dict[str, Any] = {}
     if agent.pipeline_path and Path(agent.pipeline_path).exists():
         playbook_cfg = yaml.safe_load(Path(agent.pipeline_path).read_text(encoding="utf-8")) or {}
     playbook_text = load_playbook(agent.playbook_path) if agent.playbook_path else ""
 
-    if not ont_path.exists() or not idx_path.exists():
+    if not ont_path.exists() or not idx_path.exists() or not norm_dir.exists():
         run_dual_track_ingest(
             agent_id=agent.agent_id,
             manifest_path=agent.manifest_path,
@@ -386,6 +387,7 @@ def _run_v2_into_state(
             pass
 
     store, index_db, playbook_cfg, playbook_text = ensure_v2_agent_stores(agent)
+    norm_docs_dir = Path(store.db_path).parent / "normalized_docs"
     try:
         res = run_agentic_workflow(
             query,
@@ -397,6 +399,7 @@ def _run_v2_into_state(
             playbook_text=playbook_text,
             llm_client=llm_client,
             on_event=on_event,
+            normalized_docs_dir=norm_docs_dir,
         )
     finally:
         store.close()
@@ -415,6 +418,8 @@ def _run_v2_into_state(
     state["superseded_facts"] = res["superseded_facts"]
     state["derived_metrics"] = res["derived_metrics"]
     state["tabular_results"] = res["tabular_results"]
+    state["file_inspect_results"] = res.get("file_inspect_results", [])
+    state["data_caveats"] = res.get("data_caveats", [])
     return state
 
 

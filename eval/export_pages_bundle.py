@@ -53,6 +53,11 @@ TOOL_REGISTRY_CATALOG: list[dict[str, str]] = [
         "trigger": "파이프라인 검증 규칙 로드 시 활성화",
         "role": "B 경로 서술 ↔ A 경로 확정 수치 대조 검증 및 `derive.OPS` 무LLM 연산",
     },
+    {
+        "tool_id": "FileInspectTool",
+        "trigger": "정규화 원문 미러(`normalized_docs/`) 생성 시 등록",
+        "role": "온톨로지 검증 문서 원문 정독(`grounded_read`) & 미등록 롱테일 폴백 Grep",
+    },
 ]
 
 
@@ -190,6 +195,19 @@ def export_bundle(out_dir: Path | str | None = None) -> dict[str, Path]:
             },
         }
 
+        # 6. Export normalized_docs mirrors + OGDA Data Caveats
+        superseded_source_docs = summary.get("ontology", {}).get("superseded_source_docs", [])
+        data_caveats = summary.get("ontology", {}).get("data_caveats", [])
+        norm_docs_map: dict[str, dict[str, Any]] = {}
+        norm_dir = Path(summary.get("normalized_docs_dir", ""))
+        if norm_dir.is_dir():
+            for md_file in sorted(norm_dir.glob("*.md")):
+                src_doc = md_file.name[:-3] if md_file.name.endswith(".md") else md_file.name
+                norm_docs_map[src_doc] = {
+                    "lines": md_file.read_text(encoding="utf-8").splitlines(),
+                    "is_superseded": src_doc in superseded_source_docs,
+                }
+
         superseded_edges = [e for e in ontology_graph.get("edges", []) if e.get("relation") == "supersedes"]
         bundle = {
             "agent_id": "neovolt",
@@ -207,6 +225,9 @@ def export_bundle(out_dir: Path | str | None = None) -> dict[str, Path]:
             "tabular_rows": tabular_rows,
             "golden_set": golden_set,
             "raw_sources": raw_sources,
+            "normalized_docs": norm_docs_map,
+            "data_caveats": data_caveats,
+            "superseded_source_docs": superseded_source_docs,
             "batch_summary": {
                 "raw_files_count": 9,
                 "a_facts_count": len(a_facts),
@@ -216,6 +237,8 @@ def export_bundle(out_dir: Path | str | None = None) -> dict[str, Path]:
                 "edges_count": len(ontology_graph.get("edges", [])),
                 "supersedes_count": len(superseded_edges),
                 "tabular_rows_count": len(tabular_rows),
+                "normalized_docs_count": len(norm_docs_map),
+                "caveats_count": len(data_caveats),
                 "tools_registered": len(TOOL_REGISTRY_CATALOG),
             },
         }

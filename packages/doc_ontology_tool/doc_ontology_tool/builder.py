@@ -298,8 +298,12 @@ def build_ontology_graph(
                     }
                 )
 
-    # 5. Generate `supersedes` edges within same (canonical_key, as_of)
+    # 5. Generate `supersedes` edges within same (canonical_key, as_of) & OGDA Data Caveats
     supersedes_count = 0
+    superseded_ids: set[str] = set()
+    winner_by_loser: dict[str, tuple[dict[str, Any], str]] = {}
+    losers_by_winner: dict[str, list[dict[str, Any]]] = {}
+
     for (c_key, as_of), group in a_fact_nodes_by_group.items():
         if len(group) < 2:
             continue
@@ -325,6 +329,74 @@ def build_ontology_graph(
                     }
                 )
                 supersedes_count += 1
+                superseded_ids.add(loser["node_id"])
+                winner_by_loser[loser["node_id"]] = (winner, reason)
+                losers_by_winner.setdefault(winner["node_id"], []).append(loser)
+
+    # 5b. OGDA-inspired Data Caveat / Pitfall Notes tagging
+    data_caveats: list[dict[str, Any]] = []
+    for loser_id, (winner, reason) in winner_by_loser.items():
+        node = store.get_node(loser_id)
+        if node is None:
+            continue
+        payload = dict(node.get("payload") or {})
+        m_key = payload.get("canonical_key") or payload.get("key") or node.get("label", "")
+        as_of = payload.get("as_of") or node.get("as_of", "")
+        caveat_str = (
+            f"⚠️ [Pitfall] 동일 지표({m_key}, {as_of})에 상위 권위 문서"
+            f"({winner.get('source_doc', '')})가 존재하여 배제됨 ({reason})"
+        )
+        payload["caveat"] = caveat_str
+        payload["superseded_by"] = winner["node_id"]
+        node["payload"] = payload
+        store.upsert_node(node)
+        data_caveats.append(
+            {
+                "node_id": loser_id,
+                "source_doc": node.get("source_doc", ""),
+                "severity": "pitfall",
+                "caveat": caveat_str,
+            }
+        )
+
+    for winner_id, loser_list in losers_by_winner.items():
+        node = store.get_node(winner_id)
+        if node is None:
+            continue
+        payload = dict(node.get("payload") or {})
+        loser_docs = ", ".join(sorted({str(lr.get("source_doc", "")) for lr in loser_list if lr.get("source_doc")}))
+        caveat_str = (
+            f"ℹ️ [Verified] 동일 지표 구버전/잠정 문서 {len(loser_list)}건"
+            f"({loser_docs})을 supersedes로 배제 후 확정 채택"
+        )
+        payload["caveat"] = caveat_str
+        node["payload"] = payload
+        store.upsert_node(node)
+        data_caveats.append(
+            {
+                "node_id": winner_id,
+                "source_doc": node.get("source_doc", ""),
+                "severity": "verified",
+                "caveat": caveat_str,
+            }
+        )
+
+    doc_fact_counts: dict[str, dict[str, int]] = {}
+    for fact in a_facts:
+        s_doc = str(fact.get("source_doc", "")).strip()
+        if not s_doc:
+            continue
+        counts = doc_fact_counts.setdefault(s_doc, {"active": 0, "superseded": 0})
+        if fact["node_id"] in superseded_ids:
+            counts["superseded"] += 1
+        else:
+            counts["active"] += 1
+
+    superseded_source_docs = sorted(
+        doc_name
+        for doc_name, cnt in doc_fact_counts.items()
+        if cnt["superseded"] >= 1 and cnt["active"] == 0
+    )
 
     # 6. Optional / Incomplete Golden Set reinforcement (Secondary)
     golden_edges = 0
@@ -371,4 +443,6 @@ def build_ontology_graph(
         "stats": graph_stats,
         "supersedes_edges": supersedes_count,
         "golden_hint_edges": golden_edges,
+        "data_caveats": data_caveats,
+        "superseded_source_docs": superseded_source_docs,
     }

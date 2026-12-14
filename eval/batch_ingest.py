@@ -230,6 +230,69 @@ def run_batch_ingest(
     return report
 
 
+def _write_normalized_doc_mirror(
+    norm_docs_dir: Path,
+    source_doc: str,
+    blocks: list[dict[str, Any]],
+    tags: list[str],
+    *,
+    large_table_threshold: int = 50,
+) -> dict[str, Any]:
+    """Write a read-only normalized markdown mirror preserving loc & full text/footnotes."""
+    lines: list[str] = [
+        f"# Source Document: {source_doc}",
+        f"tags: {', '.join(tags) if tags else 'none'}",
+        "",
+    ]
+    for blk in blocks:
+        b_type = blk.get("type", "text")
+        loc = blk.get("loc") or (f"page_{blk.get('page')}" if blk.get("page") is not None else "body")
+        if b_type == "text":
+            txt = str(blk.get("text", "")).strip()
+            if txt:
+                lines.append(f"[loc: {loc}]")
+                lines.extend(txt.splitlines())
+                lines.append("")
+        elif b_type == "grid":
+            headers = [str(h) for h in blk.get("headers", [])]
+            rows = blk.get("rows", [])
+            if len(rows) > large_table_threshold:
+                lines.append(f"[loc: {loc}] (Large Table: {len(rows)} rows — query via TabularQueryTool)")
+                if headers:
+                    lines.append("| " + " | ".join(headers) + " |")
+                    for row in rows[:3]:
+                        vals = (
+                            [str(row.get(h, "")) for h in headers]
+                            if isinstance(row, dict)
+                            else [str(c) for c in row]
+                        )
+                        lines.append("| " + " | ".join(vals) + " |")
+                lines.append("")
+            else:
+                lines.append(f"[loc: {loc}]")
+                if headers:
+                    lines.append("| " + " | ".join(headers) + " |")
+                    lines.append("| " + " | ".join("---" for _ in headers) + " |")
+                for row in rows:
+                    if isinstance(row, dict):
+                        vals = [str(row.get(h, "")) for h in headers]
+                    else:
+                        vals = [str(c) for c in row]
+                    lines.append("| " + " | ".join(vals) + " |")
+                lines.append("")
+
+    md_name = f"{Path(source_doc).name}.md"
+    out_file = norm_docs_dir / md_name
+    out_file.write_text("\n".join(lines), encoding="utf-8")
+    return {
+        "source_doc": source_doc,
+        "md_file": md_name,
+        "tags": list(tags),
+        "block_count": len(blocks),
+        "line_count": len(lines),
+    }
+
+
 def run_dual_track_ingest(
     agent_id: str,
     *,
@@ -292,6 +355,13 @@ def run_dual_track_ingest(
     all_a_tables: list[dict[str, Any]] = []
     all_b_chunks: list[dict[str, Any]] = []
 
+    norm_docs_dir = out_dir / "normalized_docs"
+    if norm_docs_dir.exists():
+        for stale in norm_docs_dir.glob("*.md"):
+            stale.unlink()
+    norm_docs_dir.mkdir(parents=True, exist_ok=True)
+    mirror_records: list[dict[str, Any]] = []
+
     for entry in manifest_data.get("files", []):
         rel_path = entry.get("rel_path", "")
         local_path = entry.get("local_path", "")
@@ -315,6 +385,9 @@ def run_dual_track_ingest(
             tags=tags,
             parsed_dir=str(parsed_dir) if parsed_dir else None,
         )
+        mirror_records.append(
+            _write_normalized_doc_mirror(norm_docs_dir, f_path.name, blocks, tags)
+        )
         dt = route_dual_track(
             blocks,
             source_doc=f_path.name,
@@ -326,6 +399,11 @@ def run_dual_track_ingest(
         all_a_facts.extend(dt["a_facts"])
         all_a_tables.extend(dt["a_tables"])
         all_b_chunks.extend(dt["b_chunks"])
+
+    (norm_docs_dir / "manifest.json").write_text(
+        json.dumps({"agent_id": agent_id, "documents": mirror_records}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     for chunk in all_b_chunks:
         index_db.add_prose_chunk(
@@ -363,6 +441,7 @@ def run_dual_track_ingest(
         "a_path_file": str(a_path_file),
         "index_db_path": str(index_db_path),
         "ontology_db_path": str(ontology_db_path),
+        "normalized_docs_dir": str(norm_docs_dir),
     }
 
 

@@ -121,6 +121,8 @@ async def chat_sync(req: ChatRequest) -> dict[str, Any]:
         "derived_keywords": result_state.get("derived_keywords", []),
         "network_trace": result_state.get("network_trace", {}),
         "superseded_facts": result_state.get("superseded_facts", []),
+        "file_inspect_results": result_state.get("file_inspect_results", []),
+        "data_caveats": result_state.get("data_caveats", []),
     }
 
 
@@ -183,6 +185,8 @@ async def chat_stream(req: ChatRequest) -> StreamingResponse:
                 "derived_keywords": final_state.get("derived_keywords", []),
                 "network_trace": final_state.get("network_trace", {}),
                 "superseded_facts": final_state.get("superseded_facts", []),
+                "file_inspect_results": final_state.get("file_inspect_results", []),
+                "data_caveats": final_state.get("data_caveats", []),
             }
             yield f"event: done\ndata: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
 

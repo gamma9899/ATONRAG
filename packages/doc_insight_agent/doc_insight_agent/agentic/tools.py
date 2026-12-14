@@ -366,8 +366,27 @@ class CrossCheckTool:
                     )
 
         # Compute operating margin if both revenue and operating profit exist in fact_by_key
-        rev_fact = next((v for k, v in fact_by_key.items() if "매출" in k or "revenue" in k.lower()), None)
-        op_fact = next((v for k, v in fact_by_key.items() if "영업이익" in k or "operating profit" in k.lower()), None)
+        rev_fact = fact_by_key.get("매출액") or next(
+            (
+                v
+                for k, v in fact_by_key.items()
+                if ("매출" in k or "revenue" in k.lower())
+                and "가이던스" not in k
+                and v.get("unit", "") != "%"
+            ),
+            None,
+        )
+        op_fact = fact_by_key.get("영업이익") or next(
+            (
+                v
+                for k, v in fact_by_key.items()
+                if ("영업이익" in k or "operating profit" in k.lower())
+                and "이익률" not in k
+                and "margin" not in k.lower()
+                and v.get("unit", "") != "%"
+            ),
+            None,
+        )
         if rev_fact and op_fact:
             cur_rev = rev_fact.get("numeric_value")
             cur_op = op_fact.get("numeric_value")
@@ -446,4 +465,214 @@ class CrossCheckTool:
             "warnings": warnings,
             "cross_check_pass": True,
             "tabular_count": len(tabular_results or []),
+        }
+
+
+_FILE_INSPECT_STOPWORDS = frozenset(
+    {
+        "알려줘",
+        "어떻게",
+        "뭐야",
+        "있는지",
+        "있어",
+        "관련",
+        "대해",
+        "대한",
+        "비교",
+        "정리",
+        "요약",
+        "언제야",
+        "언제",
+        "얼마",
+        "얼마야",
+        "무엇",
+        "어디",
+        "경우",
+        "이유",
+        "원인",
+        "내용",
+        "확인",
+        "결과",
+        "the",
+        "and",
+        "for",
+        "with",
+        "what",
+        "when",
+        "where",
+        "how",
+        "about",
+    }
+)
+
+_DEEP_SIGNAL_TERMS = (
+    "각주",
+    "단서",
+    "조항",
+    "조건",
+    "예외",
+    "기한",
+    "페널티",
+    "납기",
+    "전제",
+    "인증",
+    "계약",
+    "clause",
+    "footnote",
+    "condition",
+    "deadline",
+)
+
+
+class FileInspectTool:
+    """Ontology-Grounded constrained file reader (`grounded_read`) & long-tail `fallback_grep`.
+
+    Zero-LLM & Read-Only: strictly confined to normalized markdown mirrors inside `normalized_docs_dir`.
+    """
+
+    name = "FileInspectTool"
+
+    def _safe_resolve(self, root_dir: Path, filename: str) -> Path | None:
+        raw = str(filename).strip()
+        if not raw or "\x00" in raw or ".." in raw or "/" in raw or "\\" in raw:
+            return None
+        try:
+            root_resolved = root_dir.resolve()
+        except OSError:
+            return None
+        if not root_resolved.is_dir():
+            return None
+
+        cand_names = [raw] if raw.endswith(".md") else [f"{raw}.md", raw]
+        for cname in cand_names:
+            raw_cand = root_resolved / cname
+            if raw_cand.is_symlink():
+                return None
+            try:
+                resolved = raw_cand.resolve()
+            except OSError:
+                continue
+            if not resolved.is_relative_to(root_resolved):
+                continue
+            if resolved.is_file():
+                return resolved
+        return None
+
+    def _extract_tokens(self, query: str, query_terms: list[str] | None) -> list[str]:
+        combined = " ".join([query] + list(query_terms or []))
+        tokens = _tokenize(combined)
+        seen: set[str] = set()
+        out: list[str] = []
+        for tok in tokens:
+            low = tok.lower()
+            if len(low) < 2 or low in _FILE_INSPECT_STOPWORDS or low in seen:
+                continue
+            seen.add(low)
+            out.append(tok)
+        return out
+
+    def run(
+        self,
+        *,
+        normalized_docs_dir: str | Path,
+        query: str,
+        mode: str = "grounded_read",
+        allowed_source_docs: list[str] | None = None,
+        excluded_source_docs: list[str] | None = None,
+        query_terms: list[str] | None = None,
+        context_lines: int = 2,
+        max_hits: int = 5,
+    ) -> dict[str, Any]:
+        root_dir = Path(normalized_docs_dir)
+        excluded_set = {str(d).strip() for d in (excluded_source_docs or []) if str(d).strip()}
+        norm_mode = "fallback_grep" if mode == "fallback_grep" else "grounded_read"
+
+        candidates: list[tuple[str, Path]] = []
+        if norm_mode == "grounded_read":
+            seen_allowed: set[str] = set()
+            for doc in allowed_source_docs or []:
+                doc_name = str(doc).strip()
+                if not doc_name or doc_name in excluded_set or doc_name in seen_allowed:
+                    continue
+                seen_allowed.add(doc_name)
+                resolved = self._safe_resolve(root_dir, doc_name)
+                if resolved is not None:
+                    candidates.append((doc_name, resolved))
+        else:
+            if root_dir.is_dir():
+                for md_path in sorted(root_dir.glob("*.md")):
+                    if md_path.is_symlink():
+                        continue
+                    base_doc = md_path.name[:-3] if md_path.name.endswith(".md") else md_path.name
+                    if base_doc in excluded_set or md_path.name in excluded_set:
+                        continue
+                    resolved = self._safe_resolve(root_dir, md_path.name)
+                    if resolved is not None:
+                        candidates.append((base_doc, resolved))
+
+        search_tokens = self._extract_tokens(query, query_terms)
+        q_low = query.lower()
+        active_deep_terms = [t for t in _DEEP_SIGNAL_TERMS if t in q_low]
+
+        hits: list[dict[str, Any]] = []
+        inspected_files: list[str] = []
+
+        for source_doc, file_path in candidates:
+            inspected_files.append(source_doc)
+            try:
+                lines = file_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            except OSError:
+                continue
+
+            current_loc = "body"
+            scored_lines: list[tuple[int, float, str, list[str]]] = []
+            for idx, line in enumerate(lines):
+                stripped = line.strip()
+                if stripped.startswith("[loc:") and stripped.endswith("]"):
+                    current_loc = stripped[5:-1].strip() or "body"
+                    continue
+                if not stripped or stripped.startswith("# Source Document:") or stripped.startswith("tags:"):
+                    continue
+
+                low_line = stripped.lower()
+                matched = [tok for tok in search_tokens if tok.lower() in low_line]
+                deep_hits = [ds for ds in active_deep_terms if ds in low_line]
+                if not matched and not deep_hits:
+                    continue
+                score = float(len(matched)) + (0.6 * float(len(deep_hits)))
+                # Reward distinctive longer tokens (entity/spec codes)
+                score += sum(0.3 for tok in matched if len(tok) >= 4)
+                scored_lines.append((idx, score, current_loc, matched + deep_hits))
+
+            scored_lines.sort(key=lambda item: item[1], reverse=True)
+            covered: set[int] = set()
+            for idx, score, loc_label, matched_terms in scored_lines:
+                if idx in covered:
+                    continue
+                start = max(0, idx - context_lines)
+                end = min(len(lines) - 1, idx + context_lines)
+                for c_idx in range(start, end + 1):
+                    covered.add(c_idx)
+                excerpt_lines = [ln for ln in lines[start : end + 1] if ln.strip()]
+                hits.append(
+                    {
+                        "source_doc": source_doc,
+                        "loc": loc_label,
+                        "line_start": start + 1,
+                        "line_end": end + 1,
+                        "score": round(score, 2),
+                        "matched_terms": list(dict.fromkeys(matched_terms)),
+                        "excerpt": "\n".join(excerpt_lines),
+                    }
+                )
+
+        hits.sort(key=lambda h: h["score"], reverse=True)
+        return {
+            "tool": "FileInspectTool",
+            "mode": norm_mode,
+            "audit_mode": norm_mode,
+            "allowed_docs": list(allowed_source_docs or []),
+            "excluded_superseded_docs": sorted(excluded_set),
+            "inspected_files": inspected_files,
+            "hits": hits[:max_hits],
         }

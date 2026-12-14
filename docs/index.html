@@ -483,7 +483,7 @@
 
           <div class="panel">
             <div class="panel-title">
-              <span>🧰 배치 시점 자동 등록 Batch Tool Registry (5종)</span>
+              <span>🧰 배치 시점 자동 등록 Batch Tool Registry (6종 · Hybrid FileInspectTool 포함)</span>
               <span style="font-size:0.75rem; color:var(--green);">Auto-Registered</span>
             </div>
             <div id="batch-treg-cards" class="tool-registry-grid"></div>
@@ -523,9 +523,10 @@
         <h3 id="artifact-explorer-anchor" style="font-family:'Outfit',sans-serif; font-size:1.2rem; margin: 24px 0 8px;">🔎 1-2. 배치 생성 산출물 실물 탐색기 (온톨로지 노드 · 엣지 · A경로 <code>exp</code> · 120행 DB)</h3>
         <p class="sec-sub" style="margin-bottom:12px;">단순 요약 수치가 아니라 실제로 빌드된 온톨로지 노드 75개, 엣지 445개, <code>supersedes</code> 충돌 판별, A경로 JSON <code>exp</code> 설명문을 직접 검색하고 클릭해 검사할 수 있습니다.</p>
         <div class="sub-tabs" id="artifact-tabs">
-          <button type="button" class="sub-tab-btn active" data-atab="nodes">🕸️ 온톨로지 노드 (<span id="cnt-nodes">75</span>)</button>
-          <button type="button" class="sub-tab-btn" data-atab="edges">🔗 엣지 &amp; supersedes (<span id="cnt-edges">445</span>)</button>
-          <button type="button" class="sub-tab-btn" data-atab="afacts">📄 A경로 JSON + exp (<span id="cnt-afacts">30</span>)</button>
+          <button type="button" class="sub-tab-btn active" data-atab="nodes">🕸️ 온톨로지 노드 (<span id="cnt-nodes">77</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="edges">🔗 엣지 &amp; supersedes (<span id="cnt-edges">457</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="afacts">📄 A경로 JSON + exp (<span id="cnt-afacts">31</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="caveats">⚠️ Data Caveats (<span id="cnt-caveats">17</span>)</button>
           <button type="button" class="sub-tab-btn" data-atab="tabular">🗄️ 120행 생산 데이터 전체</button>
         </div>
         <div class="viewer-box" id="artifact-viewer-box"></div>
@@ -554,6 +555,7 @@
             <button type="button" class="chip-btn selected" data-sc="exec_multihop">🔥 3-Hop 전사 심화 복합 질의: 1Q 재무·원가/수율 교차검증 + 2Q 가이던스·수주리스크 보고서</button>
             <button type="button" class="chip-btn" data-sc="conflict_3way">🛡️ 3-Way 버전 충돌 검증: v3 최종 vs v1 초안 vs 임시 xlsx 정합성 감사</button>
             <button type="button" class="chip-btn" data-sc="plant_strategy">🗄️ 전 공장 수율 비교 + 2Q 울산2공장 정상화 &amp; CAPEX 전략 분석</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_inspect">🔍 하이브리드 정밀판독 &amp; 롱테일 폴백: ApexAuto 인증 단서조항(각주) + 코마츠테크 장비 납기</button>
           </div>
           <form id="sim-form" class="query-bar">
             <input id="sim-input" type="text" value="2026년 1분기 전사 재무성과를 확정치 기준으로 전분기 대비 분석하고, 수익성 하락 원인을 원자재 단가와 공장별 생산 수율 데이터까지 교차 검증한 뒤, 2분기 가이던스 및 북미 고객사 수주 리스크 대응 전략까지 경영 보고서로 작성해줘." />
@@ -619,6 +621,7 @@
               <button type="button" class="chip-btn" data-lq="청주공장 2026년 1분기 수율과 불량률 추이를 울산1공장, 울산2공장과 비교해줘">🏭 미등록 자유 질의: 청주공장 vs 울산1·2공장 수율 비교</button>
               <button type="button" class="chip-btn" data-lq="네오볼트 영업이익과 당기순이익 전분기 대비 변화 및 2분기 목표 영업이익률은?">📉 지표+가이던스: 영업이익·순이익 QoQ 및 2분기 목표</button>
               <button type="button" class="chip-btn" data-lq="ApexAuto 수주 리스크와 연간 CAPEX 투자 규모 및 2분기 매출 가이던스 알려줘">🌐 수주+전략: ApexAuto 리스크 · 연간 CAPEX · 2Q 가이던스</button>
+              <button type="button" class="chip-btn" data-lq="코마츠테크 장비 납기와 ApexAuto UL9540A 인증 단서조항은?">🔎 미등록 롱테일 + 각주 질의 (FileInspectTool): 코마츠테크 납기 · UL9540A 단서조항</button>
             </div>
             <form id="live-form" class="query-bar">
               <input id="live-input" type="text" value="2026년 1분기 재무성과와 수익성 하락 원인을 리튬 단가, 공장별 수율, 2분기 북미 수주 리스크까지 교차 분석해줘" />
@@ -633,6 +636,7 @@
             <span class="stage-pill" data-st="ontology_network">ontology_network (BFS)</span>
             <span class="stage-pill" data-st="hop_1">hop_1 (APathFact)</span>
             <span class="stage-pill" data-st="replan">dynamic_replan (Hop 2)</span>
+            <span class="stage-pill" data-st="file_inspect">file_inspect (OGDA)</span>
             <span class="stage-pill" data-st="cross_check">cross_check &amp; derive.OPS</span>
             <span class="stage-pill" data-st="done">done</span>
           </div>
@@ -711,17 +715,17 @@
           <ul>
             <li><code>exp</code> 주도 개념·인과·동일문서 엣지 생성</li>
             <li>3-Way 충돌에서도 <code>supersedes</code>로 확정본 선별</li>
-            <li>질문만 있는 불완전 골든셋도 안전 보강</li>
+            <li>OGDA 스타일 <code>Data Caveat</code>(Pitfall) 자동 태깅</li>
             <li>파생어 전개로 상위어↔세목 즉시 연결</li>
           </ul>
         </div>
         <div class="arch-card">
-          <div class="arch-step" style="color:var(--amber);">Step 4 · Tool Registry</div>
-          <h3>배치 도구 등록 &amp; 동적 멀티홉</h3>
+          <div class="arch-step" style="color:var(--amber);">Step 4 · Hybrid Escalation</div>
+          <h3>배치 도구 6종 &amp; 제약형 원문 판독</h3>
           <ul>
-            <li>배치 단계 5종 전용 Tool Card 자동 등록</li>
-            <li>중간 지표 괴리 시 Re-Hop 동적 편성</li>
-            <li><code>TabularQueryTool</code> Read-Only 120행 집계</li>
+            <li>Fast Path: <code>APathFact</code> · <code>BPathRag</code> · <code>TabularQueryTool</code></li>
+            <li>Deep Path: <code>FileInspectTool</code> (<code>grounded_read</code> / <code>fallback_grep</code>)</li>
+            <li>배제 문서는 스킵하고 <code>normalized_docs/</code>만 Read-Only 탐색</li>
             <li><code>derive.OPS</code> 무LLM 결정론적 수치 연산</li>
           </ul>
         </div>
@@ -781,11 +785,12 @@
       document.getElementById("cnt-nodes").textContent = nodesCnt;
       document.getElementById("cnt-edges").textContent = edgesCnt;
       document.getElementById("cnt-afacts").textContent = factsCnt;
+      document.getElementById("cnt-caveats").textContent = bs.caveats_count || (BUNDLE.data_caveats || []).length;
       document.getElementById("hero-metrics").innerHTML = `
-        <div class="metric-pill"><span class="dot-green"></span>117+ Pytest Passed</div>
-        <div class="metric-pill"><span class="dot-blue"></span>Zero-Core-Pollution</div>
+        <div class="metric-pill"><span class="dot-green"></span>122+ Pytest Passed</div>
+        <div class="metric-pill"><span class="dot-blue"></span>Zero-Core-Pollution · OGDA Hybrid</div>
         <div class="metric-pill"><span class="dot-purple"></span>${nodesCnt} Nodes · ${edgesCnt} Edges · ${supCnt} Supersedes</div>
-        <div class="metric-pill"><span class="dot-amber"></span>${bs.raw_files_count || 9} Fragmented Files · ${tabCnt}-Row DB</div>
+        <div class="metric-pill"><span class="dot-amber"></span>${bs.tools_registered || 6} Batch Tools · ${tabCnt}-Row DB · FileInspectTool</div>
       `;
     })();
 
@@ -912,7 +917,7 @@
           </div>`;
       }).join("");
     }
-    renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"]);
+    renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool", "FileInspectTool"]);
 
     (function renderBatchSummaryCells() {
       const bs = BUNDLE.batch_summary || {};
@@ -991,19 +996,19 @@
       await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("raw");
 
-      // Stage 1: Format-agnostic Routing
+      // Stage 1: Format-agnostic Routing + normalized_docs mirror
       setBatchStage("route", done);
-      appendBatchLog("ev-kw", "Stage 1: 형식 무관 파싱", "확장자 무관 전수 OOXML/PDF/CSV/SQLite 파싱 → 표·수치 Queue vs 비정형 서술 Queue vs >50행 대용량 Queue 분리");
+      appendBatchLog("ev-kw", "Stage 1: 형식 무관 파싱", `확장자 무관 전수 OOXML/PDF/CSV/SQLite 파싱 + normalized_docs/ 원문 미러 ${bs.normalized_docs_count || 9}종 생성`);
       appendBatchStageCard(
         "",
-        "STAGE 1 · DUAL ROUTER",
-        "1. 확장자 무관 파싱 &amp; 정형 / 비정형 Queue 분리 (동일 source_doc 공통키 보존)",
+        "STAGE 1 · DUAL ROUTER & NORMALIZED MIRROR",
+        `1. 확장자 무관 파싱 · Queue 분리 &amp; normalized_docs/ 원문 미러 (${bs.normalized_docs_count || 9}종) 구축`,
         `<div class="bstage-code">예시: [2026_1Q_경영실적_최종본_v3.pptx] ──▶ OOXML 파서 (표·문단 동시 분해)
   ├──▶ [정형 Queue (A)]   slide_1 표(매출 4,250억 / OP 340억 / 순이익 255억) ──▶ source_doc 보존
   └──▶ [비정형 Queue (B)] slide_2 경영진 코멘트 서술 문단 ─────────────────▶ source_doc 보존
 
-예시: [2026_월별_생산라인_실적.csv (120행)] ──▶ Row Threshold(&gt;50행) 감지
-  └──▶ [대용량 Table Queue (A-Meta)] 원천 전체를 JSON화하지 않고 스키마·query_ref 메타만 분리 등록</div>`
+[하이브리드 원문 미러] normalized_docs/&lt;source_doc&gt;.md (Read-Only · [loc] + 라인번호 보존)
+  └──▶ 50행 초과 CSV/DB는 스키마+3행 샘플만 미러링, 보고서는 각주·단서조항 포함 전수 보존</div>`
       );
       await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("route");
@@ -1050,43 +1055,43 @@ node_id: ${escapeHtml(sampleTbl.node_id || "A-TBL-01")} | rows: ${sampleTbl.row_
       await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("track_ab");
 
-      // Stage 3: Lightweight Ontology & Supersedes
+      // Stage 3: Lightweight Ontology & Supersedes + OGDA Data Caveats
       setBatchStage("ontology", done);
-      appendBatchLog("ev-kw", "Stage 3 (온톨로지 증강)", `exp 주도 개념·인과 엣지 구축 → 총 ${bs.nodes_count}노드 · ${bs.edges_count}엣지 생성 (3-Way 충돌 포함 ${bs.supersedes_count}개 supersedes 자동 판별)`);
+      appendBatchLog("ev-kw", "Stage 3 (온톨로지 증강)", `exp 주도 개념·인과 엣지 구축 → 총 ${bs.nodes_count}노드 · ${bs.edges_count}엣지 · ${bs.supersedes_count} supersedes + Data Caveat ${bs.caveats_count || 0}건 태깅`);
       const supLines = supEdges.slice(0, 4).map(e => {
         const srcN = nodeMap[e.src] || {};
         const dstN = nodeMap[e.dst] || {};
         return `• [채택 ★] ${e.src} (${srcN.label || ""}) ──supersedes──▶ [배제 ✕] ${e.dst} (${dstN.label || ""})`;
       }).join("\n");
+      const sampleCav = ((BUNDLE.data_caveats || [])[0] || {}).caveat || "";
       appendBatchStageCard(
         "st-ont",
-        "STAGE 3 · ONTOLOGY & SUPERSEDES",
-        `3. 2차 가공: exp 주도 경량 온톨로지 구축 (${bs.nodes_count}노드 · ${bs.edges_count}엣지 · ${bs.supersedes_count}건 supersedes)`,
+        "STAGE 3 · ONTOLOGY, SUPERSEDES & CAVEATS",
+        `3. 2차 가공: exp 주도 경량 온톨로지 (${bs.nodes_count}노드 · ${bs.edges_count}엣지 · Data Caveat ${bs.caveats_count || 0}건)`,
         `<div class="bstage-code">[자동 생성된 3-Way 버전 충돌 배제 엣지 실례 (OntologyStore 실제 데이터)]
 ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
 
-[관계망 확장 결과]
-• exp 텍스트 + 도메인 파생어 ──▶ Concept ↔ APathFact(has_metric) / Concept ↔ Concept(derived_from, caused_by)
-• 동일 source_doc 기반 ───────▶ APathFact ↔ BPathChunk(same_source_doc) 교차 연결
-• 불완전 골든셋 4건 ──────────▶ 경로 누락 항목은 안전 스킵, 유효 키워드만 golden_hint 가중치 부여</div>`
+[OGDA Data Caveat / Pitfall Note 자동 태깅 예시]
+• ${escapeHtml(sampleCav)}
+• 완전 배제 문서(${escapeHtml((BUNDLE.superseded_source_docs || []).join(", "))})는 FileInspectTool 탐색 대상에서 자동 제외</div>`
       );
       await sleepMs(320); if (myId !== activeBatchRun) return;
       done.add("ontology");
 
       // Stage 4: Tool Registry
       setBatchStage("treg", done);
-      renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"]);
-      appendBatchLog("ev-hop", "Stage 4 (Tool Registry)", `데이터 소스별 전용 접근 도구 5종 자동 등록 완료 (120행 생산DB -> TabularQueryTool Read-Only 타겟 바인딩)`);
+      renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool", "FileInspectTool"]);
+      appendBatchLog("ev-hop", "Stage 4 (Tool Registry)", `데이터 소스별 전용 접근 도구 6종 자동 등록 완료 (FileInspectTool Read-Only 하이브리드 판독 포함)`);
       appendBatchStageCard(
         "st-treg",
-        "STAGE 4 · TOOL REGISTRY",
-        "4. Batch Tool Registry 자동 등록 완료 — 런타임 동적 워크플로우 조립 준비 완료",
+        "STAGE 4 · TOOL REGISTRY (6 TOOLS)",
+        "4. Batch Tool Registry 6종 자동 등록 완료 — Ontology Fast Path + FileInspect Deep Path 결합 준비 완료",
         `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:#cbd5e1;">
           <div>
             • 온톨로지(${bs.nodes_count}노드) → <code>OntologyExpandTool</code> · A 팩트(${bs.a_facts_count}건) → <code>APathFactTool</code> · B 청크(${bs.b_chunks_count}건) → <code>BPathRagTool</code><br>
-            • 120행 생산 DB(<code>${escapeHtml(sampleTbl.node_id || "A-TBL-01")}</code>) → <code>TabularQueryTool</code> · 수치 검증 룰 → <code>CrossCheckTool</code>
+            • 120행 생산 DB → <code>TabularQueryTool</code> · 무LLM 검증 → <code>CrossCheckTool</code> · 정규화 미러(${bs.normalized_docs_count || 9}종) → <code>FileInspectTool</code>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="jump-artifacts-inline">🔎 아래 75노드·445엣지·120행 실물 탐색하기 ↓</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="jump-artifacts-inline">🔎 아래 ${bs.nodes_count}노드·${bs.edges_count}엣지·Caveats·120행 탐색하기 ↓</button>
         </div>`
       );
       document.getElementById("jump-artifacts-inline").addEventListener("click", () => {
@@ -1266,6 +1271,36 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
           </div>
         `;
         document.getElementById("art-fact-search").addEventListener("input", e => renderArtifactTab("afacts", "ALL", e.target.value));
+        return;
+      }
+
+      if (atab === "caveats") {
+        const caveats = BUNDLE.data_caveats || [];
+        const supDocs = BUNDLE.superseded_source_docs || [];
+        const filtered = caveats.filter(c => (filter1 === "ALL" || c.severity === filter1) && (!qLow || JSON.stringify(c).toLowerCase().includes(qLow)));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>OGDA Data Caveats / Pitfall Notes (${filtered.length} / ${caveats.length}건)</strong> · 완전 배제 문서: ${supDocs.map(d => `<code>${escapeHtml(d)}</code>`).join(", ") || "없음"}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="art-cav-sev" class="select-dark">
+                <option value="ALL" ${filter1 === "ALL" ? "selected" : ""}>전체 등급</option>
+                <option value="pitfall" ${filter1 === "pitfall" ? "selected" : ""}>pitfall (배제 경고)</option>
+                <option value="verified" ${filter1 === "verified" ? "selected" : ""}>verified (검증 채택)</option>
+              </select>
+              <input id="art-cav-search" class="filter-input" placeholder="파일/지표 검색" value="${escapeHtml(searchKw)}" />
+            </div>
+          </div>
+          <div class="scroll-box" style="max-height:320px;">
+            <table class="raw-table">
+              <thead><tr><th>severity</th><th>node_id</th><th>source_doc</th><th>caveat (OGDA Experience / Pitfall Note)</th></tr></thead>
+              <tbody>
+                ${filtered.map(c => `<tr><td><strong style="color:${c.severity === "pitfall" ? "#fb7185" : "#34d399"};">${escapeHtml(c.severity)}</strong></td><td><code>${escapeHtml(c.node_id)}</code></td><td><code>${escapeHtml(c.source_doc)}</code></td><td style="font-size:0.79rem;">${escapeHtml(c.caveat)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("art-cav-sev").addEventListener("change", e => renderArtifactTab("caveats", e.target.value, document.getElementById("art-cav-search").value));
+        document.getElementById("art-cav-search").addEventListener("input", e => renderArtifactTab("caveats", document.getElementById("art-cav-sev").value, e.target.value));
         return;
       }
 
@@ -1498,6 +1533,60 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
           { label: "Tabular Analyzed", val: "120 / 120 Rows" },
           { label: "Hops Executed", val: "2 Hops" }
         ]
+      },
+      hybrid_inspect: {
+        query: "ApexAuto 계약의 UL9540A 인증 지연 관련 각주 단서조항과, 울산2공장 5월 정상화의 전제가 되는 코마츠테크 장비 납기 일정을 확인해줘.",
+        reportTitle: "[네오볼트] 하이브리드 원문 정밀판독(FileInspectTool) · 계약 단서조항 & 설비 납기 감사 보고서",
+        reportMeta: "2-Tier Hybrid Escalation (Ontology Fast Path + FileInspectTool Deep Path: grounded_read & fallback_grep)  |  Zero-Hallucination",
+        coreKws: ["ApexAuto", "UL9540A", "단서조항", "코마츠테크", "납기"],
+        derivedKws: ["수주 리스크", "2Q 전략회의록", "울산2공장 수율", "normalized_docs"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "하이브리드 원문 판독 (OGDA)", exp: "온톨로지 검증 문서 범위 + 롱테일 미등록 고유명사 2단 에스컬레이션", source: "agentic/planner" },
+          { id: "STRAT", kind: "a_fact", x: 145, y: 145, label: "A: ApexAuto · 울산2공장", exp: "2Q 전략회의록 A/B 검색으로 검증된 허용 문서(allowed_source_docs) 확정", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "ORD", kind: "superseded", x: 505, y: 145, label: "v1초안 / 임시xlsx (제외)", exp: "Data Caveat Pitfall 기반 superseded 문서는 FileInspectTool 탐색 대상에서 자동 격리", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "FN1", kind: "b_chunk", x: 145, y: 255, label: "[각주 1] UL9540A 6월15일", exp: "grounded_read 판독: 6/15 초과 시 3Q 초도물량 15% 4Q 이연 & 페널티 면제", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "FN2", kind: "a_table", x: 505, y: 255, label: "[각주 2] 코마츠테크 5월10일", exp: "fallback_grep 판독: 코팅 노즐 모듈 교체 5/10 납품 확정 (울산2공장 91% 전제)", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" }
+        ],
+        edges: [
+          { from: "C0", to: "STRAT", label: "grounded_doc", color: "#38bdf8" },
+          { from: "C0", to: "ORD", label: "excluded_pitfall", color: "#fb7185" },
+          { from: "STRAT", to: "FN1", label: "grounded_read", color: "#34d399" },
+          { from: "STRAT", to: "FN2", label: "fallback_grep", color: "#fbbf24" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Fast Path) — 온톨로지 검증 문서 선별 & Data Caveat 확인", tools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool"], detail: "ApexAuto/울산2공장의 권위 문서로 2Q_경영전략_및_수주전망_회의록.docx를 식별하고 구버전 v1/임시 xlsx는 Pitfall 배제" },
+          { cls: "hop-2", title: "Hop 2 (Deep Path · grounded_read) — 각주/단서조항 원문 정독", tools: ["FileInspectTool"], detail: "청킹/요약 시 누락되기 쉬운 [각주 1] UL9540A 인증 기한(6월 15일)·15% 이연·페널티 면제 조항을 라인 단위로 정밀 발췌" },
+          { cls: "hop-2", title: "Hop 3 (Deep Path · fallback_grep) — 미등록 고유명사 '코마츠테크' 포착", tools: ["FileInspectTool"], detail: "온톨로지 사전에 없는 롱테일 고유명사 '코마츠테크'를 배제 문서 제외 후 normalized_docs/ grep으로 찾아 [각주 2] 5월 10일 납품 확정" }
+        ],
+        superseded: "※ OGDA 제약형 격리: <code>FileInspectTool</code> 실행 시 <code>Data Caveat(Pitfall)</code>으로 판별된 <code>초안_v1.pptx</code>·<code>임시.xlsx</code>는 읽기 대상에서 자동 제외되었습니다.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>하이브리드 정밀판독 결론:</strong> 경량 온톨로지가 선별한 <code>2026_2Q_경영전략_및_수주전망_회의록.docx</code> 정규화 원문 미러를 <code>FileInspectTool</code>이 직접 판독한 결과, ① 북미 <strong>ApexAuto 계약의 UL9540A 인증 기한은 2026년 6월 15일</strong>(초과 시 3분기 초도 물량 15% 4분기 자동 이연·페널티 면제)이며, ② 울산2공장 5월 정상화의 전제 조건인 <strong>코마츠테크(KomatsuTech) 코팅 노즐 모듈 납기는 5월 10일 확정</strong>입니다.
+          </div>
+          <h4>1. 계약 단서조항 &amp; 설비 납기 원문 발췌 내역 (<code>FileInspectTool</code> 감사 로그)</h4>
+          <table>
+            <tr><th>조회 모드 (audit_mode)</th><th>허용 검증 문서</th><th>위치 &amp; 라인</th><th>핵심 확인 조건 / 수치</th></tr>
+            <tr><td><code>grounded_read</code></td><td><code>2Q_경영전략_회의록.docx</code></td><td><code>body (L8-L12)</code></td><td>UL9540A 인증 <strong>2026년 6월 15일</strong> 지연 시 3Q 초도물량 <strong>15%</strong> 4Q 이연 · 페널티 면제</td></tr>
+            <tr><td><code>fallback_grep</code></td><td><code>2Q_경영전략_회의록.docx</code></td><td><code>body (L9-L13)</code></td><td>일본 장비사 <strong>코마츠테크(KomatsuTech)</strong> 노즐 모듈 교체 <strong>5월 10일 납품 확정</strong></td></tr>
+          </table>
+          <h4>2. 왜 순수 RAG/온톨로지 단독 대비 하이브리드(<code>OGDA + FileInspectTool</code>)가 우월한가?</h4>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--green);">3. 청킹 손실 복구 (<code>grounded_read</code>)</strong><br><br>
+              • 표 아래 <strong>[각주 1]</strong> 단서조항(<em>"페널티 면제 · 15% 자동 이연"</em>)은 정형 KPI 테이블에는 들어가지 않아 A 경로 팩트에서 빠질 수 있으나, 검증된 문서 한정의 원문 정독으로 100% 복원했습니다.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--amber);">4. 컨텍스트 폭발 없는 롱테일 대응 (<code>fallback_grep</code>)</strong><br><br>
+              • 파생어 사전에 전혀 등록하지 않은 <strong>"코마츠테크"</strong> 질의에도 <code>v1 초안</code>·<code>임시 xlsx</code>를 먼저 제외(Pitfall 격리)한 뒤 정규화 미러만 스캔해 1회 호출로 정확한 납기를 찾았습니다.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Audit Mode", val: "Grounded + Grep" },
+          { label: "Pitfall Docs Isolated", val: "2 Excluded" }
+        ]
       }
     };
 
@@ -1616,7 +1705,9 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
       e.preventDefault();
       const rawQ = document.getElementById("sim-input").value.trim();
       const q = rawQ || SCENARIOS.exec_multihop.query;
-      if ((q.includes("충돌") || q.includes("사업부") || q.includes("임시") || q.includes("초안")) && !q.includes("원인")) {
+      if ((q.includes("각주") || q.includes("단서") || q.includes("코마츠") || q.includes("UL9540A") || q.includes("납기")) && !q.includes("재무성과")) {
+        renderScenario("hybrid_inspect", rawQ || null);
+      } else if ((q.includes("충돌") || q.includes("사업부") || q.includes("임시") || q.includes("초안")) && !q.includes("원인")) {
         renderScenario("conflict_3way", rawQ || null);
       } else if ((q.includes("울산1") || q.includes("청주") || q.includes("CAPEX")) && !q.includes("재무성과")) {
         renderScenario("plant_strategy", rawQ || null);
@@ -1896,6 +1987,109 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
       return derived;
     }
 
+    const FI_STOPWORDS = new Set(["알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과"]);
+    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|clause|footnote|condition|deadline/i;
+
+    function tokenizeStemsKo(text) {
+      if (!text) return [];
+      const raw = (text.toLowerCase().match(/[a-z0-9\uac00-\ud7af]+/g) || []).filter(t => t.length > 1 || t.charCodeAt(0) >= 0xac00);
+      const out = [];
+      for (const t of raw) {
+        let stem = t;
+        for (const suf of JOSA) {
+          if (t.endsWith(suf) && t.length > suf.length + 1) {
+            stem = t.slice(0, -suf.length);
+            break;
+          }
+        }
+        if (stem && !out.includes(stem)) out.push(stem);
+      }
+      return out;
+    }
+
+    function runFileInspectReal(query, ontRes, bChunks, preDerivedTerms) {
+      const normDocs = BUNDLE.normalized_docs || {};
+      const supDocs = new Set(BUNDLE.superseded_source_docs || []);
+      const qStems = tokenizeStemsKo(query).filter(t => t.length >= 2 && !FI_STOPWORDS.has(t));
+      const allDocs = Object.keys(normDocs);
+      if (allDocs.length === 0) return null;
+
+      const verifiedDocs = [];
+      const seenDoc = new Set();
+      for (const item of [...(ontRes.activeFacts || []), ...(bChunks || [])]) {
+        const sd = String(item.source_doc || "").trim();
+        if (sd && !supDocs.has(sd) && !seenDoc.has(sd)) {
+          seenDoc.add(sd);
+          verifiedDocs.push(sd);
+        }
+      }
+
+      const evBlob = [
+        ...(ontRes.activeFacts || []).map(f => `${f.key} ${f.value} ${f.exp}`),
+        ...(bChunks || []).map(c => c.text)
+      ].join(" ").toLowerCase();
+      const missingToks = qStems.filter(t => !evBlob.includes(t.toLowerCase()));
+
+      const wantsDeep = FI_DEEP_RE.test(query);
+      const needsFallback = (ontRes.activeFacts.length === 0 && bChunks.length === 0) || missingToks.length > 0;
+      if (!wantsDeep && !needsFallback) return null;
+
+      const scanDocList = (docList, modeLabel, searchTerms) => {
+        const hits = [];
+        const inspected = [];
+        for (const docName of docList) {
+          const entry = normDocs[docName];
+          if (!entry || entry.is_superseded || supDocs.has(docName)) continue;
+          inspected.push(docName);
+          const lines = entry.lines || [];
+          let curLoc = "body";
+          const scored = [];
+          lines.forEach((ln, idx) => {
+            const st = String(ln || "").trim();
+            if (st.startsWith("[loc:") && st.endsWith("]")) {
+              curLoc = st.slice(5, -1).trim() || "body";
+              return;
+            }
+            if (!st || st.startsWith("# Source Document:") || st.startsWith("tags:")) return;
+            const low = st.toLowerCase();
+            const matched = searchTerms.filter(t => low.includes(t.toLowerCase()));
+            if (matched.length > 0) {
+              const sc = matched.length + matched.filter(t => t.length >= 4).length * 0.4;
+              scored.push({ idx, sc, loc: curLoc, matched });
+            }
+          });
+          scored.sort((a, b) => b.sc - a.sc);
+          const covered = new Set();
+          for (const item of scored) {
+            if (covered.has(item.idx)) continue;
+            const start = Math.max(0, item.idx - 2);
+            const end = Math.min(lines.length - 1, item.idx + 2);
+            for (let k = start; k <= end; k++) covered.add(k);
+            const excerpt = lines.slice(start, end + 1).filter(x => String(x).trim()).join("\n");
+            hits.push({
+              source_doc: docName,
+              loc: item.loc,
+              line_start: start + 1,
+              line_end: end + 1,
+              score: Number(item.sc.toFixed(2)),
+              matched_terms: Array.from(new Set(item.matched)),
+              excerpt
+            });
+          }
+        }
+        hits.sort((a, b) => b.score - a.score);
+        return { mode: modeLabel, inspected, excluded: Array.from(supDocs), hits: hits.slice(0, 5) };
+      };
+
+      const groundedTerms = Array.from(new Set([...qStems, ...(preDerivedTerms || [])]));
+      if (wantsDeep && verifiedDocs.length > 0) {
+        const res = scanDocList(verifiedDocs, "grounded_read", groundedTerms);
+        if (res.hits.length > 0) return res;
+      }
+      const fallbackTerms = Array.from(new Set([...(missingToks.length ? missingToks : qStems), ...(preDerivedTerms || [])]));
+      return scanDocList(allDocs.filter(d => !supDocs.has(d)), "fallback_grep", fallbackTerms);
+    }
+
     let activeLiveRunId = 0;
     function setLiveStage(cur, doneSet) {
       document.querySelectorAll("#live-stages .stage-pill").forEach(el => {
@@ -2019,6 +2213,19 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
       }
       done.add("replan");
 
+      // Stage 5.5: Ontology-Grounded Hybrid FileInspectTool (grounded_read / fallback_grep)
+      let fileInspectRes = null;
+      const fiCandidate = runFileInspectReal(query, ontRes, bChunks, []);
+      if (fiCandidate && (fiCandidate.hits.length > 0 || fiCandidate.mode === "fallback_grep")) {
+        fileInspectRes = fiCandidate;
+        setLiveStage("file_inspect", done);
+        usedTools.push("FileInspectTool");
+        renderLiveToolStrip(usedTools);
+        appendSseLog("ev-hop", `event: file_inspect (${fiCandidate.mode})`, `검증 문서 판독=[${fiCandidate.inspected.slice(0, 3).join(", ")}] · Pitfall 배제=[${fiCandidate.excluded.join(", ")}] · 원문 매칭 ${fiCandidate.hits.length}건`);
+        await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      }
+      done.add("file_inspect");
+
       // Stage 6: CrossCheck & derive.OPS
       setLiveStage("cross_check", done);
       usedTools.push("CrossCheckTool");
@@ -2064,6 +2271,15 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
           evHtml += `<li style="font-size:0.84rem; margin-bottom:4px; color:#cbd5e1;">${escapeHtml(ch.text)} (<code>${escapeHtml(ch.source_doc)}</code>)</li>`;
         });
         evHtml += `</ul>`;
+      }
+
+      if (fileInspectRes && fileInspectRes.hits.length > 0) {
+        evHtml += `<h4>4. <code>FileInspectTool</code> 원문 정밀 판독 결과 (<span style="color:var(--amber);">audit_mode: ${escapeHtml(fileInspectRes.mode)}</span> · 배제 문서 ${fileInspectRes.excluded.length}건 격리)</h4>`;
+        evHtml += `<table><tr><th>source_doc</th><th>위치 / 라인</th><th>매칭 토큰</th><th>정규화 원문 발췌 (청킹 손실 복구)</th></tr>`;
+        for (const h of fileInspectRes.hits) {
+          evHtml += `<tr><td><code>${escapeHtml(h.source_doc)}</code></td><td><code>${escapeHtml(h.loc)}</code><br>L${h.line_start}-L${h.line_end}</td><td>${h.matched_terms.map(t => `<code>${escapeHtml(t)}</code>`).join(" ")}</td><td style="font-size:0.81rem; color:#e2e8f0; white-space:pre-wrap;">${escapeHtml(h.excerpt)}</td></tr>`;
+        }
+        evHtml += `</table>`;
       }
 
       document.getElementById("live-evidence-body").innerHTML = evHtml || "<p>매칭된 구조화 근거가 없습니다.</p>";

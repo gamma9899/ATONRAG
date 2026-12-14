@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from pathlib import Path
 from typing import Any, Callable
 
 from doc_ontology_tool.graph_store import OntologyStore
@@ -13,6 +14,7 @@ from doc_insight_agent.agentic.tools import (
     APathFactTool,
     BPathRagTool,
     CrossCheckTool,
+    FileInspectTool,
     OntologyExpandTool,
     TabularQueryTool,
 )
@@ -128,6 +130,24 @@ def _synthesize_deterministic_answer(
                     lines.append(f"  - 기간별 집계: {' → '.join(summary_parts)}")
         lines.append("")
 
+    # 4. Ontology-Grounded File Inspection hits (`FileInspectTool`)
+    file_inspect_results = accumulated.get("file_inspect_results", [])
+    hits_shown = 0
+    fi_lines: list[str] = []
+    for fi in file_inspect_results:
+        mode = fi.get("mode", "grounded_read")
+        for hit in fi.get("hits", [])[:4]:
+            excerpt = re.sub(r"\s+", " ", str(hit.get("excerpt", ""))).strip()
+            fi_lines.append(
+                f"- **[{mode}] `{hit.get('source_doc')}`** (`{hit.get('loc', 'body')}`, "
+                f"L{hit.get('line_start')}-L{hit.get('line_end')}): {excerpt}"
+            )
+            hits_shown += 1
+    if hits_shown > 0:
+        lines.append("#### 4. 원문 정밀 판독 결과 (`FileInspectTool` · Ontology-Grounded Hybrid)")
+        lines.extend(fi_lines)
+        lines.append("")
+
     return "\n".join(lines).strip()
 
 
@@ -142,8 +162,9 @@ def run_agentic_workflow(
     playbook_text: str = "",
     llm_client: Any = None,
     on_event: Callable[[str, dict[str, Any]], None] | None = None,
+    normalized_docs_dir: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Execute v2 dynamic multi-hop workflow over OntologyStore + IndexDB + Tabular sources."""
+    """Execute v2 dynamic multi-hop workflow over OntologyStore + IndexDB + Tabular + FileInspect sources."""
     cfg = config or Config.from_env()
     bdg = budget or Budget.from_config(cfg)
     planner = DynamicWorkflowPlanner()
@@ -152,7 +173,43 @@ def run_agentic_workflow(
     fact_tool = APathFactTool()
     rag_tool = BPathRagTool()
     tabular_tool = TabularQueryTool()
+    file_inspect_tool = FileInspectTool()
     crosscheck_tool = CrossCheckTool()
+
+    norm_dir: Path | None = None
+    if normalized_docs_dir is not None:
+        norm_dir = Path(normalized_docs_dir)
+    elif getattr(store, "db_path", ":memory:") != ":memory:":
+        norm_dir = Path(store.db_path).parent / "normalized_docs"
+    has_normalized_docs = bool(norm_dir and norm_dir.is_dir())
+
+    # Pre-compute superseded source docs & OGDA Data Caveats from OntologyStore
+    superseded_ids_all = {e["dst"] for e in store.list_edges(relation="supersedes")}
+    doc_status_counts: dict[str, dict[str, int]] = {}
+    store_caveats: list[dict[str, Any]] = []
+    for node in store.list_nodes(kind="a_fact"):
+        s_doc = str(node.get("source_doc", "")).strip()
+        if s_doc:
+            cnt = doc_status_counts.setdefault(s_doc, {"active": 0, "superseded": 0})
+            if node["node_id"] in superseded_ids_all:
+                cnt["superseded"] += 1
+            else:
+                cnt["active"] += 1
+        caveat = (node.get("payload") or {}).get("caveat")
+        if caveat:
+            store_caveats.append(
+                {
+                    "node_id": node["node_id"],
+                    "source_doc": s_doc,
+                    "severity": "pitfall" if node["node_id"] in superseded_ids_all else "verified",
+                    "caveat": caveat,
+                }
+            )
+    superseded_source_docs = sorted(
+        doc_name
+        for doc_name, cnt in doc_status_counts.items()
+        if cnt["superseded"] >= 1 and cnt["active"] == 0
+    )
 
     def emit(ev: str, data: dict[str, Any]) -> None:
         if on_event is not None:
@@ -166,11 +223,17 @@ def run_agentic_workflow(
         "a_tables": [],
         "b_chunks": [],
         "tabular_results": [],
+        "file_inspect_results": [],
+        "data_caveats": store_caveats,
+        "superseded_source_docs": superseded_source_docs,
+        "has_normalized_docs": has_normalized_docs,
         "derived_metrics": [],
         "network_trace": {"query_keywords": [], "derived_keywords": [], "nodes": [], "edges": [], "visited_hops": {}},
         "executed_sigs": set(),
         "queried_table_ids": set(),
         "causal_hop_done": False,
+        "file_inspect_grounded_done": False,
+        "file_inspect_fallback_done": False,
     }
 
     hops_log: list[dict[str, Any]] = []
@@ -316,6 +379,38 @@ def run_agentic_workflow(
                     }
                 )
 
+            elif tool_name == "FileInspectTool" and norm_dir is not None:
+                fi_mode = str(args.get("mode", "grounded_read"))
+                accumulated["executed_sigs"].add(f"FileInspectTool:{fi_mode}")
+                res = file_inspect_tool.run(
+                    normalized_docs_dir=norm_dir,
+                    query=args.get("query", query),
+                    mode=fi_mode,
+                    allowed_source_docs=args.get("allowed_source_docs"),
+                    excluded_source_docs=args.get("excluded_source_docs"),
+                    query_terms=args.get("query_terms"),
+                )
+                accumulated["file_inspect_results"].append(res)
+                emit(
+                    "file_inspect",
+                    {
+                        "mode": res["mode"],
+                        "audit_mode": res["audit_mode"],
+                        "inspected_files": res["inspected_files"],
+                        "excluded_superseded_docs": res["excluded_superseded_docs"],
+                        "hits_count": len(res["hits"]),
+                    },
+                )
+                step_summaries.append(
+                    {
+                        "tool": tool_name,
+                        "purpose": step.get("purpose", ""),
+                        "mode": res["mode"],
+                        "inspected_files": res["inspected_files"],
+                        "hits_count": len(res["hits"]),
+                    }
+                )
+
         hop_record = {"hop": hop_index, "steps": step_summaries}
         hops_log.append(hop_record)
         emit("hop_result", hop_record)
@@ -368,8 +463,9 @@ def run_agentic_workflow(
     n_active = len(accumulated["active_a_facts"])
     n_anchored = sum(1 for f in accumulated["active_a_facts"] if f.get("source_doc"))
     n_b = len(accumulated["b_chunks"])
-    anchor_rate = round(n_anchored / n_active, 3) if n_active else (1.0 if n_b else 0.0)
-    has_evidence = (n_active + n_b + len(accumulated["tabular_results"])) > 0
+    n_file_hits = sum(len(r.get("hits", [])) for r in accumulated["file_inspect_results"])
+    anchor_rate = round(n_anchored / n_active, 3) if n_active else (1.0 if (n_b or n_file_hits) else 0.0)
+    has_evidence = (n_active + n_b + len(accumulated["tabular_results"]) + n_file_hits) > 0
 
     scorecard = {
         "summary": {
@@ -416,4 +512,6 @@ def run_agentic_workflow(
         "superseded_facts": accumulated["superseded_a_facts"],
         "derived_metrics": cross_result["derived_metrics"],
         "tabular_results": accumulated["tabular_results"],
+        "file_inspect_results": accumulated["file_inspect_results"],
+        "data_caveats": accumulated["data_caveats"],
     }

@@ -10,6 +10,99 @@ logger = logging.getLogger(__name__)
 
 _CAUSAL_PATTERNS = ("원인", "이유", "왜", "배경", "요인", "why", "cause", "reason", "driver")
 _COMPARE_PATTERNS = ("변했", "비교", "대비", "추이", "증감", "변화", "qoq", "yoy", "trend", "change")
+_DEEP_READ_PATTERNS = (
+    "각주",
+    "단서",
+    "조항",
+    "조건",
+    "예외",
+    "기한",
+    "페널티",
+    "납기",
+    "전제",
+    "인증",
+    "세부",
+    "일정",
+    "계약",
+    "리스크",
+    "clause",
+    "footnote",
+    "condition",
+    "deadline",
+)
+_GENERIC_QUERY_TOKENS = frozenset(
+    {
+        "알려줘",
+        "어떻게",
+        "뭐야",
+        "있는지",
+        "있어",
+        "관련",
+        "대해",
+        "대한",
+        "비교",
+        "정리",
+        "요약",
+        "언제야",
+        "언제",
+        "얼마",
+        "얼마야",
+        "무엇",
+        "어디",
+        "장비",
+        "일정",
+        "내용",
+        "확인",
+        "결과",
+        "기준",
+        "분기",
+        "전년",
+        "전분기",
+        "당기",
+    }
+)
+_JOSA_SUFFIXES = (
+    "에서는",
+    "에서도",
+    "으로",
+    "에서",
+    "까지",
+    "부터",
+    "에게",
+    "은",
+    "는",
+    "이",
+    "가",
+    "을",
+    "를",
+    "의",
+    "에",
+    "로",
+    "과",
+    "와",
+    "도",
+    "만",
+)
+
+
+def _extract_distinctive_tokens(query: str) -> list[str]:
+    raw_words = re.findall(r"[가-힣A-Za-z0-9_]+", query)
+    out: list[str] = []
+    seen: set[str] = set()
+    for w in raw_words:
+        stem = w
+        for suf in _JOSA_SUFFIXES:
+            if w.endswith(suf) and len(w) > len(suf) + 1:
+                stem = w[: -len(suf)]
+                break
+        if len(stem) < 2:
+            continue
+        low = stem.lower()
+        if low in _GENERIC_QUERY_TOKENS or low in seen:
+            continue
+        seen.add(low)
+        out.append(stem)
+    return out
 
 
 class DynamicWorkflowPlanner:
@@ -114,6 +207,82 @@ class DynamicWorkflowPlanner:
                     )
                     queried_table_ids.add(tid)
                     break  # One primary tabular drill-down per hop unless another hop is needed
+
+        # Trigger 3 & 4: Ontology-Grounded Hybrid File Inspection (OGDA constrained read & long-tail fallback)
+        has_norm = bool(accumulated.get("has_normalized_docs"))
+        superseded_docs = sorted({str(d) for d in accumulated.get("superseded_source_docs", []) if d})
+        superseded_set = set(superseded_docs)
+
+        verified_docs: list[str] = []
+        seen_docs: set[str] = set()
+        for item in list(accumulated.get("active_a_facts", [])) + list(accumulated.get("b_chunks", [])):
+            s_doc = str(item.get("source_doc", "")).strip()
+            if s_doc and s_doc not in superseded_set and s_doc not in seen_docs:
+                seen_docs.add(s_doc)
+                verified_docs.append(s_doc)
+
+        file_inspect_scheduled = False
+        if (
+            has_norm
+            and not accumulated.get("file_inspect_grounded_done")
+            and verified_docs
+            and any(p in q_low for p in _DEEP_READ_PATTERNS)
+        ):
+            steps.append(
+                {
+                    "tool": "FileInspectTool",
+                    "args": {
+                        "mode": "grounded_read",
+                        "allowed_source_docs": verified_docs,
+                        "excluded_source_docs": superseded_docs,
+                        "query": query,
+                        "query_terms": derived_kws[:8],
+                    },
+                    "purpose": "온톨로지 검증 문서 대상 원문 정밀 판독 (각주·단서조항·예외 조건 확인)",
+                }
+            )
+            accumulated["file_inspect_grounded_done"] = True
+            file_inspect_scheduled = True
+
+        if has_norm and not file_inspect_scheduled and not accumulated.get("file_inspect_fallback_done"):
+            distinctive_tokens = _extract_distinctive_tokens(query)
+            evidence_parts = [
+                f"{f.get('key', '')} {f.get('value', '')} {f.get('exp', '')}"
+                for f in accumulated.get("active_a_facts", [])
+            ]
+            evidence_parts.extend(str(c.get("text", "")) for c in accumulated.get("b_chunks", []))
+            for fi in accumulated.get("file_inspect_results", []):
+                evidence_parts.extend(str(h.get("excerpt", "")) for h in fi.get("hits", []))
+            evidence_blob = " ".join(evidence_parts).lower()
+
+            missing_tokens = [tok for tok in distinctive_tokens if tok.lower() not in evidence_blob]
+            no_primary_evidence = (
+                len(accumulated.get("active_a_facts", [])) == 0
+                and len(accumulated.get("b_chunks", [])) == 0
+            )
+            grounded_missed = (
+                bool(accumulated.get("file_inspect_grounded_done"))
+                and not any(r.get("hits") for r in accumulated.get("file_inspect_results", []))
+                and len(missing_tokens) >= 1
+            )
+            weak_long_tail = len(missing_tokens) >= 1 and not bool(
+                accumulated.get("file_inspect_grounded_done")
+            )
+
+            if no_primary_evidence or grounded_missed or weak_long_tail:
+                steps.append(
+                    {
+                        "tool": "FileInspectTool",
+                        "args": {
+                            "mode": "fallback_grep",
+                            "excluded_source_docs": superseded_docs,
+                            "query": query,
+                            "query_terms": missing_tokens or distinctive_tokens,
+                        },
+                        "purpose": "미등록 롱테일 질의 대응 — 배제 문서 제외 전체 정규화 원문 폴백 Grep",
+                    }
+                )
+                accumulated["file_inspect_fallback_done"] = True
 
         # Optional LLM dynamic planning enhancement when live LLM is active
         if llm_client is not None and not steps and hop_index < max_hops - 1:

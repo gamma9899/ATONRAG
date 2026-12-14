@@ -232,6 +232,11 @@ window.ATON_RUNTIME_BUNDLE = {
       "tool_id": "CrossCheckTool",
       "trigger": "파이프라인 검증 규칙 로드 시 활성화",
       "role": "B 경로 서술 ↔ A 경로 확정 수치 대조 검증 및 `derive.OPS` 무LLM 연산"
+    },
+    {
+      "tool_id": "FileInspectTool",
+      "trigger": "정규화 원문 미러(`normalized_docs/`) 생성 시 등록",
+      "role": "온톨로지 검증 문서 원문 정독(`grounded_read`) & 미등록 롱테일 폴백 Grep"
     }
   ],
   "a_facts": [
@@ -239,7 +244,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-7eb28d27",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_1/table_1",
       "key": "매출액",
       "value": "4,250억원",
@@ -261,7 +266,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-5a6b641c",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_1/table_1",
       "key": "영업이익",
       "value": "340억원",
@@ -283,7 +288,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-5095348a",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_1/table_1",
       "key": "당기순이익",
       "value": "255억원",
@@ -305,7 +310,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-d64b9fc3",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_2",
       "key": "EV셀 출하량 확대로 전사 매출액",
       "value": "4,250억원",
@@ -328,7 +333,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-a2cf08fa",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_2",
       "key": "04",
       "value": "0억원",
@@ -351,7 +356,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-95fec0c8",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_2",
       "key": "리 라인 초기 가동 안정화 비용으로 영업이익",
       "value": "340억원",
@@ -374,7 +379,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-29f9dad2",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
       "loc": "slide_2",
       "key": "41",
       "value": "0억원",
@@ -397,7 +402,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-ae09208d",
       "record_type": "fact",
       "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
       "loc": "sheet_1:매출집계_잠정",
       "key": "EV셀 매출",
       "value": "2720",
@@ -419,7 +424,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-b3667550",
       "record_type": "fact",
       "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
       "loc": "sheet_1:매출집계_잠정",
       "key": "ESS 매출",
       "value": "1400",
@@ -441,7 +446,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-5d7c12a6",
       "record_type": "fact",
       "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
       "loc": "sheet_1:매출집계_잠정",
       "key": "매출액",
       "value": "4120",
@@ -463,7 +468,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-d62b786c",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_이슈보고서.pdf",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
       "loc": "page_0",
       "key": "Lithium Price",
       "value": "14.75",
@@ -485,7 +490,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-49d65618",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_이슈보고서.pdf",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
       "loc": "page_0",
       "key": "Ulsan Plant 2 Yield",
       "value": "84.5",
@@ -507,7 +512,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-f6deebdc",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_이슈보고서.pdf",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
       "loc": "page_0",
       "key": "up yield decline to",
       "value": "84.5%",
@@ -530,7 +535,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-b2c37ca3",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_분석노트.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
       "loc": "section_1",
       "key": "물 가격 상승으로 1분기 리튬 단가가 전분기",
       "value": "12.5USD/kg",
@@ -553,7 +558,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-bc2d9c60",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_분석노트.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
       "loc": "section_1",
       "key": "에서",
       "value": "14.75USD/kg",
@@ -576,7 +581,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-0627116f",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_분석노트.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
       "loc": "section_1",
       "key": "공장 EV셀 신규 생산라인의 초기 가동 수율",
       "value": "84.5%",
@@ -599,7 +604,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-dabde938",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_분석노트.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
       "loc": "table_1",
       "key": "리튬 단가",
       "value": "14.75 USD/kg",
@@ -621,7 +626,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-8b53f458",
       "record_type": "fact",
       "source_doc": "202604_배터리원가_분석노트.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
       "loc": "table_1",
       "key": "울산2공장 수율",
       "value": "84.5%",
@@ -643,7 +648,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-e1c12456",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
       "loc": "slide_1/table_1",
       "key": "매출액",
       "value": "4,180억원",
@@ -665,7 +670,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-65d07ee7",
       "record_type": "fact",
       "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
       "loc": "slide_1/table_1",
       "key": "영업이익",
       "value": "370억원",
@@ -687,7 +692,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-7d7939f9",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "section_1",
       "key": "북미 완성차 고객사 ApexAuto 향",
       "value": "1.2조원",
@@ -710,7 +715,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-308ce36d",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "section_1",
       "key": "5월 중 안정화를 완료해 2분기 목표 수율",
       "value": "91.0%",
@@ -733,7 +738,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-INL-cd61f4c9",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "section_1",
       "key": "50",
       "value": "0억원",
@@ -753,10 +758,33 @@ window.ATON_RUNTIME_BUNDLE = {
       "exp": "네오볼트 2026Q2 확정 50: 0억원 — 500억원 [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]"
     },
     {
+      "node_id": "A-INL-cee0724d",
+      "record_type": "fact",
+      "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "loc": "section_1",
+      "key": "15일까지 지연될 경우 3분기 초도 물량의",
+      "value": "15%",
+      "numeric_value": 15.0,
+      "unit": "%",
+      "as_of": "2026Q2",
+      "status": "confirmed",
+      "entity": "네오볼트",
+      "prev_value": null,
+      "prev_numeric_value": null,
+      "prev_as_of": null,
+      "tags": [
+        "strategy_note",
+        "docx",
+        "inline_metric"
+      ],
+      "exp": "네오볼트 2026Q2 확정 15일까지 지연될 경우 3분기 초도 물량의: 15% — 15일까지 지연될 경우 3분기 초도 물량의 15% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]"
+    },
+    {
       "node_id": "A-e046d4a1",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "table_1",
       "key": "매출 가이던스",
       "value": "4,600억원",
@@ -778,7 +806,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-057e5f16",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "table_1",
       "key": "목표 영업이익률",
       "value": "10.5%",
@@ -800,7 +828,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-6b154609",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "table_1",
       "key": "울산2공장 목표 수율",
       "value": "91.0%",
@@ -822,7 +850,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-11c6929f",
       "record_type": "fact",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "table_1",
       "key": "연간 CAPEX",
       "value": "3,800억원",
@@ -844,7 +872,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-ee45b1a0",
       "record_type": "fact",
       "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
       "loc": "sheet_1:수주파이프라인",
       "key": "북미 EV셀 3세대 예상규모",
       "value": "12000",
@@ -866,7 +894,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-d44d2947",
       "record_type": "fact",
       "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
       "loc": "sheet_1:수주파이프라인",
       "key": "유럽 ESS 그리드 예상규모",
       "value": "4500",
@@ -888,7 +916,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-c6e18415",
       "record_type": "fact",
       "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
       "loc": "sheet_1:수주파이프라인",
       "key": "국내 ESS 2차 예상규모",
       "value": "2800",
@@ -912,7 +940,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-TBL-1652412c",
       "record_type": "table_meta",
       "source_doc": "2026_월별_생산라인_실적.csv",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_월별_생산라인_실적.csv",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_월별_생산라인_실적.csv",
       "loc": "sheet_1",
       "table_name": "2026_월별_생산라인_실적",
       "columns": [
@@ -947,7 +975,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "avg": 2.05
         }
       },
-      "query_ref": "csv:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_월별_생산라인_실적.csv",
+      "query_ref": "csv:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_월별_생산라인_실적.csv",
       "tags": [
         "production_table",
         "csv"
@@ -959,7 +987,7 @@ window.ATON_RUNTIME_BUNDLE = {
       "node_id": "A-TBL-520642e9",
       "record_type": "table_meta",
       "source_doc": "2026_생산실적_rdb.sqlite",
-      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_생산실적_rdb.sqlite",
+      "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_생산실적_rdb.sqlite",
       "loc": "rdb_table:line_performance",
       "table_name": "line_performance",
       "columns": [
@@ -994,7 +1022,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "avg": 1.74
         }
       },
-      "query_ref": "sqlite:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_생산실적_rdb.sqlite::line_performance",
+      "query_ref": "sqlite:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_생산실적_rdb.sqlite::line_performance",
       "tags": [
         "production_rdb",
         "sqlite"
@@ -1089,12 +1117,13 @@ window.ATON_RUNTIME_BUNDLE = {
       "chunk_id": "B-46701ec3",
       "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
       "loc": "section_1",
-      "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.",
+      "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.\n[각주 1 - 계약 단서조항] ApexAuto 3세대 EV셀 계약에는 UL9540A 열폭주 인증이 2026년 6월 15일까지 지연될 경우 3분기 초도 물량의 15%가 4분기로 자동 이연되는 페널티 면제 단서조항이 포함되어 있다.\n[각주 2 - 설비 납기] 울산2공장 5월 수율 안정화는 일본 장비사 코마츠테크(KomatsuTech)의 코팅 노즐 모듈 교체(5월 10일 납품 확정) 완료를 전제로 한다.",
       "page": 1,
       "linked_a_nodes": [
         "A-INL-7d7939f9",
         "A-INL-308ce36d",
         "A-INL-cd61f4c9",
+        "A-INL-cee0724d",
         "A-e046d4a1",
         "A-057e5f16",
         "A-6b154609",
@@ -1469,72 +1498,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-7eb28d27",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-        "loc": "slide_1/table_1",
-        "exp": "네오볼트 2026Q1 확정 매출액: 4,250억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-7eb28d27",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
-          "loc": "slide_1/table_1",
-          "key": "매출액",
-          "value": "4,250억원",
-          "numeric_value": 4250.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": "4,040억원",
-          "prev_numeric_value": 4040.0,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "authoritative_report",
-            "pptx"
-          ],
-          "exp": "네오볼트 2026Q1 확정 매출액: 4,250억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
-        "node_id": "A-5a6b641c",
-        "kind": "a_fact",
-        "label": "영업이익",
-        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-        "loc": "slide_1/table_1",
-        "exp": "네오볼트 2026Q1 확정 영업이익: 340억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-5a6b641c",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
-          "loc": "slide_1/table_1",
-          "key": "영업이익",
-          "value": "340억원",
-          "numeric_value": 340.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": "410억원",
-          "prev_numeric_value": 410.0,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "authoritative_report",
-            "pptx"
-          ],
-          "exp": "네오볼트 2026Q1 확정 영업이익: 340억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
-          "canonical_key": "영업이익"
-        }
-      },
-      {
         "node_id": "A-5095348a",
         "kind": "a_fact",
         "label": "당기순이익",
@@ -1547,7 +1510,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-5095348a",
           "record_type": "fact",
           "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "loc": "slide_1/table_1",
           "key": "당기순이익",
           "value": "255억원",
@@ -1568,40 +1531,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-INL-d64b9fc3",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-        "loc": "slide_2",
-        "exp": "네오볼트 2026Q1 확정 EV셀 출하량 확대로 전사 매출액: 4,250억원 — EV셀 출하량 확대로 전사 매출액은 4,250억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-INL-d64b9fc3",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
-          "loc": "slide_2",
-          "key": "EV셀 출하량 확대로 전사 매출액",
-          "value": "4,250억원",
-          "numeric_value": 4250.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "authoritative_report",
-            "pptx",
-            "inline_metric"
-          ],
-          "exp": "네오볼트 2026Q1 확정 EV셀 출하량 확대로 전사 매출액: 4,250억원 — EV셀 출하량 확대로 전사 매출액은 4,250억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
         "node_id": "A-INL-a2cf08fa",
         "kind": "a_fact",
         "label": "04",
@@ -1614,7 +1543,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-a2cf08fa",
           "record_type": "fact",
           "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "loc": "slide_2",
           "key": "04",
           "value": "0억원",
@@ -1649,40 +1578,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-INL-95fec0c8",
-        "kind": "a_fact",
-        "label": "영업이익",
-        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-        "loc": "slide_2",
-        "exp": "네오볼트 2026Q1 확정 리 라인 초기 가동 안정화 비용으로 영업이익: 340억원 — 리 라인 초기 가동 안정화 비용으로 영업이익은 340억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-INL-95fec0c8",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
-          "loc": "slide_2",
-          "key": "리 라인 초기 가동 안정화 비용으로 영업이익",
-          "value": "340억원",
-          "numeric_value": 340.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "authoritative_report",
-            "pptx",
-            "inline_metric"
-          ],
-          "exp": "네오볼트 2026Q1 확정 리 라인 초기 가동 안정화 비용으로 영업이익: 340억원 — 리 라인 초기 가동 안정화 비용으로 영업이익은 340억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
-          "canonical_key": "영업이익"
-        }
-      },
-      {
         "node_id": "A-INL-29f9dad2",
         "kind": "a_fact",
         "label": "41",
@@ -1695,7 +1590,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-29f9dad2",
           "record_type": "fact",
           "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "loc": "slide_2",
           "key": "41",
           "value": "0억원",
@@ -1730,171 +1625,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-ae09208d",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-        "loc": "sheet_1:매출집계_잠정",
-        "exp": "네오볼트 2026Q1 잠정 EV셀 매출: 2720억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-        "status": "provisional",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-ae09208d",
-          "record_type": "fact",
-          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
-          "loc": "sheet_1:매출집계_잠정",
-          "key": "EV셀 매출",
-          "value": "2720",
-          "numeric_value": 2720.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "provisional",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "provisional_sheet",
-            "xlsx"
-          ],
-          "exp": "네오볼트 2026Q1 잠정 EV셀 매출: 2720억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
-        "node_id": "A-b3667550",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-        "loc": "sheet_1:매출집계_잠정",
-        "exp": "네오볼트 2026Q1 잠정 ESS 매출: 1400억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-        "status": "provisional",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-b3667550",
-          "record_type": "fact",
-          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
-          "loc": "sheet_1:매출집계_잠정",
-          "key": "ESS 매출",
-          "value": "1400",
-          "numeric_value": 1400.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "provisional",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "provisional_sheet",
-            "xlsx"
-          ],
-          "exp": "네오볼트 2026Q1 잠정 ESS 매출: 1400억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
-        "node_id": "A-5d7c12a6",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-        "loc": "sheet_1:매출집계_잠정",
-        "exp": "네오볼트 2026Q1 잠정 매출액: 4120억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-        "status": "provisional",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-5d7c12a6",
-          "record_type": "fact",
-          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
-          "loc": "sheet_1:매출집계_잠정",
-          "key": "매출액",
-          "value": "4120",
-          "numeric_value": 4120.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "provisional",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "provisional_sheet",
-            "xlsx"
-          ],
-          "exp": "네오볼트 2026Q1 잠정 매출액: 4120억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
-        "node_id": "A-d62b786c",
-        "kind": "a_fact",
-        "label": "리튬 단가",
-        "source_doc": "202604_배터리원가_이슈보고서.pdf",
-        "loc": "page_0",
-        "exp": "네오볼트 2026Q1 일반 Lithium Price: 14.75USD/kg (비교 기준 2025Q4: 12.5) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
-        "status": "unknown",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-d62b786c",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_이슈보고서.pdf",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
-          "loc": "page_0",
-          "key": "Lithium Price",
-          "value": "14.75",
-          "numeric_value": 14.75,
-          "unit": "USD/kg",
-          "as_of": "2026Q1",
-          "status": "unknown",
-          "entity": "네오볼트",
-          "prev_value": "12.5",
-          "prev_numeric_value": 12.5,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "cost_issue_report",
-            "pdf"
-          ],
-          "exp": "네오볼트 2026Q1 일반 Lithium Price: 14.75USD/kg (비교 기준 2025Q4: 12.5) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
-          "canonical_key": "리튬 단가"
-        }
-      },
-      {
-        "node_id": "A-49d65618",
-        "kind": "a_fact",
-        "label": "울산2공장 수율",
-        "source_doc": "202604_배터리원가_이슈보고서.pdf",
-        "loc": "page_0",
-        "exp": "네오볼트 2026Q1 일반 Ulsan Plant 2 Yield: 84.5% (비교 기준 2025Q4: 91.2) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
-        "status": "unknown",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-49d65618",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_이슈보고서.pdf",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
-          "loc": "page_0",
-          "key": "Ulsan Plant 2 Yield",
-          "value": "84.5",
-          "numeric_value": 84.5,
-          "unit": "%",
-          "as_of": "2026Q1",
-          "status": "unknown",
-          "entity": "네오볼트",
-          "prev_value": "91.2",
-          "prev_numeric_value": 91.2,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "cost_issue_report",
-            "pdf"
-          ],
-          "exp": "네오볼트 2026Q1 일반 Ulsan Plant 2 Yield: 84.5% (비교 기준 2025Q4: 91.2) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
-          "canonical_key": "울산2공장 수율"
-        }
-      },
-      {
         "node_id": "A-INL-f6deebdc",
         "kind": "a_fact",
         "label": "up yield decline to",
@@ -1907,7 +1637,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-f6deebdc",
           "record_type": "fact",
           "source_doc": "202604_배터리원가_이슈보고서.pdf",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
           "loc": "page_0",
           "key": "up yield decline to",
           "value": "84.5%",
@@ -1942,40 +1672,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-INL-b2c37ca3",
-        "kind": "a_fact",
-        "label": "리튬 단가",
-        "source_doc": "202604_배터리원가_분석노트.docx",
-        "loc": "section_1",
-        "exp": "네오볼트 2026Q1 일반 물 가격 상승으로 1분기 리튬 단가가 전분기: 12.5USD/kg — 물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg [출처: 202604_배터리원가_분석노트.docx section_1]",
-        "status": "unknown",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-INL-b2c37ca3",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
-          "loc": "section_1",
-          "key": "물 가격 상승으로 1분기 리튬 단가가 전분기",
-          "value": "12.5USD/kg",
-          "numeric_value": 12.5,
-          "unit": "USD/kg",
-          "as_of": "2026Q1",
-          "status": "unknown",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "cost_issue_note",
-            "docx",
-            "inline_metric"
-          ],
-          "exp": "네오볼트 2026Q1 일반 물 가격 상승으로 1분기 리튬 단가가 전분기: 12.5USD/kg — 물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg [출처: 202604_배터리원가_분석노트.docx section_1]",
-          "canonical_key": "리튬 단가"
-        }
-      },
-      {
         "node_id": "A-INL-bc2d9c60",
         "kind": "a_fact",
         "label": "에서",
@@ -1988,7 +1684,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-bc2d9c60",
           "record_type": "fact",
           "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
           "loc": "section_1",
           "key": "에서",
           "value": "14.75USD/kg",
@@ -2023,172 +1719,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-INL-0627116f",
-        "kind": "a_fact",
-        "label": "울산2공장 수율",
-        "source_doc": "202604_배터리원가_분석노트.docx",
-        "loc": "section_1",
-        "exp": "네오볼트 2026Q1 일반 공장 EV셀 신규 생산라인의 초기 가동 수율: 84.5% — 공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5% [출처: 202604_배터리원가_분석노트.docx section_1]",
-        "status": "unknown",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-INL-0627116f",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
-          "loc": "section_1",
-          "key": "공장 EV셀 신규 생산라인의 초기 가동 수율",
-          "value": "84.5%",
-          "numeric_value": 84.5,
-          "unit": "%",
-          "as_of": "2026Q1",
-          "status": "unknown",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "cost_issue_note",
-            "docx",
-            "inline_metric"
-          ],
-          "exp": "네오볼트 2026Q1 일반 공장 EV셀 신규 생산라인의 초기 가동 수율: 84.5% — 공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5% [출처: 202604_배터리원가_분석노트.docx section_1]",
-          "canonical_key": "울산2공장 수율"
-        }
-      },
-      {
-        "node_id": "A-dabde938",
-        "kind": "a_fact",
-        "label": "리튬 단가",
-        "source_doc": "202604_배터리원가_분석노트.docx",
-        "loc": "table_1",
-        "exp": "네오볼트 2026Q1 확정 리튬 단가: 14.75 USD/kg (비교 기준 2025Q4: 12.5 USD/kg) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-dabde938",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
-          "loc": "table_1",
-          "key": "리튬 단가",
-          "value": "14.75 USD/kg",
-          "numeric_value": 14.75,
-          "unit": "USD/kg",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": "12.5 USD/kg",
-          "prev_numeric_value": 12.5,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "cost_issue_note",
-            "docx"
-          ],
-          "exp": "네오볼트 2026Q1 확정 리튬 단가: 14.75 USD/kg (비교 기준 2025Q4: 12.5 USD/kg) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
-          "canonical_key": "리튬 단가"
-        }
-      },
-      {
-        "node_id": "A-8b53f458",
-        "kind": "a_fact",
-        "label": "울산2공장 수율",
-        "source_doc": "202604_배터리원가_분석노트.docx",
-        "loc": "table_1",
-        "exp": "네오볼트 2026Q1 확정 울산2공장 수율: 84.5% (비교 기준 2025Q4: 91.2%) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
-        "status": "confirmed",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-8b53f458",
-          "record_type": "fact",
-          "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
-          "loc": "table_1",
-          "key": "울산2공장 수율",
-          "value": "84.5%",
-          "numeric_value": 84.5,
-          "unit": "%",
-          "as_of": "2026Q1",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": "91.2%",
-          "prev_numeric_value": 91.2,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "cost_issue_note",
-            "docx"
-          ],
-          "exp": "네오볼트 2026Q1 확정 울산2공장 수율: 84.5% (비교 기준 2025Q4: 91.2%) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
-          "canonical_key": "울산2공장 수율"
-        }
-      },
-      {
-        "node_id": "A-e1c12456",
-        "kind": "a_fact",
-        "label": "매출액",
-        "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-        "loc": "slide_1/table_1",
-        "exp": "네오볼트 2026Q1 잠정 매출액: 4,180억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
-        "status": "provisional",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-e1c12456",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
-          "loc": "slide_1/table_1",
-          "key": "매출액",
-          "value": "4,180억원",
-          "numeric_value": 4180.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "provisional",
-          "entity": "네오볼트",
-          "prev_value": "4,040억원",
-          "prev_numeric_value": 4040.0,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "draft_report",
-            "pptx"
-          ],
-          "exp": "네오볼트 2026Q1 잠정 매출액: 4,180억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
-          "canonical_key": "매출액"
-        }
-      },
-      {
-        "node_id": "A-65d07ee7",
-        "kind": "a_fact",
-        "label": "영업이익",
-        "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-        "loc": "slide_1/table_1",
-        "exp": "네오볼트 2026Q1 잠정 영업이익: 370억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
-        "status": "provisional",
-        "as_of": "2026Q1",
-        "payload": {
-          "node_id": "A-65d07ee7",
-          "record_type": "fact",
-          "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
-          "loc": "slide_1/table_1",
-          "key": "영업이익",
-          "value": "370억원",
-          "numeric_value": 370.0,
-          "unit": "억원",
-          "as_of": "2026Q1",
-          "status": "provisional",
-          "entity": "네오볼트",
-          "prev_value": "410억원",
-          "prev_numeric_value": 410.0,
-          "prev_as_of": "2025Q4",
-          "tags": [
-            "draft_report",
-            "pptx"
-          ],
-          "exp": "네오볼트 2026Q1 잠정 영업이익: 370억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
-          "canonical_key": "영업이익"
-        }
-      },
-      {
         "node_id": "A-INL-7d7939f9",
         "kind": "a_fact",
         "label": "ApexAuto",
@@ -2201,7 +1731,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-7d7939f9",
           "record_type": "fact",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "section_1",
           "key": "북미 완성차 고객사 ApexAuto 향",
           "value": "1.2조원",
@@ -2223,40 +1753,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-INL-308ce36d",
-        "kind": "a_fact",
-        "label": "울산2공장 수율",
-        "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-        "loc": "section_1",
-        "exp": "네오볼트 2026Q2 확정 5월 중 안정화를 완료해 2분기 목표 수율: 91.0% — 5월 중 안정화를 완료해 2분기 목표 수율 91.0% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
-        "status": "confirmed",
-        "as_of": "2026Q2",
-        "payload": {
-          "node_id": "A-INL-308ce36d",
-          "record_type": "fact",
-          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "loc": "section_1",
-          "key": "5월 중 안정화를 완료해 2분기 목표 수율",
-          "value": "91.0%",
-          "numeric_value": 91.0,
-          "unit": "%",
-          "as_of": "2026Q2",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": null,
-          "prev_numeric_value": null,
-          "prev_as_of": null,
-          "tags": [
-            "strategy_note",
-            "docx",
-            "inline_metric"
-          ],
-          "exp": "네오볼트 2026Q2 확정 5월 중 안정화를 완료해 2분기 목표 수율: 91.0% — 5월 중 안정화를 완료해 2분기 목표 수율 91.0% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
-          "canonical_key": "울산2공장 수율"
-        }
-      },
-      {
         "node_id": "A-INL-cd61f4c9",
         "kind": "a_fact",
         "label": "50",
@@ -2269,7 +1765,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-INL-cd61f4c9",
           "record_type": "fact",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "section_1",
           "key": "50",
           "value": "0억원",
@@ -2304,6 +1800,53 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "node_id": "A-INL-cee0724d",
+        "kind": "a_fact",
+        "label": "15일까지 지연될 경우 3분기 초도 물량의",
+        "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+        "loc": "section_1",
+        "exp": "네오볼트 2026Q2 확정 15일까지 지연될 경우 3분기 초도 물량의: 15% — 15일까지 지연될 경우 3분기 초도 물량의 15% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
+        "status": "confirmed",
+        "as_of": "2026Q2",
+        "payload": {
+          "node_id": "A-INL-cee0724d",
+          "record_type": "fact",
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "loc": "section_1",
+          "key": "15일까지 지연될 경우 3분기 초도 물량의",
+          "value": "15%",
+          "numeric_value": 15.0,
+          "unit": "%",
+          "as_of": "2026Q2",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "strategy_note",
+            "docx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q2 확정 15일까지 지연될 경우 3분기 초도 물량의: 15% — 15일까지 지연될 경우 3분기 초도 물량의 15% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
+          "canonical_key": "15일까지 지연될 경우 3분기 초도 물량의"
+        }
+      },
+      {
+        "node_id": "CONCEPT-332d6d5d",
+        "kind": "concept",
+        "label": "15일까지 지연될 경우 3분기 초도 물량의",
+        "source_doc": "",
+        "loc": "",
+        "exp": "도메인 개념 노드: 15일까지 지연될 경우 3분기 초도 물량의",
+        "status": "concept",
+        "as_of": "",
+        "payload": {
+          "canonical": "15일까지 지연될 경우 3분기 초도 물량의"
+        }
+      },
+      {
         "node_id": "A-e046d4a1",
         "kind": "a_fact",
         "label": "매출 가이던스",
@@ -2316,7 +1859,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-e046d4a1",
           "record_type": "fact",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "table_1",
           "key": "매출 가이던스",
           "value": "4,600억원",
@@ -2349,7 +1892,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-057e5f16",
           "record_type": "fact",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "table_1",
           "key": "목표 영업이익률",
           "value": "10.5%",
@@ -2370,39 +1913,6 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "node_id": "A-6b154609",
-        "kind": "a_fact",
-        "label": "울산2공장 수율",
-        "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-        "loc": "table_1",
-        "exp": "네오볼트 2026Q2 확정 울산2공장 목표 수율: 91.0% (비교 기준 2026Q1: 84.5%) — 네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록. [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx table_1]",
-        "status": "confirmed",
-        "as_of": "2026Q2",
-        "payload": {
-          "node_id": "A-6b154609",
-          "record_type": "fact",
-          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "loc": "table_1",
-          "key": "울산2공장 목표 수율",
-          "value": "91.0%",
-          "numeric_value": 91.0,
-          "unit": "%",
-          "as_of": "2026Q2",
-          "status": "confirmed",
-          "entity": "네오볼트",
-          "prev_value": "84.5%",
-          "prev_numeric_value": 84.5,
-          "prev_as_of": "2026Q1",
-          "tags": [
-            "strategy_note",
-            "docx"
-          ],
-          "exp": "네오볼트 2026Q2 확정 울산2공장 목표 수율: 91.0% (비교 기준 2026Q1: 84.5%) — 네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록. [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx table_1]",
-          "canonical_key": "울산2공장 수율"
-        }
-      },
-      {
         "node_id": "A-11c6929f",
         "kind": "a_fact",
         "label": "연간 CAPEX",
@@ -2415,7 +1925,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-11c6929f",
           "record_type": "fact",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "table_1",
           "key": "연간 CAPEX",
           "value": "3,800억원",
@@ -2448,7 +1958,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-ee45b1a0",
           "record_type": "fact",
           "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
           "loc": "sheet_1:수주파이프라인",
           "key": "북미 EV셀 3세대 예상규모",
           "value": "12000",
@@ -2494,7 +2004,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-d44d2947",
           "record_type": "fact",
           "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
           "loc": "sheet_1:수주파이프라인",
           "key": "유럽 ESS 그리드 예상규모",
           "value": "4500",
@@ -2540,7 +2050,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-c6e18415",
           "record_type": "fact",
           "source_doc": "2026_글로벌_수주파이프라인_트래커.xlsx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
           "loc": "sheet_1:수주파이프라인",
           "key": "국내 ESS 2차 예상규모",
           "value": "2800",
@@ -2586,7 +2096,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-TBL-1652412c",
           "record_type": "table_meta",
           "source_doc": "2026_월별_생산라인_실적.csv",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_월별_생산라인_실적.csv",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_월별_생산라인_실적.csv",
           "loc": "sheet_1",
           "table_name": "2026_월별_생산라인_실적",
           "columns": [
@@ -2621,7 +2131,7 @@ window.ATON_RUNTIME_BUNDLE = {
               "avg": 2.05
             }
           },
-          "query_ref": "csv:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_월별_생산라인_실적.csv",
+          "query_ref": "csv:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_월별_생산라인_실적.csv",
           "tags": [
             "production_table",
             "csv"
@@ -2643,7 +2153,7 @@ window.ATON_RUNTIME_BUNDLE = {
           "node_id": "A-TBL-520642e9",
           "record_type": "table_meta",
           "source_doc": "2026_생산실적_rdb.sqlite",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_생산실적_rdb.sqlite",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_생산실적_rdb.sqlite",
           "loc": "rdb_table:line_performance",
           "table_name": "line_performance",
           "columns": [
@@ -2678,7 +2188,7 @@ window.ATON_RUNTIME_BUNDLE = {
               "avg": 1.74
             }
           },
-          "query_ref": "sqlite:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_생산실적_rdb.sqlite::line_performance",
+          "query_ref": "sqlite:///private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_생산실적_rdb.sqlite::line_performance",
           "tags": [
             "production_rdb",
             "sqlite"
@@ -2699,7 +2209,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-a4384035",
           "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "loc": "slide_1",
           "text": "네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계)",
           "page": 1,
@@ -2727,7 +2237,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-dc5a5962",
           "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "loc": "slide_2",
           "text": "네오볼트 2026년 1분기 경영실적 최종 확정 요약: EV셀 출하량 확대로 전사 매출액은 4,250억원으로 전분기(4,040억원) 대비 +5.2% 성장하였다.\n다만 리튬 원재료 매입 단가 상승(+18.0%)과 울산2공장 신규 배터리 라인 초기 가동 안정화 비용으로 영업이익은 340억원으로 전분기(410억원) 대비 -17.1% 감소하였다.",
           "page": 2,
@@ -2755,7 +2265,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-db9cd987",
           "source_doc": "202604_배터리원가_이슈보고서.pdf",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
           "loc": "page_0",
           "text": "NeoVolt 2026Q1 Battery Cost Issue Report",
           "page": 0,
@@ -2779,7 +2289,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-8c6935bd",
           "source_doc": "202604_배터리원가_이슈보고서.pdf",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
           "loc": "page_0",
           "text": "Summary: 2026Q1 profitability decline was caused by Lithium Price surge (+18.0%) and Ulsan Plant 2 initial ramp-up yield decline to 84.5%.",
           "page": 0,
@@ -2803,7 +2313,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-b6467f67",
           "source_doc": "202604_배터리원가_분석노트.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
           "loc": "section_1",
           "text": "네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트.\n첫째, 글로벌 탄산리튬 현물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg에서 14.75 USD/kg으로 +18.0% 급등하였다.\n둘째, 울산2공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5%로 전분기(91.2%) 대비 일시 저하되며 제조원가 부담이 확대되었다.",
           "page": 1,
@@ -2829,7 +2339,7 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-bfadba75",
           "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
           "loc": "slide_1",
           "text": "네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치)",
           "page": 1,
@@ -2852,20 +2362,616 @@ window.ATON_RUNTIME_BUNDLE = {
         "payload": {
           "chunk_id": "B-46701ec3",
           "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "loc": "section_1",
-          "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.",
+          "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.\n[각주 1 - 계약 단서조항] ApexAuto 3세대 EV셀 계약에는 UL9540A 열폭주 인증이 2026년 6월 15일까지 지연될 경우 3분기 초도 물량의 15%가 4분기로 자동 이연되는 페널티 면제 단서조항이 포함되어 있다.\n[각주 2 - 설비 납기] 울산2공장 5월 수율 안정화는 일본 장비사 코마츠테크(KomatsuTech)의 코팅 노즐 모듈 교체(5월 10일 납품 확정) 완료를 전제로 한다.",
           "page": 1,
           "linked_a_nodes": [
             "A-INL-7d7939f9",
             "A-INL-308ce36d",
             "A-INL-cd61f4c9",
+            "A-INL-cee0724d",
             "A-e046d4a1",
             "A-057e5f16",
             "A-6b154609",
             "A-11c6929f"
           ],
           "source_tag": "strategy_note"
+        }
+      },
+      {
+        "node_id": "A-INL-d64b9fc3",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+        "loc": "slide_2",
+        "exp": "네오볼트 2026Q1 확정 EV셀 출하량 확대로 전사 매출액: 4,250억원 — EV셀 출하량 확대로 전사 매출액은 4,250억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-INL-d64b9fc3",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "loc": "slide_2",
+          "key": "EV셀 출하량 확대로 전사 매출액",
+          "value": "4,250억원",
+          "numeric_value": 4250.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "authoritative_report",
+            "pptx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q1 확정 EV셀 출하량 확대로 전사 매출액: 4,250억원 — EV셀 출하량 확대로 전사 매출액은 4,250억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
+          "canonical_key": "매출액",
+          "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (higher_authority_version)",
+          "superseded_by": "A-7eb28d27"
+        }
+      },
+      {
+        "node_id": "A-e1c12456",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+        "loc": "slide_1/table_1",
+        "exp": "네오볼트 2026Q1 잠정 매출액: 4,180억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
+        "status": "provisional",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-e1c12456",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+          "loc": "slide_1/table_1",
+          "key": "매출액",
+          "value": "4,180억원",
+          "numeric_value": 4180.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "provisional",
+          "entity": "네오볼트",
+          "prev_value": "4,040억원",
+          "prev_numeric_value": 4040.0,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "draft_report",
+            "pptx"
+          ],
+          "exp": "네오볼트 2026Q1 잠정 매출액: 4,180억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
+          "canonical_key": "매출액",
+          "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-7eb28d27"
+        }
+      },
+      {
+        "node_id": "A-b3667550",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+        "loc": "sheet_1:매출집계_잠정",
+        "exp": "네오볼트 2026Q1 잠정 ESS 매출: 1400억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+        "status": "provisional",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-b3667550",
+          "record_type": "fact",
+          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+          "loc": "sheet_1:매출집계_잠정",
+          "key": "ESS 매출",
+          "value": "1400",
+          "numeric_value": 1400.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "provisional",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "provisional_sheet",
+            "xlsx"
+          ],
+          "exp": "네오볼트 2026Q1 잠정 ESS 매출: 1400억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+          "canonical_key": "매출액",
+          "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-7eb28d27"
+        }
+      },
+      {
+        "node_id": "A-ae09208d",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+        "loc": "sheet_1:매출집계_잠정",
+        "exp": "네오볼트 2026Q1 잠정 EV셀 매출: 2720억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+        "status": "provisional",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-ae09208d",
+          "record_type": "fact",
+          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+          "loc": "sheet_1:매출집계_잠정",
+          "key": "EV셀 매출",
+          "value": "2720",
+          "numeric_value": 2720.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "provisional",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "provisional_sheet",
+            "xlsx"
+          ],
+          "exp": "네오볼트 2026Q1 잠정 EV셀 매출: 2720억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+          "canonical_key": "매출액",
+          "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-7eb28d27"
+        }
+      },
+      {
+        "node_id": "A-5d7c12a6",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+        "loc": "sheet_1:매출집계_잠정",
+        "exp": "네오볼트 2026Q1 잠정 매출액: 4120억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+        "status": "provisional",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-5d7c12a6",
+          "record_type": "fact",
+          "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+          "loc": "sheet_1:매출집계_잠정",
+          "key": "매출액",
+          "value": "4120",
+          "numeric_value": 4120.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "provisional",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "provisional_sheet",
+            "xlsx"
+          ],
+          "exp": "네오볼트 2026Q1 잠정 매출액: 4120억원 [출처: 2026_사업부별_매출집계_임시.xlsx sheet_1:매출집계_잠정]",
+          "canonical_key": "매출액",
+          "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-7eb28d27"
+        }
+      },
+      {
+        "node_id": "A-INL-95fec0c8",
+        "kind": "a_fact",
+        "label": "영업이익",
+        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+        "loc": "slide_2",
+        "exp": "네오볼트 2026Q1 확정 리 라인 초기 가동 안정화 비용으로 영업이익: 340억원 — 리 라인 초기 가동 안정화 비용으로 영업이익은 340억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-INL-95fec0c8",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "loc": "slide_2",
+          "key": "리 라인 초기 가동 안정화 비용으로 영업이익",
+          "value": "340억원",
+          "numeric_value": 340.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "authoritative_report",
+            "pptx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q1 확정 리 라인 초기 가동 안정화 비용으로 영업이익: 340억원 — 리 라인 초기 가동 안정화 비용으로 영업이익은 340억원 [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_2]",
+          "canonical_key": "영업이익",
+          "caveat": "⚠️ [Pitfall] 동일 지표(영업이익, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (higher_authority_version)",
+          "superseded_by": "A-5a6b641c"
+        }
+      },
+      {
+        "node_id": "A-65d07ee7",
+        "kind": "a_fact",
+        "label": "영업이익",
+        "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+        "loc": "slide_1/table_1",
+        "exp": "네오볼트 2026Q1 잠정 영업이익: 370억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
+        "status": "provisional",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-65d07ee7",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+          "loc": "slide_1/table_1",
+          "key": "영업이익",
+          "value": "370억원",
+          "numeric_value": 370.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "provisional",
+          "entity": "네오볼트",
+          "prev_value": "410억원",
+          "prev_numeric_value": 410.0,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "draft_report",
+            "pptx"
+          ],
+          "exp": "네오볼트 2026Q1 잠정 영업이익: 370억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치) [출처: 2026_1Q_경영실적_초안_v1.pptx slide_1/table_1]",
+          "canonical_key": "영업이익",
+          "caveat": "⚠️ [Pitfall] 동일 지표(영업이익, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-5a6b641c"
+        }
+      },
+      {
+        "node_id": "A-d62b786c",
+        "kind": "a_fact",
+        "label": "리튬 단가",
+        "source_doc": "202604_배터리원가_이슈보고서.pdf",
+        "loc": "page_0",
+        "exp": "네오볼트 2026Q1 일반 Lithium Price: 14.75USD/kg (비교 기준 2025Q4: 12.5) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
+        "status": "unknown",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-d62b786c",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_이슈보고서.pdf",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+          "loc": "page_0",
+          "key": "Lithium Price",
+          "value": "14.75",
+          "numeric_value": 14.75,
+          "unit": "USD/kg",
+          "as_of": "2026Q1",
+          "status": "unknown",
+          "entity": "네오볼트",
+          "prev_value": "12.5",
+          "prev_numeric_value": 12.5,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "cost_issue_report",
+            "pdf"
+          ],
+          "exp": "네오볼트 2026Q1 일반 Lithium Price: 14.75USD/kg (비교 기준 2025Q4: 12.5) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
+          "canonical_key": "리튬 단가",
+          "caveat": "⚠️ [Pitfall] 동일 지표(리튬 단가, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-dabde938"
+        }
+      },
+      {
+        "node_id": "A-INL-b2c37ca3",
+        "kind": "a_fact",
+        "label": "리튬 단가",
+        "source_doc": "202604_배터리원가_분석노트.docx",
+        "loc": "section_1",
+        "exp": "네오볼트 2026Q1 일반 물 가격 상승으로 1분기 리튬 단가가 전분기: 12.5USD/kg — 물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg [출처: 202604_배터리원가_분석노트.docx section_1]",
+        "status": "unknown",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-INL-b2c37ca3",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "loc": "section_1",
+          "key": "물 가격 상승으로 1분기 리튬 단가가 전분기",
+          "value": "12.5USD/kg",
+          "numeric_value": 12.5,
+          "unit": "USD/kg",
+          "as_of": "2026Q1",
+          "status": "unknown",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "cost_issue_note",
+            "docx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q1 일반 물 가격 상승으로 1분기 리튬 단가가 전분기: 12.5USD/kg — 물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg [출처: 202604_배터리원가_분석노트.docx section_1]",
+          "canonical_key": "리튬 단가",
+          "caveat": "⚠️ [Pitfall] 동일 지표(리튬 단가, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-dabde938"
+        }
+      },
+      {
+        "node_id": "A-49d65618",
+        "kind": "a_fact",
+        "label": "울산2공장 수율",
+        "source_doc": "202604_배터리원가_이슈보고서.pdf",
+        "loc": "page_0",
+        "exp": "네오볼트 2026Q1 일반 Ulsan Plant 2 Yield: 84.5% (비교 기준 2025Q4: 91.2) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
+        "status": "unknown",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-49d65618",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_이슈보고서.pdf",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_이슈보고서.pdf",
+          "loc": "page_0",
+          "key": "Ulsan Plant 2 Yield",
+          "value": "84.5",
+          "numeric_value": 84.5,
+          "unit": "%",
+          "as_of": "2026Q1",
+          "status": "unknown",
+          "entity": "네오볼트",
+          "prev_value": "91.2",
+          "prev_numeric_value": 91.2,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "cost_issue_report",
+            "pdf"
+          ],
+          "exp": "네오볼트 2026Q1 일반 Ulsan Plant 2 Yield: 84.5% (비교 기준 2025Q4: 91.2) — NeoVolt 2026Q1 Battery Cost Issue Report [출처: 202604_배터리원가_이슈보고서.pdf page_0]",
+          "canonical_key": "울산2공장 수율",
+          "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-8b53f458"
+        }
+      },
+      {
+        "node_id": "A-INL-0627116f",
+        "kind": "a_fact",
+        "label": "울산2공장 수율",
+        "source_doc": "202604_배터리원가_분석노트.docx",
+        "loc": "section_1",
+        "exp": "네오볼트 2026Q1 일반 공장 EV셀 신규 생산라인의 초기 가동 수율: 84.5% — 공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5% [출처: 202604_배터리원가_분석노트.docx section_1]",
+        "status": "unknown",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-INL-0627116f",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "loc": "section_1",
+          "key": "공장 EV셀 신규 생산라인의 초기 가동 수율",
+          "value": "84.5%",
+          "numeric_value": 84.5,
+          "unit": "%",
+          "as_of": "2026Q1",
+          "status": "unknown",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "cost_issue_note",
+            "docx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q1 일반 공장 EV셀 신규 생산라인의 초기 가동 수율: 84.5% — 공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5% [출처: 202604_배터리원가_분석노트.docx section_1]",
+          "canonical_key": "울산2공장 수율",
+          "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)",
+          "superseded_by": "A-8b53f458"
+        }
+      },
+      {
+        "node_id": "A-INL-308ce36d",
+        "kind": "a_fact",
+        "label": "울산2공장 수율",
+        "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+        "loc": "section_1",
+        "exp": "네오볼트 2026Q2 확정 5월 중 안정화를 완료해 2분기 목표 수율: 91.0% — 5월 중 안정화를 완료해 2분기 목표 수율 91.0% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
+        "status": "confirmed",
+        "as_of": "2026Q2",
+        "payload": {
+          "node_id": "A-INL-308ce36d",
+          "record_type": "fact",
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "loc": "section_1",
+          "key": "5월 중 안정화를 완료해 2분기 목표 수율",
+          "value": "91.0%",
+          "numeric_value": 91.0,
+          "unit": "%",
+          "as_of": "2026Q2",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": null,
+          "prev_numeric_value": null,
+          "prev_as_of": null,
+          "tags": [
+            "strategy_note",
+            "docx",
+            "inline_metric"
+          ],
+          "exp": "네오볼트 2026Q2 확정 5월 중 안정화를 완료해 2분기 목표 수율: 91.0% — 5월 중 안정화를 완료해 2분기 목표 수율 91.0% [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx section_1]",
+          "canonical_key": "울산2공장 수율",
+          "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q2)에 상위 권위 문서(2026_2Q_경영전략_및_수주전망_회의록.docx)가 존재하여 배제됨 (higher_authority_version)",
+          "superseded_by": "A-6b154609"
+        }
+      },
+      {
+        "node_id": "A-7eb28d27",
+        "kind": "a_fact",
+        "label": "매출액",
+        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+        "loc": "slide_1/table_1",
+        "exp": "네오볼트 2026Q1 확정 매출액: 4,250억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-7eb28d27",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "loc": "slide_1/table_1",
+          "key": "매출액",
+          "value": "4,250억원",
+          "numeric_value": 4250.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": "4,040억원",
+          "prev_numeric_value": 4040.0,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "authoritative_report",
+            "pptx"
+          ],
+          "exp": "네오볼트 2026Q1 확정 매출액: 4,250억원 (비교 기준 2025Q4: 4,040억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
+          "canonical_key": "매출액",
+          "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 5건(2026_1Q_경영실적_초안_v1.pptx, 2026_1Q_경영실적_최종본_v3.pptx, 2026_사업부별_매출집계_임시.xlsx)을 supersedes로 배제 후 확정 채택"
+        }
+      },
+      {
+        "node_id": "A-5a6b641c",
+        "kind": "a_fact",
+        "label": "영업이익",
+        "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+        "loc": "slide_1/table_1",
+        "exp": "네오볼트 2026Q1 확정 영업이익: 340억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-5a6b641c",
+          "record_type": "fact",
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "loc": "slide_1/table_1",
+          "key": "영업이익",
+          "value": "340억원",
+          "numeric_value": 340.0,
+          "unit": "억원",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": "410억원",
+          "prev_numeric_value": 410.0,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "authoritative_report",
+            "pptx"
+          ],
+          "exp": "네오볼트 2026Q1 확정 영업이익: 340억원 (비교 기준 2025Q4: 410억원) — 네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계) [출처: 2026_1Q_경영실적_최종본_v3.pptx slide_1/table_1]",
+          "canonical_key": "영업이익",
+          "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(2026_1Q_경영실적_초안_v1.pptx, 2026_1Q_경영실적_최종본_v3.pptx)을 supersedes로 배제 후 확정 채택"
+        }
+      },
+      {
+        "node_id": "A-dabde938",
+        "kind": "a_fact",
+        "label": "리튬 단가",
+        "source_doc": "202604_배터리원가_분석노트.docx",
+        "loc": "table_1",
+        "exp": "네오볼트 2026Q1 확정 리튬 단가: 14.75 USD/kg (비교 기준 2025Q4: 12.5 USD/kg) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-dabde938",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "loc": "table_1",
+          "key": "리튬 단가",
+          "value": "14.75 USD/kg",
+          "numeric_value": 14.75,
+          "unit": "USD/kg",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": "12.5 USD/kg",
+          "prev_numeric_value": 12.5,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "cost_issue_note",
+            "docx"
+          ],
+          "exp": "네오볼트 2026Q1 확정 리튬 단가: 14.75 USD/kg (비교 기준 2025Q4: 12.5 USD/kg) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
+          "canonical_key": "리튬 단가",
+          "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(202604_배터리원가_분석노트.docx, 202604_배터리원가_이슈보고서.pdf)을 supersedes로 배제 후 확정 채택"
+        }
+      },
+      {
+        "node_id": "A-8b53f458",
+        "kind": "a_fact",
+        "label": "울산2공장 수율",
+        "source_doc": "202604_배터리원가_분석노트.docx",
+        "loc": "table_1",
+        "exp": "네오볼트 2026Q1 확정 울산2공장 수율: 84.5% (비교 기준 2025Q4: 91.2%) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
+        "status": "confirmed",
+        "as_of": "2026Q1",
+        "payload": {
+          "node_id": "A-8b53f458",
+          "record_type": "fact",
+          "source_doc": "202604_배터리원가_분석노트.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "loc": "table_1",
+          "key": "울산2공장 수율",
+          "value": "84.5%",
+          "numeric_value": 84.5,
+          "unit": "%",
+          "as_of": "2026Q1",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": "91.2%",
+          "prev_numeric_value": 91.2,
+          "prev_as_of": "2025Q4",
+          "tags": [
+            "cost_issue_note",
+            "docx"
+          ],
+          "exp": "네오볼트 2026Q1 확정 울산2공장 수율: 84.5% (비교 기준 2025Q4: 91.2%) — 네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트. [출처: 202604_배터리원가_분석노트.docx table_1]",
+          "canonical_key": "울산2공장 수율",
+          "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(202604_배터리원가_분석노트.docx, 202604_배터리원가_이슈보고서.pdf)을 supersedes로 배제 후 확정 채택"
+        }
+      },
+      {
+        "node_id": "A-6b154609",
+        "kind": "a_fact",
+        "label": "울산2공장 수율",
+        "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+        "loc": "table_1",
+        "exp": "네오볼트 2026Q2 확정 울산2공장 목표 수율: 91.0% (비교 기준 2026Q1: 84.5%) — 네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록. [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx table_1]",
+        "status": "confirmed",
+        "as_of": "2026Q2",
+        "payload": {
+          "node_id": "A-6b154609",
+          "record_type": "fact",
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "loc": "table_1",
+          "key": "울산2공장 목표 수율",
+          "value": "91.0%",
+          "numeric_value": 91.0,
+          "unit": "%",
+          "as_of": "2026Q2",
+          "status": "confirmed",
+          "entity": "네오볼트",
+          "prev_value": "84.5%",
+          "prev_numeric_value": 84.5,
+          "prev_as_of": "2026Q1",
+          "tags": [
+            "strategy_note",
+            "docx"
+          ],
+          "exp": "네오볼트 2026Q2 확정 울산2공장 목표 수율: 91.0% (비교 기준 2026Q1: 84.5%) — 네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록. [출처: 2026_2Q_경영전략_및_수주전망_회의록.docx table_1]",
+          "canonical_key": "울산2공장 수율",
+          "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 1건(2026_2Q_경영전략_및_수주전망_회의록.docx)을 supersedes로 배제 후 확정 채택"
         }
       }
     ],
@@ -4374,6 +4480,37 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "CONCEPT-332d6d5d",
+        "dst": "A-INL-cee0724d",
+        "relation": "has_metric",
+        "weight": 1.0,
+        "origin": "exp",
+        "metadata": {
+          "as_of": "2026Q2",
+          "status": "confirmed"
+        }
+      },
+      {
+        "src": "CONCEPT-73bc537c",
+        "dst": "A-INL-cee0724d",
+        "relation": "related_to",
+        "weight": 0.75,
+        "origin": "exp",
+        "metadata": {
+          "matched_in": "exp"
+        }
+      },
+      {
+        "src": "CONCEPT-913a74b9",
+        "dst": "A-INL-cee0724d",
+        "relation": "related_to",
+        "weight": 0.75,
+        "origin": "exp",
+        "metadata": {
+          "matched_in": "exp"
+        }
+      },
+      {
         "src": "CONCEPT-dff11fbf",
         "dst": "A-e046d4a1",
         "relation": "has_metric",
@@ -4752,17 +4889,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-a4384035",
-        "dst": "A-INL-29f9dad2",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
-        }
-      },
-      {
-        "src": "B-a4384035",
-        "dst": "A-5095348a",
+        "dst": "A-INL-95fec0c8",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -4782,6 +4909,26 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-a4384035",
+        "dst": "A-INL-a2cf08fa",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
+        }
+      },
+      {
+        "src": "B-a4384035",
+        "dst": "A-5095348a",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
+        }
+      },
+      {
+        "src": "B-a4384035",
         "dst": "A-5a6b641c",
         "relation": "same_source_doc",
         "weight": 0.9,
@@ -4792,17 +4939,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-a4384035",
-        "dst": "A-INL-95fec0c8",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
-        }
-      },
-      {
-        "src": "B-a4384035",
-        "dst": "A-INL-a2cf08fa",
+        "dst": "A-INL-29f9dad2",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5030,6 +5167,19 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "A-INL-cee0724d",
+        "dst": "B-a4384035",
+        "relation": "related_to",
+        "weight": 0.7,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "네오볼트",
+            "확정"
+          ]
+        }
+      },
+      {
         "src": "A-e046d4a1",
         "dst": "B-a4384035",
         "relation": "related_to",
@@ -5110,17 +5260,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-dc5a5962",
-        "dst": "A-INL-29f9dad2",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
-        }
-      },
-      {
-        "src": "B-dc5a5962",
-        "dst": "A-5095348a",
+        "dst": "A-INL-95fec0c8",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5140,6 +5280,26 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-dc5a5962",
+        "dst": "A-INL-a2cf08fa",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
+        }
+      },
+      {
+        "src": "B-dc5a5962",
+        "dst": "A-5095348a",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
+        }
+      },
+      {
+        "src": "B-dc5a5962",
         "dst": "A-5a6b641c",
         "relation": "same_source_doc",
         "weight": 0.9,
@@ -5150,17 +5310,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-dc5a5962",
-        "dst": "A-INL-95fec0c8",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_1Q_경영실적_최종본_v3.pptx"
-        }
-      },
-      {
-        "src": "B-dc5a5962",
-        "dst": "A-INL-a2cf08fa",
+        "dst": "A-INL-29f9dad2",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5511,6 +5661,19 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "A-INL-cee0724d",
+        "dst": "B-dc5a5962",
+        "relation": "related_to",
+        "weight": 0.7,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "네오볼트",
+            "확정"
+          ]
+        }
+      },
+      {
         "src": "A-e046d4a1",
         "dst": "B-dc5a5962",
         "relation": "related_to",
@@ -5596,7 +5759,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-db9cd987",
-        "dst": "A-49d65618",
+        "dst": "A-d62b786c",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5606,7 +5769,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-db9cd987",
-        "dst": "A-d62b786c",
+        "dst": "A-49d65618",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5660,7 +5823,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-8c6935bd",
-        "dst": "A-49d65618",
+        "dst": "A-d62b786c",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5670,7 +5833,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-8c6935bd",
-        "dst": "A-d62b786c",
+        "dst": "A-49d65618",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5812,17 +5975,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-b6467f67",
-        "dst": "A-INL-0627116f",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "202604_배터리원가_분석노트.docx"
-        }
-      },
-      {
-        "src": "B-b6467f67",
-        "dst": "A-dabde938",
+        "dst": "A-8b53f458",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -5842,6 +5995,16 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-b6467f67",
+        "dst": "A-dabde938",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "202604_배터리원가_분석노트.docx"
+        }
+      },
+      {
+        "src": "B-b6467f67",
         "dst": "A-INL-b2c37ca3",
         "relation": "same_source_doc",
         "weight": 0.9,
@@ -5852,7 +6015,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-b6467f67",
-        "dst": "A-8b53f458",
+        "dst": "A-INL-0627116f",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -6196,6 +6359,19 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "A-INL-cd61f4c9",
+        "dst": "B-b6467f67",
+        "relation": "related_to",
+        "weight": 0.7,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "네오볼트",
+            "및"
+          ]
+        }
+      },
+      {
+        "src": "A-INL-cee0724d",
         "dst": "B-b6467f67",
         "relation": "related_to",
         "weight": 0.7,
@@ -6565,27 +6741,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-46701ec3",
-        "dst": "A-6b154609",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx"
-        }
-      },
-      {
-        "src": "B-46701ec3",
-        "dst": "A-057e5f16",
-        "relation": "same_source_doc",
-        "weight": 0.9,
-        "origin": "structural",
-        "metadata": {
-          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx"
-        }
-      },
-      {
-        "src": "B-46701ec3",
-        "dst": "A-INL-cd61f4c9",
+        "dst": "A-INL-cee0724d",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -6605,7 +6761,37 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-46701ec3",
+        "dst": "A-INL-308ce36d",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx"
+        }
+      },
+      {
+        "src": "B-46701ec3",
+        "dst": "A-057e5f16",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx"
+        }
+      },
+      {
+        "src": "B-46701ec3",
         "dst": "A-11c6929f",
+        "relation": "same_source_doc",
+        "weight": 0.9,
+        "origin": "structural",
+        "metadata": {
+          "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx"
+        }
+      },
+      {
+        "src": "B-46701ec3",
+        "dst": "A-INL-cd61f4c9",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -6625,7 +6811,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "B-46701ec3",
-        "dst": "A-INL-308ce36d",
+        "dst": "A-6b154609",
         "relation": "same_source_doc",
         "weight": 0.9,
         "origin": "structural",
@@ -6754,16 +6940,27 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "CONCEPT-332d6d5d",
+        "dst": "B-46701ec3",
+        "relation": "related_to",
+        "weight": 0.85,
+        "origin": "exp",
+        "metadata": {
+          "concept": "15일까지 지연될 경우 3분기 초도 물량의"
+        }
+      },
+      {
         "src": "A-7eb28d27",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.8,
+        "weight": 0.9,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "2026년",
             "네오볼트",
-            "최종"
+            "최종",
+            "확정"
           ]
         }
       },
@@ -6771,13 +6968,14 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-5a6b641c",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.8,
+        "weight": 0.9,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "2026년",
             "네오볼트",
-            "최종"
+            "최종",
+            "확정"
           ]
         }
       },
@@ -6785,13 +6983,14 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-5095348a",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.8,
+        "weight": 0.9,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "2026년",
             "네오볼트",
-            "최종"
+            "최종",
+            "확정"
           ]
         }
       },
@@ -6799,12 +6998,26 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-INL-d64b9fc3",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.7,
+        "weight": 0.8,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "ev셀",
-            "네오볼트"
+            "네오볼트",
+            "확정"
+          ]
+        }
+      },
+      {
+        "src": "A-INL-a2cf08fa",
+        "dst": "B-46701ec3",
+        "relation": "related_to",
+        "weight": 0.7,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "네오볼트",
+            "확정"
           ]
         }
       },
@@ -6812,13 +7025,27 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-INL-95fec0c8",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.8,
+        "weight": 0.9,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "네오볼트",
             "라인",
-            "안정화"
+            "안정화",
+            "확정"
+          ]
+        }
+      },
+      {
+        "src": "A-INL-29f9dad2",
+        "dst": "B-46701ec3",
+        "relation": "related_to",
+        "weight": 0.7,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "네오볼트",
+            "확정"
           ]
         }
       },
@@ -6893,14 +7120,15 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-dabde938",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.9,
+        "weight": 1.0,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "2026년",
             "네오볼트",
             "리튬",
-            "및"
+            "및",
+            "확정"
           ]
         }
       },
@@ -6993,7 +7221,25 @@ window.ATON_RUNTIME_BUNDLE = {
             "경영전략",
             "네오볼트",
             "및",
+            "확정",
             "회의록"
+          ]
+        }
+      },
+      {
+        "src": "A-INL-cee0724d",
+        "dst": "B-46701ec3",
+        "relation": "related_to",
+        "weight": 1.0,
+        "origin": "exp",
+        "metadata": {
+          "overlap_tokens": [
+            "15",
+            "15일",
+            "15일까지",
+            "3분기",
+            "경영전략",
+            "경우"
           ]
         }
       },
@@ -7084,13 +7330,14 @@ window.ATON_RUNTIME_BUNDLE = {
         "src": "A-d44d2947",
         "dst": "B-46701ec3",
         "relation": "related_to",
-        "weight": 0.8,
+        "weight": 0.9,
         "origin": "exp",
         "metadata": {
           "overlap_tokens": [
             "ess",
             "네오볼트",
-            "유럽"
+            "유럽",
+            "확정"
           ]
         }
       },
@@ -7253,40 +7500,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-b86e1935",
-        "dst": "A-7eb28d27",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-5a6b641c",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
         "dst": "A-5095348a",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-INL-d64b9fc3",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7308,84 +7522,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-b86e1935",
-        "dst": "A-INL-95fec0c8",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
         "dst": "A-INL-29f9dad2",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-5d7c12a6",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-INL-b2c37ca3",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-dabde938",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-8b53f458",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-e1c12456",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-65d07ee7",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7407,7 +7544,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-b86e1935",
-        "dst": "A-INL-308ce36d",
+        "dst": "A-INL-cd61f4c9",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7418,7 +7555,7 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-b86e1935",
-        "dst": "A-INL-cd61f4c9",
+        "dst": "A-INL-cee0724d",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7441,17 +7578,6 @@ window.ATON_RUNTIME_BUNDLE = {
       {
         "src": "CONCEPT-b86e1935",
         "dst": "A-057e5f16",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g1",
-          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
-        }
-      },
-      {
-        "src": "CONCEPT-b86e1935",
-        "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7538,25 +7664,135 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-a11c3a61",
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-INL-d64b9fc3",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-e1c12456",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-5d7c12a6",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-INL-95fec0c8",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-65d07ee7",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
         "dst": "A-INL-b2c37ca3",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
         "metadata": {
-          "golden_id": "g2",
-          "question": "1분기 리튬 단가 변동 추이는?"
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
         }
       },
       {
-        "src": "CONCEPT-a11c3a61",
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-INL-308ce36d",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-7eb28d27",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-5a6b641c",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
         "dst": "A-dabde938",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
         "metadata": {
-          "golden_id": "g2",
-          "question": "1분기 리튬 단가 변동 추이는?"
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-8b53f458",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
+        }
+      },
+      {
+        "src": "CONCEPT-b86e1935",
+        "dst": "A-6b154609",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g1",
+          "question": "네오볼트 2026년 1분기 확정 매출액은 얼마인가요?"
         }
       },
       {
@@ -7582,7 +7818,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-03562987",
+        "src": "CONCEPT-a11c3a61",
         "dst": "A-INL-b2c37ca3",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7593,7 +7829,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-03562987",
+        "src": "CONCEPT-a11c3a61",
         "dst": "A-dabde938",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7626,25 +7862,25 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-2585006c",
-        "dst": "A-8b53f458",
+        "src": "CONCEPT-03562987",
+        "dst": "A-INL-b2c37ca3",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
         "metadata": {
-          "golden_id": "g3",
-          "question": "울산2공장 생산 수율 현황 알려줘"
+          "golden_id": "g2",
+          "question": "1분기 리튬 단가 변동 추이는?"
         }
       },
       {
-        "src": "CONCEPT-2585006c",
-        "dst": "A-6b154609",
+        "src": "CONCEPT-03562987",
+        "dst": "A-dabde938",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
         "metadata": {
-          "golden_id": "g3",
-          "question": "울산2공장 생산 수율 현황 알려줘"
+          "golden_id": "g2",
+          "question": "1분기 리튬 단가 변동 추이는?"
         }
       },
       {
@@ -7670,7 +7906,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-88f7ae58",
+        "src": "CONCEPT-2585006c",
         "dst": "A-8b53f458",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7681,7 +7917,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-88f7ae58",
+        "src": "CONCEPT-2585006c",
         "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7714,7 +7950,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-26b8cef0",
+        "src": "CONCEPT-88f7ae58",
         "dst": "A-8b53f458",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7725,7 +7961,7 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
-        "src": "CONCEPT-26b8cef0",
+        "src": "CONCEPT-88f7ae58",
         "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7758,6 +7994,28 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "CONCEPT-26b8cef0",
+        "dst": "A-8b53f458",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g3",
+          "question": "울산2공장 생산 수율 현황 알려줘"
+        }
+      },
+      {
+        "src": "CONCEPT-26b8cef0",
+        "dst": "A-6b154609",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g3",
+          "question": "울산2공장 생산 수율 현황 알려줘"
+        }
+      },
+      {
         "src": "CONCEPT-dff11fbf",
         "dst": "A-INL-7d7939f9",
         "relation": "golden_hint",
@@ -7792,17 +8050,6 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-dff11fbf",
-        "dst": "A-6b154609",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g4",
-          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
-        }
-      },
-      {
-        "src": "CONCEPT-dff11fbf",
         "dst": "A-11c6929f",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7824,6 +8071,17 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "CONCEPT-dff11fbf",
+        "dst": "A-6b154609",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g4",
+          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
+        }
+      },
+      {
         "src": "CONCEPT-73bc537c",
         "dst": "A-INL-7d7939f9",
         "relation": "golden_hint",
@@ -7858,17 +8116,6 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-73bc537c",
-        "dst": "A-6b154609",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g4",
-          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
-        }
-      },
-      {
-        "src": "CONCEPT-73bc537c",
         "dst": "A-11c6929f",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7890,6 +8137,17 @@ window.ATON_RUNTIME_BUNDLE = {
         }
       },
       {
+        "src": "CONCEPT-73bc537c",
+        "dst": "A-6b154609",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g4",
+          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
+        }
+      },
+      {
         "src": "CONCEPT-01eb321d",
         "dst": "A-INL-7d7939f9",
         "relation": "golden_hint",
@@ -7924,17 +8182,6 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-01eb321d",
-        "dst": "A-6b154609",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g4",
-          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
-        }
-      },
-      {
-        "src": "CONCEPT-01eb321d",
         "dst": "A-11c6929f",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -7947,6 +8194,17 @@ window.ATON_RUNTIME_BUNDLE = {
       {
         "src": "CONCEPT-01eb321d",
         "dst": "B-46701ec3",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g4",
+          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
+        }
+      },
+      {
+        "src": "CONCEPT-01eb321d",
+        "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -7990,17 +8248,6 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-720097a0",
-        "dst": "A-6b154609",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g4",
-          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
-        }
-      },
-      {
-        "src": "CONCEPT-720097a0",
         "dst": "A-11c6929f",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -8013,6 +8260,17 @@ window.ATON_RUNTIME_BUNDLE = {
       {
         "src": "CONCEPT-720097a0",
         "dst": "B-46701ec3",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g4",
+          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
+        }
+      },
+      {
+        "src": "CONCEPT-720097a0",
+        "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -8056,17 +8314,6 @@ window.ATON_RUNTIME_BUNDLE = {
       },
       {
         "src": "CONCEPT-14ba677b",
-        "dst": "A-6b154609",
-        "relation": "golden_hint",
-        "weight": 0.8,
-        "origin": "golden_set",
-        "metadata": {
-          "golden_id": "g4",
-          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
-        }
-      },
-      {
-        "src": "CONCEPT-14ba677b",
         "dst": "A-11c6929f",
         "relation": "golden_hint",
         "weight": 0.8,
@@ -8079,6 +8326,17 @@ window.ATON_RUNTIME_BUNDLE = {
       {
         "src": "CONCEPT-14ba677b",
         "dst": "B-46701ec3",
+        "relation": "golden_hint",
+        "weight": 0.8,
+        "origin": "golden_set",
+        "metadata": {
+          "golden_id": "g4",
+          "question": "북미 고객사 수주 리스크와 2분기 가이던스"
+        }
+      },
+      {
+        "src": "CONCEPT-14ba677b",
+        "dst": "A-6b154609",
         "relation": "golden_hint",
         "weight": 0.8,
         "origin": "golden_set",
@@ -8089,22 +8347,22 @@ window.ATON_RUNTIME_BUNDLE = {
       }
     ],
     "stats": {
-      "total_nodes": 75,
-      "total_edges": 445,
+      "total_nodes": 77,
+      "total_edges": 457,
       "by_kind": {
-        "concept": 36,
-        "a_fact": 30,
+        "concept": 37,
+        "a_fact": 31,
         "a_table": 2,
         "b_chunk": 7
       },
       "by_relation": {
         "derived_from": 69,
         "caused_by": 11,
-        "has_metric": 37,
-        "related_to": 206,
-        "same_source_doc": 34,
+        "has_metric": 38,
+        "related_to": 215,
+        "same_source_doc": 35,
         "supersedes": 12,
-        "golden_hint": 76
+        "golden_hint": 77
       }
     }
   },
@@ -9138,8 +9396,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "row_count": 3,
           "large_table": false,
           "loc": "slide_1/table_1",
-          "id": "be76065be083070c_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "id": "ae0f44c5126f7f9b_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "source_tags": [
             "authoritative_report",
             "pptx"
@@ -9150,8 +9408,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "text": "네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계)",
           "page": 1,
           "loc": "slide_1",
-          "id": "be76065be083070c_1",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "id": "ae0f44c5126f7f9b_1",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "source_tags": [
             "authoritative_report",
             "pptx"
@@ -9162,8 +9420,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "text": "네오볼트 2026년 1분기 경영실적 최종 확정 요약: EV셀 출하량 확대로 전사 매출액은 4,250억원으로 전분기(4,040억원) 대비 +5.2% 성장하였다.\n다만 리튬 원재료 매입 단가 상승(+18.0%)과 울산2공장 신규 배터리 라인 초기 가동 안정화 비용으로 영업이익은 340억원으로 전분기(410억원) 대비 -17.1% 감소하였다.",
           "page": 2,
           "loc": "slide_2",
-          "id": "be76065be083070c_2",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
+          "id": "ae0f44c5126f7f9b_2",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_최종본_v3.pptx",
           "source_tags": [
             "authoritative_report",
             "pptx"
@@ -9202,8 +9460,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "row_count": 2,
           "large_table": false,
           "loc": "slide_1/table_1",
-          "id": "0937cda914bb9f8d_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+          "id": "2860a64d2e9ae97b_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
           "source_tags": [
             "draft_report",
             "pptx"
@@ -9214,8 +9472,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "text": "네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치)",
           "page": 1,
           "loc": "slide_1",
-          "id": "0937cda914bb9f8d_1",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
+          "id": "2860a64d2e9ae97b_1",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_1Q_경영실적_초안_v1.pptx",
           "source_tags": [
             "draft_report",
             "pptx"
@@ -9261,8 +9519,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "large_table": false,
           "loc": "sheet_1:매출집계_잠정",
           "sheet": "매출집계_잠정",
-          "id": "80751f9a209b0f26_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
+          "id": "d3e9a460cee60d9c_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_사업부별_매출집계_임시.xlsx",
           "source_tags": [
             "provisional_sheet",
             "xlsx"
@@ -9280,8 +9538,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "text": "네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트.\n첫째, 글로벌 탄산리튬 현물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg에서 14.75 USD/kg으로 +18.0% 급등하였다.\n둘째, 울산2공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5%로 전분기(91.2%) 대비 일시 저하되며 제조원가 부담이 확대되었다.",
           "page": 1,
           "loc": "section_1",
-          "id": "4611cdcfb2ff0d5d_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "id": "48241df73ccb13f5_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
           "source_tags": [
             "cost_issue_note",
             "docx"
@@ -9313,8 +9571,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "row_count": 2,
           "large_table": false,
           "loc": "table_1",
-          "id": "4611cdcfb2ff0d5d_1",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/202604_배터리원가_분석노트.docx",
+          "id": "48241df73ccb13f5_1",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/202604_배터리원가_분석노트.docx",
           "source_tags": [
             "cost_issue_note",
             "docx"
@@ -9329,11 +9587,11 @@ window.ATON_RUNTIME_BUNDLE = {
       "blocks": [
         {
           "type": "text",
-          "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.",
+          "text": "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.\n북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.\n울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.\n유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.\n[각주 1 - 계약 단서조항] ApexAuto 3세대 EV셀 계약에는 UL9540A 열폭주 인증이 2026년 6월 15일까지 지연될 경우 3분기 초도 물량의 15%가 4분기로 자동 이연되는 페널티 면제 단서조항이 포함되어 있다.\n[각주 2 - 설비 납기] 울산2공장 5월 수율 안정화는 일본 장비사 코마츠테크(KomatsuTech)의 코팅 노즐 모듈 교체(5월 10일 납품 확정) 완료를 전제로 한다.",
           "page": 1,
           "loc": "section_1",
-          "id": "aa76065209d8cf88_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "id": "5faa44bab61bc0cb_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "source_tags": [
             "strategy_note",
             "docx"
@@ -9377,8 +9635,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "row_count": 4,
           "large_table": false,
           "loc": "table_1",
-          "id": "aa76065209d8cf88_1",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
+          "id": "5faa44bab61bc0cb_1",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_2Q_경영전략_및_수주전망_회의록.docx",
           "source_tags": [
             "strategy_note",
             "docx"
@@ -9424,8 +9682,8 @@ window.ATON_RUNTIME_BUNDLE = {
           "large_table": false,
           "loc": "sheet_1:수주파이프라인",
           "sheet": "수주파이프라인",
-          "id": "cecc03bee2598bfb_0",
-          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpinfwf91f/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
+          "id": "e391ff23d111684d_0",
+          "source_path": "/private/var/folders/gl/yvflnwrd6jl63fv4qcyf5v6w0000gn/T/tmpu26rb32y/neovolt_fixtures/2026_글로벌_수주파이프라인_트래커.xlsx",
           "source_tags": [
             "order_tracker",
             "xlsx"
@@ -9483,15 +9741,272 @@ window.ATON_RUNTIME_BUNDLE = {
       ]
     }
   },
+  "normalized_docs": {
+    "202604_배터리원가_분석노트.docx": {
+      "lines": [
+        "# Source Document: 202604_배터리원가_분석노트.docx",
+        "tags: cost_issue_note, docx",
+        "",
+        "[loc: section_1]",
+        "네오볼트 2026년 1분기 배터리 제조원가 및 수익성 악화 원인 상세 분석 노트.",
+        "첫째, 글로벌 탄산리튬 현물 가격 상승으로 1분기 리튬 단가가 전분기 12.5 USD/kg에서 14.75 USD/kg으로 +18.0% 급등하였다.",
+        "둘째, 울산2공장 EV셀 신규 생산라인의 초기 가동 수율이 84.5%로 전분기(91.2%) 대비 일시 저하되며 제조원가 부담이 확대되었다.",
+        "",
+        "[loc: table_1]",
+        "| 원가 항목 | 2025Q4 | 2026Q1 | 상태 |",
+        "| --- | --- | --- | --- |",
+        "| 리튬 단가 | 12.5 USD/kg | 14.75 USD/kg | 확정 |",
+        "| 울산2공장 수율 | 91.2% | 84.5% | 확정 |"
+      ],
+      "is_superseded": false
+    },
+    "202604_배터리원가_이슈보고서.pdf": {
+      "lines": [
+        "# Source Document: 202604_배터리원가_이슈보고서.pdf",
+        "tags: cost_issue_report, pdf",
+        "",
+        "[loc: page_0]",
+        "NeoVolt 2026Q1 Battery Cost Issue Report",
+        "",
+        "[loc: page_0]",
+        "| Item | 2025Q4 | 2026Q1 | QoQ |",
+        "| --- | --- | --- | --- |",
+        "| Lithium Price (USD/kg) | 12.5 | 14.75 | +18.0% |",
+        "| Ulsan Plant 2 Yield (%) | 91.2 | 84.5 | -6.7%p |",
+        "",
+        "[loc: page_0]",
+        "Summary: 2026Q1 profitability decline was caused by Lithium Price surge (+18.0%) and Ulsan Plant 2 initial ramp-up yield decline to 84.5%."
+      ],
+      "is_superseded": false
+    },
+    "2026_1Q_경영실적_초안_v1.pptx": {
+      "lines": [
+        "# Source Document: 2026_1Q_경영실적_초안_v1.pptx",
+        "tags: draft_report, pptx",
+        "",
+        "[loc: slide_1/table_1]",
+        "| 항목 | 2025Q4 | 2026Q1 | 상태 |",
+        "| --- | --- | --- | --- |",
+        "| 매출액 | 4,040억원 | 4,180억원 | 초안 |",
+        "| 영업이익 | 410억원 | 370억원 | 초안 |",
+        "",
+        "[loc: slide_1]",
+        "네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치)"
+      ],
+      "is_superseded": true
+    },
+    "2026_1Q_경영실적_최종본_v3.pptx": {
+      "lines": [
+        "# Source Document: 2026_1Q_경영실적_최종본_v3.pptx",
+        "tags: authoritative_report, pptx",
+        "",
+        "[loc: slide_1/table_1]",
+        "| 항목 | 2025Q4 | 2026Q1 | 비고 |",
+        "| --- | --- | --- | --- |",
+        "| 매출액 | 4,040억원 | 4,250억원 | 확정 |",
+        "| 영업이익 | 410억원 | 340억원 | 확정 |",
+        "| 당기순이익 | 310억원 | 255억원 | 확정 |",
+        "",
+        "[loc: slide_1]",
+        "네오볼트 2026년 1분기 경영실적 최종 확정 (표/집계)",
+        "",
+        "[loc: slide_2]",
+        "네오볼트 2026년 1분기 경영실적 최종 확정 요약: EV셀 출하량 확대로 전사 매출액은 4,250억원으로 전분기(4,040억원) 대비 +5.2% 성장하였다.",
+        "다만 리튬 원재료 매입 단가 상승(+18.0%)과 울산2공장 신규 배터리 라인 초기 가동 안정화 비용으로 영업이익은 340억원으로 전분기(410억원) 대비 -17.1% 감소하였다."
+      ],
+      "is_superseded": false
+    },
+    "2026_2Q_경영전략_및_수주전망_회의록.docx": {
+      "lines": [
+        "# Source Document: 2026_2Q_경영전략_및_수주전망_회의록.docx",
+        "tags: strategy_note, docx",
+        "",
+        "[loc: section_1]",
+        "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.",
+        "북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.",
+        "울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.",
+        "유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.",
+        "[각주 1 - 계약 단서조항] ApexAuto 3세대 EV셀 계약에는 UL9540A 열폭주 인증이 2026년 6월 15일까지 지연될 경우 3분기 초도 물량의 15%가 4분기로 자동 이연되는 페널티 면제 단서조항이 포함되어 있다.",
+        "[각주 2 - 설비 납기] 울산2공장 5월 수율 안정화는 일본 장비사 코마츠테크(KomatsuTech)의 코팅 노즐 모듈 교체(5월 10일 납품 확정) 완료를 전제로 한다.",
+        "",
+        "[loc: table_1]",
+        "| 항목 | 2026Q1 | 2026Q2 | 비고 |",
+        "| --- | --- | --- | --- |",
+        "| 매출 가이던스 | 4,250억원 | 4,600억원 | 확정 |",
+        "| 목표 영업이익률 | 8.0% | 10.5% | 확정 |",
+        "| 울산2공장 목표 수율 | 84.5% | 91.0% | 확정 |",
+        "| 연간 CAPEX | 920억원 | 3,800억원 | 확정 |"
+      ],
+      "is_superseded": false
+    },
+    "2026_글로벌_수주파이프라인_트래커.xlsx": {
+      "lines": [
+        "# Source Document: 2026_글로벌_수주파이프라인_트래커.xlsx",
+        "tags: order_tracker, xlsx",
+        "",
+        "[loc: sheet_1:수주파이프라인]",
+        "| 프로젝트명 | 고객사 | 예상규모(억원) | 진행상태 |",
+        "| --- | --- | --- | --- |",
+        "| 북미 EV셀 3세대 | ApexAuto | 12000 | 협의지연 |",
+        "| 유럽 ESS 그리드 | EuroGrid | 4500 | 확정 |",
+        "| 국내 ESS 2차 | K-Energy | 2800 | 검토중 |"
+      ],
+      "is_superseded": false
+    },
+    "2026_사업부별_매출집계_임시.xlsx": {
+      "lines": [
+        "# Source Document: 2026_사업부별_매출집계_임시.xlsx",
+        "tags: provisional_sheet, xlsx",
+        "",
+        "[loc: sheet_1:매출집계_잠정]",
+        "| 사업부 | 기간 | 매출(억원) | 상태 |",
+        "| --- | --- | --- | --- |",
+        "| EV셀 | 2026Q1 | 2720 | 잠정 |",
+        "| ESS | 2026Q1 | 1400 | 잠정 |",
+        "| 매출액 | 2026Q1 | 4120 | 잠정 |"
+      ],
+      "is_superseded": true
+    },
+    "2026_생산실적_rdb.sqlite": {
+      "lines": [
+        "# Source Document: 2026_생산실적_rdb.sqlite",
+        "tags: production_rdb, sqlite"
+      ],
+      "is_superseded": false
+    },
+    "2026_월별_생산라인_실적.csv": {
+      "lines": [
+        "# Source Document: 2026_월별_생산라인_실적.csv",
+        "tags: production_table, csv",
+        "",
+        "[loc: sheet_1] (Large Table: 120 rows — query via TabularQueryTool)",
+        "| month | plant | line_id | output_mwh | yield_pct | defect_rate_pct |",
+        "| 2025-04 | 울산1공장 | L1 | 510 | 94.0 | 1.5 |",
+        "| 2025-04 | 울산1공장 | L2 | 518 | 94.0 | 1.5 |",
+        "| 2025-04 | 울산1공장 | L3 | 526 | 94.0 | 1.5 |"
+      ],
+      "is_superseded": false
+    }
+  },
+  "data_caveats": [
+    {
+      "node_id": "A-INL-d64b9fc3",
+      "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (higher_authority_version)"
+    },
+    {
+      "node_id": "A-e1c12456",
+      "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-b3667550",
+      "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-ae09208d",
+      "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-5d7c12a6",
+      "source_doc": "2026_사업부별_매출집계_임시.xlsx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(매출액, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-INL-95fec0c8",
+      "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(영업이익, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (higher_authority_version)"
+    },
+    {
+      "node_id": "A-65d07ee7",
+      "source_doc": "2026_1Q_경영실적_초안_v1.pptx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(영업이익, 2026Q1)에 상위 권위 문서(2026_1Q_경영실적_최종본_v3.pptx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-d62b786c",
+      "source_doc": "202604_배터리원가_이슈보고서.pdf",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(리튬 단가, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-INL-b2c37ca3",
+      "source_doc": "202604_배터리원가_분석노트.docx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(리튬 단가, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-49d65618",
+      "source_doc": "202604_배터리원가_이슈보고서.pdf",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-INL-0627116f",
+      "source_doc": "202604_배터리원가_분석노트.docx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q1)에 상위 권위 문서(202604_배터리원가_분석노트.docx)가 존재하여 배제됨 (confirmed_over_provisional)"
+    },
+    {
+      "node_id": "A-INL-308ce36d",
+      "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "severity": "pitfall",
+      "caveat": "⚠️ [Pitfall] 동일 지표(울산2공장 수율, 2026Q2)에 상위 권위 문서(2026_2Q_경영전략_및_수주전망_회의록.docx)가 존재하여 배제됨 (higher_authority_version)"
+    },
+    {
+      "node_id": "A-7eb28d27",
+      "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+      "severity": "verified",
+      "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 5건(2026_1Q_경영실적_초안_v1.pptx, 2026_1Q_경영실적_최종본_v3.pptx, 2026_사업부별_매출집계_임시.xlsx)을 supersedes로 배제 후 확정 채택"
+    },
+    {
+      "node_id": "A-5a6b641c",
+      "source_doc": "2026_1Q_경영실적_최종본_v3.pptx",
+      "severity": "verified",
+      "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(2026_1Q_경영실적_초안_v1.pptx, 2026_1Q_경영실적_최종본_v3.pptx)을 supersedes로 배제 후 확정 채택"
+    },
+    {
+      "node_id": "A-dabde938",
+      "source_doc": "202604_배터리원가_분석노트.docx",
+      "severity": "verified",
+      "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(202604_배터리원가_분석노트.docx, 202604_배터리원가_이슈보고서.pdf)을 supersedes로 배제 후 확정 채택"
+    },
+    {
+      "node_id": "A-8b53f458",
+      "source_doc": "202604_배터리원가_분석노트.docx",
+      "severity": "verified",
+      "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 2건(202604_배터리원가_분석노트.docx, 202604_배터리원가_이슈보고서.pdf)을 supersedes로 배제 후 확정 채택"
+    },
+    {
+      "node_id": "A-6b154609",
+      "source_doc": "2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "severity": "verified",
+      "caveat": "ℹ️ [Verified] 동일 지표 구버전/잠정 문서 1건(2026_2Q_경영전략_및_수주전망_회의록.docx)을 supersedes로 배제 후 확정 채택"
+    }
+  ],
+  "superseded_source_docs": [
+    "2026_1Q_경영실적_초안_v1.pptx",
+    "2026_사업부별_매출집계_임시.xlsx"
+  ],
   "batch_summary": {
     "raw_files_count": 9,
-    "a_facts_count": 30,
+    "a_facts_count": 31,
     "a_tables_count": 2,
     "b_chunks_count": 7,
-    "nodes_count": 75,
-    "edges_count": 445,
+    "nodes_count": 77,
+    "edges_count": 457,
     "supersedes_count": 12,
     "tabular_rows_count": 120,
-    "tools_registered": 5
+    "normalized_docs_count": 9,
+    "caveats_count": 17,
+    "tools_registered": 6
   }
 };
