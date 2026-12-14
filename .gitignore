@@ -67,3 +67,9 @@ eval/corpus/*
 
 # Logs
 *.log
+
+# Local presentation slides (kept locally, excluded from public repo & Pages)
+docs/aton_rag_portfolio_slides.pptx
+docs/aton_rag_portfolio_slides.md
+docs/generate_aton_slides_pptx.py
+docs/siga_rag_presentation_slides.md

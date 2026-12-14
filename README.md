@@ -69,8 +69,7 @@ flowchart LR
 sigar/
 ├── apps/siga_chat/              # FastAPI 백엔드 + ATON-RAG 온톨로지/멀티홉 SSE 시각화 웹 UI
 ├── docs/
-│   ├── aton_rag_portfolio_slides.pptx     # Google Slides 편집·발표용 네이티브 16:9 슬라이드 (9장)
-│   ├── aton_rag_portfolio_slides.md       # Mermaid 벡터 다이어그램 기반 포트폴리오 슬라이드 명세
+│   ├── index.html                         # GitHub Pages 인터랙티브 쇼케이스
 │   ├── siga_rag_v2_upgrade_plan.md        # 아키텍처 업그레이드 상세 설계 플랜
 │   └── siga_rag_architecture_spec.md      # 코어 엔지니어링 상세 명세서
 ├── eval/
@@ -142,7 +141,5 @@ uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000 --re
 
 ## 📖 상세 문서 (Documentation)
 
-- [Google Slides 업로드용 발표 자료 (docs/aton_rag_portfolio_slides.pptx)](docs/aton_rag_portfolio_slides.pptx)
-- [Mermaid 포트폴리오 발표 슬라이드 명세 (docs/aton_rag_portfolio_slides.md)](docs/aton_rag_portfolio_slides.md)
 - [ATON-RAG 업그레이드 개발 플랜 (docs/siga_rag_v2_upgrade_plan.md)](docs/siga_rag_v2_upgrade_plan.md)
 - [코어 아키텍처 상세 명세 (docs/siga_rag_architecture_spec.md)](docs/siga_rag_architecture_spec.md)
