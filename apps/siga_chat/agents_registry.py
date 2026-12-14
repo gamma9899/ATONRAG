@@ -1,6 +1,6 @@
-"""Agent registry — tenant catalog and corpus bindings (§5.3).
+"""Agent registry — tenant catalog and corpus bindings (§5.3 + v2 NeoVolt).
 
-Maps agent_id to playbooks, pipelines, and manifests.
+Maps agent_id to playbooks, pipelines, manifests, and optional golden sets.
 Provides discovery endpoints for chat and evaluation.
 """
 
@@ -25,6 +25,8 @@ class AgentInfo:
         pipeline_path: str | Path,
         manifest_path: str | Path | None = None,
         has_corpus: bool = True,
+        golden_set_path: str | Path | None = None,
+        engine_version: str = "v1",
     ) -> None:
         self.agent_id = agent_id
         self.label = label
@@ -33,6 +35,8 @@ class AgentInfo:
         self.pipeline_path = str(Path(pipeline_path).resolve())
         self.manifest_path = str(Path(manifest_path).resolve()) if manifest_path else None
         self.has_corpus = has_corpus
+        self.golden_set_path = str(Path(golden_set_path).resolve()) if golden_set_path else None
+        self.engine_version = engine_version
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -42,10 +46,12 @@ class AgentInfo:
             "has_corpus": self.has_corpus,
             "playbook_path": self.playbook_path,
             "pipeline_path": self.pipeline_path,
+            "golden_set_path": self.golden_set_path,
+            "engine_version": self.engine_version,
         }
 
 
-# Static registry with reference tenant demo_corp
+# Static registry with reference tenants (v1 demo_corp + v2 neovolt)
 _REGISTRY: dict[str, AgentInfo] = {
     "demo_corp": AgentInfo(
         agent_id="demo_corp",
@@ -55,7 +61,22 @@ _REGISTRY: dict[str, AgentInfo] = {
         pipeline_path=REPO_ROOT / "playbooks" / "demo_corp.pipeline.yaml",
         manifest_path=REPO_ROOT / "eval" / "fixtures" / "demo_manifest.json",
         has_corpus=True,
-    )
+        engine_version="v1",
+    ),
+    "neovolt": AgentInfo(
+        agent_id="neovolt",
+        label="NeoVolt Ontology + Agentic Analyst (v2)",
+        welcome=(
+            "안녕하세요! 네오볼트(NeoVolt) v2 온톨로지 + 동적 멀티홉 에이전트입니다. "
+            "실적·원가·생산수율 복합 질의를 입력해 보세요."
+        ),
+        playbook_path=REPO_ROOT / "playbooks" / "neovolt.md",
+        pipeline_path=REPO_ROOT / "playbooks" / "neovolt.pipeline.yaml",
+        manifest_path=REPO_ROOT / "eval" / "fixtures" / "neovolt" / "neovolt_manifest.json",
+        golden_set_path=REPO_ROOT / "eval" / "fixtures" / "neovolt" / "neovolt_golden_set.json",
+        has_corpus=True,
+        engine_version="v2",
+    ),
 }
 
 

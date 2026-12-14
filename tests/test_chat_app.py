@@ -9,7 +9,6 @@ Gate Requirements (§18.2 row E):
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 from typing import Any
 
@@ -174,3 +173,82 @@ def test_prod_lookup_profile(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert data["scorecard"]["summary"]["quality_pass"] is True
     assert "1234" in data["final_answer"]
+
+
+# =====================================================================
+# 5. NeoVolt v2 Ontology + Dynamic Multi-Hop API & SSE Verification
+# =====================================================================
+
+
+def test_neovolt_v2_ontology_and_sync_chat() -> None:
+    from eval.fixtures.neovolt.generate_neovolt_fixtures import generate_neovolt_fixtures
+
+    generate_neovolt_fixtures(REPO_ROOT / "eval" / "fixtures" / "neovolt")
+    client = TestClient(app)
+
+    # 1. NeoVolt present in /agents
+    agents = client.get("/agents").json()
+    neovolt = next((a for a in agents if a["agent_id"] == "neovolt"), None)
+    assert neovolt is not None
+    assert neovolt["engine_version"] == "v2"
+
+    # 2. /ontology/graph returns nodes & edges
+    ont_res = client.get("/ontology/graph?agent_id=neovolt")
+    assert ont_res.status_code == 200
+    ont_data = ont_res.json()
+    assert ont_data["agent_id"] == "neovolt"
+    assert ont_data["stats"]["total_nodes"] > 0
+    assert ont_data["stats"]["by_relation"].get("supersedes", 0) >= 1
+
+    # 3. /chat runs v2 multi-hop workflow
+    chat_res = client.post(
+        "/chat",
+        json={
+            "message": "2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?",
+            "agent_id": "neovolt",
+        },
+    )
+    assert chat_res.status_code == 200
+    cdata = chat_res.json()
+    assert cdata["engine_version"] == "v2"
+    assert cdata["scorecard"]["summary"]["quality_pass"] is True
+    assert len(cdata["hops"]) >= 2
+    assert "매출액" in cdata["derived_keywords"]
+    assert "4250" in cdata["final_answer"].replace(",", "")
+
+
+@pytest.mark.asyncio
+async def test_neovolt_v2_stream_chat_events() -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        res = await ac.post(
+            "/chat/stream",
+            json={
+                "message": "2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?",
+                "agent_id": "neovolt",
+            },
+            timeout=30.0,
+        )
+        assert res.status_code == 200
+        events: list[tuple[str, dict[str, Any]]] = []
+        current_event = "message"
+        async for line in res.aiter_lines():
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("event:"):
+                current_event = line.replace("event:", "").strip()
+            elif line.startswith("data:"):
+                events.append((current_event, json.loads(line.replace("data:", "").strip())))
+
+        ev_names = [e for e, _ in events]
+        assert "keyword_expand" in ev_names
+        assert "ontology_network" in ev_names
+        assert "hop_result" in ev_names
+        assert "cross_check" in ev_names
+        assert "done" in ev_names
+
+        done_data = next(d for e, d in events if e == "done")
+        assert done_data["engine_version"] == "v2"
+        assert done_data["scorecard"]["summary"]["quality_pass"] is True
+

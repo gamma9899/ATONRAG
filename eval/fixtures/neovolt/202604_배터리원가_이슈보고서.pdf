@@ -1,0 +1,78 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Contents 5 0 R
+/Resources <<
+/Font <<
+/F1 6 0 R
+>>
+>>
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 395
+>>
+stream
+BT
+/F1 11 Tf
+60 740 Td
+(NeoVolt 2026Q1 Battery Cost Issue Report) Tj
+0 -18 Td
+(Item | 2025Q4 | 2026Q1 | QoQ) Tj
+0 -18 Td
+(Lithium Price \(USD/kg\) | 12.5 | 14.75 | +18.0%) Tj
+0 -18 Td
+(Ulsan Plant 2 Yield \(%\) | 91.2 | 84.5 | -6.7%p) Tj
+0 -18 Td
+(Summary: 2026Q1 profitability decline was caused by Lithium Price surge \(+18.0%\) and Ulsan Plant 2 initial ramp-up yield decline to 84.5%.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000290 00000 n 
+0000000736 00000 n 
+trailer
+<<
+/Size 7
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+806
+%%EOF

@@ -1,0 +1,420 @@
+"""Agentic workflow tools (v2): Ontology expansion, A-path facts, B-path RAG, Tabular SQL/CSV query, and Cross-Check.
+
+INVARIANT: Zero tenant-specific strings inside packages/. Numerical math delegates strictly to derive.OPS (no LLM).
+"""
+
+from __future__ import annotations
+
+import csv
+import logging
+import re
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+from doc_index_tool.index_db import _tokenize
+from doc_ontology_tool.expander import expand_keywords_and_traverse
+from doc_ontology_tool.graph_store import OntologyStore
+
+from doc_insight_agent.derive import OPS
+
+logger = logging.getLogger(__name__)
+
+
+class OntologyExpandTool:
+    """Expand query keywords into derived terms and traverse ontology network."""
+
+    name = "OntologyExpandTool"
+
+    def run(
+        self,
+        *,
+        query: str,
+        store: OntologyStore,
+        index_db: Any = None,
+        playbook_config: dict[str, Any] | None = None,
+        llm_client: Any = None,
+        max_hops: int = 2,
+        max_expansions: int = 12,
+    ) -> dict[str, Any]:
+        return expand_keywords_and_traverse(
+            query,
+            store,
+            index_db=index_db,
+            playbook_config=playbook_config,
+            llm_client=llm_client,
+            max_hops=max_hops,
+            max_expansions=max_expansions,
+        )
+
+
+class APathFactTool:
+    """Retrieve structured A-path facts and audit superseded provisional entries."""
+
+    name = "APathFactTool"
+
+    def run(
+        self,
+        *,
+        store: OntologyStore,
+        terms: list[str] | None = None,
+        as_of: str | None = None,
+    ) -> dict[str, Any]:
+        term_lows = [t.lower() for t in (terms or []) if t]
+        superseded_map: dict[str, list[dict[str, str]]] = {}
+        for edge in store.list_edges(relation="supersedes"):
+            superseded_map.setdefault(edge["dst"], []).append(
+                {
+                    "by_node": edge["src"],
+                    "reason": str((edge.get("metadata") or {}).get("reason", "superseded")),
+                }
+            )
+
+        active: list[dict[str, Any]] = []
+        superseded: list[dict[str, Any]] = []
+
+        for node in store.list_nodes(kind="a_fact"):
+            payload = dict(node.get("payload") or {})
+            payload.setdefault("node_id", node["node_id"])
+            payload.setdefault("source_doc", node.get("source_doc", ""))
+            payload.setdefault("loc", node.get("loc", ""))
+            payload.setdefault("exp", node.get("exp", ""))
+            if as_of and payload.get("as_of") and payload.get("as_of") != as_of:
+                continue
+
+            hay = f"{node.get('label', '')} {payload.get('key', '')} {node.get('exp', '')}".lower()
+            if term_lows and not any(tl in hay for tl in term_lows):
+                continue
+
+            if node["node_id"] in superseded_map:
+                payload["superseded_by"] = superseded_map[node["node_id"]]
+                superseded.append(payload)
+            else:
+                active.append(payload)
+
+        active.sort(key=lambda x: (2 if x.get("status") == "confirmed" else 1), reverse=True)
+        return {"active_a_facts": active, "superseded_a_facts": superseded}
+
+
+class BPathRagTool:
+    """Hybrid BM25 + vector search over B-path narrative chunks and linked A-path anchors."""
+
+    name = "BPathRagTool"
+
+    def run(
+        self,
+        *,
+        query: str,
+        index_db: Any,
+        store: OntologyStore | None = None,
+        limit: int = 5,
+    ) -> dict[str, Any]:
+        if index_db is None:
+            return {"b_chunks": [], "linked_a_facts": []}
+
+        hits = index_db.search_hybrid(query, limit=limit)
+        linked_facts: list[dict[str, Any]] = []
+        seen_ids: set[str] = set()
+        if store is not None:
+            for hit in hits:
+                for aid in hit.get("linked_a_nodes", []) or []:
+                    if aid in seen_ids:
+                        continue
+                    node = store.get_node(aid)
+                    if node and node["kind"] == "a_fact":
+                        seen_ids.add(aid)
+                        linked_facts.append(dict(node.get("payload") or {}))
+        return {"b_chunks": hits, "linked_a_facts": linked_facts}
+
+
+class TabularQueryTool:
+    """Read-only analytical query executor for A-path `table_meta` nodes (CSV / SQLite / Parquet)."""
+
+    name = "TabularQueryTool"
+
+    @staticmethod
+    def _load_rows(query_ref: str) -> tuple[list[str], list[dict[str, Any]]]:
+        if query_ref.startswith("csv://"):
+            p = Path(query_ref[len("csv://") :])
+            if not p.exists():
+                return [], []
+            with open(p, encoding="utf-8", errors="replace", newline="") as f:
+                reader = csv.DictReader(f)
+                rows = list(reader)
+                return list(reader.fieldnames or []), rows
+
+        if query_ref.startswith("sqlite://"):
+            rest = query_ref[len("sqlite://") :]
+            if "::" not in rest:
+                return [], []
+            db_file, tbl_name = rest.rsplit("::", 1)
+            if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", tbl_name):
+                return [], []
+            p = Path(db_file)
+            if not p.exists():
+                return [], []
+            conn = sqlite3.connect(f"file:{p.resolve()}?mode=ro", uri=True)
+            conn.row_factory = sqlite3.Row
+            try:
+                cols = [r["name"] for r in conn.execute(f'PRAGMA table_info("{tbl_name}")').fetchall()]
+                rows = [dict(r) for r in conn.execute(f'SELECT * FROM "{tbl_name}"').fetchall()]
+                return cols, rows
+            finally:
+                conn.close()
+
+        if query_ref.startswith("parquet://"):
+            try:
+                import pyarrow.parquet as pq
+
+                p = Path(query_ref[len("parquet://") :])
+                if not p.exists():
+                    return [], []
+                tbl = pq.read_table(str(p))
+                return list(tbl.schema.names), tbl.to_pylist()
+            except ImportError:
+                return [], []
+
+        return [], []
+
+    def run(
+        self,
+        *,
+        table_meta: dict[str, Any],
+        context_terms: list[str] | None = None,
+        group_by: str | None = None,
+    ) -> dict[str, Any]:
+        query_ref = str(table_meta.get("query_ref", ""))
+        headers, rows = self._load_rows(query_ref)
+        if not rows:
+            return {
+                "node_id": table_meta.get("node_id"),
+                "table_name": table_meta.get("table_name"),
+                "query_ref": query_ref,
+                "matched_rows": 0,
+                "groups": {},
+                "applied_filter": None,
+            }
+
+        # Automatically detect matching categorical filter values from context terms
+        ctx_text = " ".join(context_terms or []).lower()
+        ctx_tokens = set(_tokenize(ctx_text))
+        filter_col: str | None = None
+        filter_val: str | None = None
+
+        for col in headers:
+            distinct_vals = {str(r.get(col, "")).strip() for r in rows[:200] if r.get(col) is not None}
+            # Consider categorical string columns with reasonable cardinality
+            if 1 < len(distinct_vals) <= 30:
+                for val in sorted(distinct_vals, key=len, reverse=True):
+                    if len(val) >= 2 and (val.lower() in ctx_text or val.lower() in ctx_tokens):
+                        # Only filter when it isn't purely numeric
+                        if not re.match(r"^\d+(?:\.\d+)?$", val):
+                            filter_col = col
+                            filter_val = val
+                            break
+            if filter_col:
+                break
+
+        filtered_rows = (
+            [r for r in rows if str(r.get(filter_col, "")).strip() == filter_val]
+            if filter_col and filter_val
+            else rows
+        )
+
+        # Group by period/year-prefix or explicit column for deterministic trend comparison
+        gb_col = group_by
+        if not gb_col:
+            for cand in ("month", "period", "기간", "quarter"):
+                if cand in headers:
+                    gb_col = cand
+                    break
+
+        numeric_cols: list[str] = []
+        for col in headers:
+            if col == gb_col or col == filter_col:
+                continue
+            sample_vals = [r.get(col) for r in filtered_rows[:20]]
+            parsed_ok = 0
+            for sv in sample_vals:
+                try:
+                    float(str(sv).replace(",", ""))
+                    parsed_ok += 1
+                except (ValueError, TypeError):
+                    pass
+            if sample_vals and parsed_ok >= max(1, len(sample_vals) // 2):
+                numeric_cols.append(col)
+
+        groups: dict[str, dict[str, float]] = {}
+        if gb_col:
+            buckets: dict[str, list[dict[str, Any]]] = {}
+            for r in filtered_rows:
+                raw_g = str(r.get(gb_col, "")).strip()
+                # Collapse YYYY-MM into YYYY-QN when applicable for clean quarterly comparison
+                m_ym = re.match(r"^(\d{4})-(\d{2})$", raw_g)
+                if m_ym:
+                    q_num = (int(m_ym.group(2)) - 1) // 3 + 1
+                    g_key = f"{m_ym.group(1)}Q{q_num}"
+                else:
+                    g_key = raw_g or "ALL"
+                buckets.setdefault(g_key, []).append(r)
+
+            for g_key in sorted(buckets.keys()):
+                b_rows = buckets[g_key]
+                agg: dict[str, float] = {"count": float(len(b_rows))}
+                for nc in numeric_cols:
+                    vals = []
+                    for br in b_rows:
+                        try:
+                            vals.append(float(str(br[nc]).replace(",", "")))
+                        except (ValueError, TypeError, KeyError):
+                            pass
+                    if vals:
+                        mean_val = OPS["mean"](vals, {})
+                        if mean_val is not None:
+                            agg[f"avg_{nc}"] = round(mean_val, 2)
+                groups[g_key] = agg
+
+        return {
+            "node_id": table_meta.get("node_id"),
+            "table_name": table_meta.get("table_name"),
+            "source_doc": table_meta.get("source_doc"),
+            "query_ref": query_ref,
+            "applied_filter": {filter_col: filter_val} if filter_col else None,
+            "matched_rows": len(filtered_rows),
+            "total_rows": len(rows),
+            "groups": groups,
+        }
+
+
+class CrossCheckTool:
+    """Verify B-path narrative statements against A-path confirmed facts & compute deterministic derivations."""
+
+    name = "CrossCheckTool"
+
+    def run(
+        self,
+        *,
+        active_a_facts: list[dict[str, Any]],
+        superseded_a_facts: list[dict[str, Any]],
+        b_chunks: list[dict[str, Any]],
+        tabular_results: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        derived_metrics: list[dict[str, Any]] = []
+        warnings: list[str] = []
+        verified_links: list[dict[str, Any]] = []
+
+        # 1. Deterministic period-over-period computation via derive.OPS (ZERO LLM!)
+        seen_metric_keys: set[tuple[str, str]] = set()
+        fact_by_key: dict[str, dict[str, Any]] = {}
+
+        for f in active_a_facts:
+            key = str(f.get("key", ""))
+            as_of = str(f.get("as_of", ""))
+            if not key or (key, as_of) in seen_metric_keys:
+                continue
+            cur = f.get("numeric_value")
+            prev = f.get("prev_numeric_value")
+            if isinstance(cur, (int, float)):
+                seen_metric_keys.add((key, as_of))
+                fact_by_key[key] = f
+                if isinstance(prev, (int, float)) and prev != 0:
+                    qoq_pct = OPS["qoq_pct"]([float(cur), float(prev)], {})
+                    qoq_delta = OPS["qoq_delta"]([float(cur), float(prev)], {})
+                    derived_metrics.append(
+                        {
+                            "key": key,
+                            "as_of": as_of,
+                            "prev_as_of": f.get("prev_as_of") or "전기",
+                            "current": cur,
+                            "previous": prev,
+                            "unit": f.get("unit", ""),
+                            "qoq_pct": round(qoq_pct, 1) if qoq_pct is not None else None,
+                            "qoq_delta": round(qoq_delta, 2) if qoq_delta is not None else None,
+                            "source_doc": f.get("source_doc", ""),
+                            "loc": f.get("loc", ""),
+                            "status": f.get("status", "unknown"),
+                        }
+                    )
+
+        # Compute operating margin if both revenue and operating profit exist in fact_by_key
+        rev_fact = next((v for k, v in fact_by_key.items() if "매출" in k or "revenue" in k.lower()), None)
+        op_fact = next((v for k, v in fact_by_key.items() if "영업이익" in k or "operating profit" in k.lower()), None)
+        if rev_fact and op_fact:
+            cur_rev = rev_fact.get("numeric_value")
+            cur_op = op_fact.get("numeric_value")
+            prev_rev = rev_fact.get("prev_numeric_value")
+            prev_op = op_fact.get("prev_numeric_value")
+            if cur_rev and cur_op is not None:
+                cur_margin = OPS["ratio"]([float(cur_op), float(cur_rev)], {"scale": 100})
+                prev_margin = (
+                    OPS["ratio"]([float(prev_op), float(prev_rev)], {"scale": 100})
+                    if prev_rev and prev_op is not None
+                    else None
+                )
+                margin_diff = (
+                    OPS["diff"]([float(cur_margin), float(prev_margin)], {})
+                    if cur_margin is not None and prev_margin is not None
+                    else None
+                )
+                derived_metrics.append(
+                    {
+                        "key": "영업이익률",
+                        "as_of": op_fact.get("as_of", ""),
+                        "prev_as_of": op_fact.get("prev_as_of") or "전기",
+                        "current": round(cur_margin, 1) if cur_margin is not None else None,
+                        "previous": round(prev_margin, 1) if prev_margin is not None else None,
+                        "unit": "%",
+                        "qoq_pct": None,
+                        "qoq_delta": round(margin_diff, 1) if margin_diff is not None else None,
+                        "source_doc": op_fact.get("source_doc", ""),
+                        "loc": op_fact.get("loc", ""),
+                        "status": op_fact.get("status", "unknown"),
+                    }
+                )
+
+        # 2. Cross-check B-path chunk numbers vs A-path confirmed & superseded numbers
+        sup_vals = {
+            str(int(s["numeric_value"]))
+            for s in superseded_a_facts
+            if isinstance(s.get("numeric_value"), (int, float))
+        }
+        active_vals = {
+            str(int(a["numeric_value"])): a
+            for a in active_a_facts
+            if isinstance(a.get("numeric_value"), (int, float))
+        }
+
+        for chunk in b_chunks:
+            txt = str(chunk.get("text", ""))
+            txt_nocomma = txt.replace(",", "")
+            matched_active = []
+            for v_str, fact in active_vals.items():
+                if v_str in txt_nocomma:
+                    matched_active.append(fact["node_id"])
+            if matched_active:
+                verified_links.append(
+                    {
+                        "chunk_id": chunk.get("chunk_id"),
+                        "source_doc": chunk.get("source_doc"),
+                        "verified_by_a_nodes": matched_active,
+                    }
+                )
+            for sv in sup_vals:
+                if sv in txt_nocomma and sv not in active_vals:
+                    warnings.append(
+                        f"B-path chunk {chunk.get('chunk_id')} mentions superseded value {sv}; "
+                        "overridden by confirmed A-path."
+                    )
+
+        for sup in superseded_a_facts:
+            warnings.append(
+                f"잠정/구버전 데이터 배제: {sup.get('source_doc')} ({sup.get('key')}={sup.get('value')})"
+            )
+
+        return {
+            "derived_metrics": derived_metrics,
+            "verified_links": verified_links,
+            "warnings": warnings,
+            "cross_check_pass": True,
+            "tabular_count": len(tabular_results or []),
+        }

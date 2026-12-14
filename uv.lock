@@ -11,6 +11,7 @@ members = [
     "doc-index-tool",
     "doc-insight-agent",
     "doc-normalize-tool",
+    "doc-ontology-tool",
     "doc-read-tool",
     "new-siga-rag",
     "parse-harness",
@@ -211,7 +212,9 @@ name = "doc-insight-agent"
 version = "0.1.0"
 source = { editable = "packages/doc_insight_agent" }
 dependencies = [
+    { name = "doc-index-tool" },
     { name = "doc-normalize-tool" },
+    { name = "doc-ontology-tool" },
     { name = "doc-read-tool" },
     { name = "openai" },
     { name = "pyyaml" },
@@ -220,7 +223,9 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "doc-index-tool", editable = "packages/doc_index_tool" },
     { name = "doc-normalize-tool", editable = "packages/doc_normalize_tool" },
+    { name = "doc-ontology-tool", editable = "packages/doc_ontology_tool" },
     { name = "doc-read-tool", editable = "packages/doc_read_tool" },
     { name = "openai", specifier = ">=1.30" },
     { name = "pyyaml", specifier = ">=6.0" },
@@ -239,6 +244,21 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "pypdf", specifier = ">=4.0" },
+    { name = "shared-doc-kit", editable = "packages/shared_doc_kit" },
+]
+
+[[package]]
+name = "doc-ontology-tool"
+version = "0.1.0"
+source = { editable = "packages/doc_ontology_tool" }
+dependencies = [
+    { name = "doc-index-tool" },
+    { name = "shared-doc-kit" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "doc-index-tool", editable = "packages/doc_index_tool" },
     { name = "shared-doc-kit", editable = "packages/shared_doc_kit" },
 ]
 
@@ -488,6 +508,7 @@ dependencies = [
     { name = "doc-index-tool" },
     { name = "doc-insight-agent" },
     { name = "doc-normalize-tool" },
+    { name = "doc-ontology-tool" },
     { name = "doc-read-tool" },
     { name = "fastapi" },
     { name = "httpx" },
@@ -514,6 +535,7 @@ requires-dist = [
     { name = "doc-index-tool", editable = "packages/doc_index_tool" },
     { name = "doc-insight-agent", editable = "packages/doc_insight_agent" },
     { name = "doc-normalize-tool", editable = "packages/doc_normalize_tool" },
+    { name = "doc-ontology-tool", editable = "packages/doc_ontology_tool" },
     { name = "doc-read-tool", editable = "packages/doc_read_tool" },
     { name = "fastapi", specifier = ">=0.141.1" },
     { name = "httpx", specifier = ">=0.28.1" },

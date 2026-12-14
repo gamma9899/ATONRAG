@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGA-RAG Enterprise Intelligence Chat</title>
+  <title>ATON-RAG Enterprise Intelligence Chat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,13 +14,14 @@
     <!-- Header -->
     <header class="header">
       <div class="header-brand">
-        <div class="brand-badge">SIGA-RAG</div>
-        <h1>Structured Insight Intelligence</h1>
+        <div class="brand-badge">ATON-RAG</div>
+        <h1>Agentic Tool-Orchestrated Ontology Network</h1>
       </div>
       <div class="header-controls">
         <label for="agent-select">에이전트 선택:</label>
         <select id="agent-select" class="select-input">
-          <option value="demo_corp">DemoCorp Financial Analyst</option>
+          <option value="neovolt">NeoVolt Ontology + Agentic Analyst (v2)</option>
+          <option value="demo_corp">DemoCorp Financial Analyst (v1)</option>
         </select>
         <div class="status-indicator">
           <span class="status-dot"></span>
@@ -35,12 +36,12 @@
       <section class="chat-section">
         <div id="messages-container" class="messages-container">
           <div class="welcome-card">
-            <h2>NEW SIGA-RAG 에이전트 시스템에 오신 것을 환영합니다</h2>
-            <p>비정형/정형 문서를 구조화된 인사이트로 분석하며, 결정론적 L1 코어 루프와 L2/L3 보조 검색을 제공합니다.</p>
-            <div class="quick-prompts">
-              <span class="prompt-chip" data-prompt="2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)">2099Q9 전체 실적 요약</span>
-              <span class="prompt-chip" data-prompt="2099Q9 부문별 실적 요약 (공식 반영 후)">2099Q9 부문별 실적</span>
-              <span class="prompt-chip" data-prompt="2099Q9 예상 실적 (공식 발표 전)">2099Q9 예상 실적 비교</span>
+            <h2>ATON-RAG 온톨로지 + 에이전틱 인텔리전스</h2>
+            <p>형식 무관 Dual-Track(A 경로 JSON+exp / B 경로 RAG)과 검색 중심 경량 온톨로지, 동적 멀티홉 추론을 결합했습니다.</p>
+            <div id="quick-prompts" class="quick-prompts">
+              <span class="prompt-chip" data-prompt="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?">NeoVolt v2 복합(Multi-Hop) 질의</span>
+              <span class="prompt-chip" data-prompt="네오볼트 2026년 1분기 확정 매출액은?">NeoVolt v2 확정 매출액 조회</span>
+              <span class="prompt-chip" data-prompt="2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)">DemoCorp v1 전체 실적 요약</span>
             </div>
           </div>
         </div>
@@ -84,8 +85,26 @@
         </form>
       </section>
 
-      <!-- Sidebar: Scorecard & Audit Details -->
+      <!-- Sidebar: Scorecard, V2 Ontology Network & Multi-Hop Inspector -->
       <aside class="audit-sidebar">
+        <div class="sidebar-card">
+          <h3>파생어 전개 (Keyword Expansion)</h3>
+          <div id="expansion-content" class="expansion-content">
+            <p class="empty-hint">질의 시 핵심 키워드와 온톨로지 파생어가 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>온톨로지 탐색 네트워크 (v2)</h3>
+          <div id="ontology-content" class="ontology-content">
+            <p class="empty-hint">탐색된 Concept · A경로(확정/잠정) · B경로 네트워크가 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h3>멀티홉 실행 타임라인</h3>
+          <div id="hops-content" class="hops-content">
+            <p class="empty-hint">동적 툴 노드 Hop 실행 이력이 표시됩니다.</p>
+          </div>
+        </div>
         <div class="sidebar-card">
           <h3>품질 검증 스코어카드 (§19.5)</h3>
           <div id="scorecard-content" class="scorecard-content">
@@ -93,7 +112,7 @@
           </div>
         </div>
         <div class="sidebar-card">
-          <h3>경고 및 검증 로그</h3>
+          <h3>경고 및 제외 데이터 로그</h3>
           <div id="warnings-content" class="warnings-content">
             <p class="empty-hint">경고 없음</p>
           </div>

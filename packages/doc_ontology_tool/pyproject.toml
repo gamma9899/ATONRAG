@@ -1,0 +1,6 @@
+[project]
+name = "doc-ontology-tool"
+version = "0.1.0"
+description = "SIGA-RAG v2 search-oriented lightweight ontology graph & keyword expansion"
+requires-python = ">=3.11"
+dependencies = ["shared-doc-kit", "doc-index-tool"]

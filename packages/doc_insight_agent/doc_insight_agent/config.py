@@ -59,6 +59,11 @@ class Config:
     response_plugins: bool = False
     corpus_sync_strict: bool = False
 
+    # v2 Agentic + Ontology flags
+    engine_mode: str = "v1"
+    max_hops: int = 3
+    ontology_max_expansions: int = 12
+
     @classmethod
     def from_env(cls) -> Config:
         """Build config from environment variables with §9.1 exact defaults."""
@@ -87,6 +92,9 @@ class Config:
             llm_model=_env_str("LLM_MODEL", "qwen3:235b"),
             response_plugins=_env_bool("SIGA_RESPONSE_PLUGINS", False),
             corpus_sync_strict=_env_bool("CORPUS_SYNC_STRICT", False),
+            engine_mode=_env_str("SIGA_ENGINE_MODE", "v1"),
+            max_hops=_env_int("MAX_HOPS", 3),
+            ontology_max_expansions=_env_int("ONTOLOGY_MAX_EXPANSIONS", 12),
         )
 
 

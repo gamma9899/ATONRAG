@@ -14,18 +14,17 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import os
 from pathlib import Path
 from typing import Any, AsyncGenerator
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from apps.siga_chat.agents_registry import get_agent, get_corpus_tree, list_agents
-from apps.siga_chat.backend.graph import SIGAGraph
+from apps.siga_chat.backend.graph import SIGAGraph, ensure_v2_agent_stores
 
 logger = logging.getLogger("siga_chat_server")
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -75,6 +74,21 @@ async def get_corpus_hierarchy(agent_id: str = "demo_corp") -> dict[str, Any]:
     return get_corpus_tree(agent_id)
 
 
+@app.get("/ontology/graph")
+async def get_ontology_graph(agent_id: str = "neovolt") -> dict[str, Any]:
+    """Retrieve 2nd-stage search-oriented ontology graph for a v2 agent."""
+    agent = get_agent(agent_id)
+    if not agent:
+        raise HTTPException(status_code=404, detail=f"Agent '{agent_id}' not found")
+    store, index_db, _cfg, _pb = ensure_v2_agent_stores(agent)
+    try:
+        graph_data = store.to_graph_dict()
+    finally:
+        store.close()
+        index_db.close()
+    return {"agent_id": agent_id, **graph_data}
+
+
 @app.post("/chat")
 async def chat_sync(req: ChatRequest) -> dict[str, Any]:
     """Synchronous chat endpoint (§6.1)."""
@@ -101,6 +115,12 @@ async def chat_sync(req: ChatRequest) -> dict[str, Any]:
         "checks": result_state.get("checks", {}),
         "warnings": result_state.get("warnings", []),
         "stop_reason": result_state.get("stop_reason", ""),
+        "engine_version": result_state.get("engine_version", "v1"),
+        "hops": result_state.get("hops", []),
+        "query_keywords": result_state.get("query_keywords", []),
+        "derived_keywords": result_state.get("derived_keywords", []),
+        "network_trace": result_state.get("network_trace", {}),
+        "superseded_facts": result_state.get("superseded_facts", []),
     }
 
 
@@ -127,9 +147,15 @@ async def chat_stream(req: ChatRequest) -> StreamingResponse:
         }
 
         try:
-            # 2. Iterate through graph stages (§6.4 Step 3–4)
+            # 2. Iterate through graph stages (§6.4 Step 3–4) + v2 agentic events
             final_state = {}
             for next_stage, state in graph.stream(initial_state):
+                if next_stage == "v2_event":
+                    ev_name = state.get("event", "v2_event")
+                    ev_data = state.get("data", {})
+                    yield f"event: {ev_name}\ndata: {json.dumps(ev_data, ensure_ascii=False)}\n\n"
+                    await asyncio.sleep(0.01)
+                    continue
                 final_state = state
                 if next_stage != "accepted":
                     yield f"event: status\ndata: {json.dumps({'stage': next_stage}, ensure_ascii=False)}\n\n"
@@ -151,6 +177,12 @@ async def chat_stream(req: ChatRequest) -> StreamingResponse:
                 "checks": final_state.get("checks", {}),
                 "warnings": final_state.get("warnings", []),
                 "error": final_state.get("error"),
+                "engine_version": final_state.get("engine_version", "v1"),
+                "hops": final_state.get("hops", []),
+                "query_keywords": final_state.get("query_keywords", []),
+                "derived_keywords": final_state.get("derived_keywords", []),
+                "network_trace": final_state.get("network_trace", {}),
+                "superseded_facts": final_state.get("superseded_facts", []),
             }
             yield f"event: done\ndata: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
 

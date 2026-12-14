@@ -1,4 +1,4 @@
-// SIGA-RAG Frontend App Controller
+// SIGA-RAG v2 Frontend App Controller
 const STAGES_ORDER = ["accepted", "prepare", "plan", "extract", "derive", "synthesize", "check", "done"];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,8 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const stageBadge = document.getElementById("current-stage-badge");
   const scorecardContent = document.getElementById("scorecard-content");
   const warningsContent = document.getElementById("warnings-content");
+  const expansionContent = document.getElementById("expansion-content");
+  const ontologyContent = document.getElementById("ontology-content");
+  const hopsContent = document.getElementById("hops-content");
 
-  // Chip prompts click handler
+  const renderedHops = [];
+
   document.querySelectorAll(".prompt-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       input.value = chip.getAttribute("data-prompt");
@@ -19,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Submit handler
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const query = input.value.trim();
@@ -28,7 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
     input.value = "";
     appendMessage("user", query);
 
-    // Prepare assistant bubble
+    renderedHops.length = 0;
+    if (expansionContent) expansionContent.innerHTML = "<p class='empty-hint'>키워드 분석 중...</p>";
+    if (ontologyContent) ontologyContent.innerHTML = "<p class='empty-hint'>온톨로지 탐색 중...</p>";
+    if (hopsContent) hopsContent.innerHTML = "<p class='empty-hint'>멀티홉 플래닝 중...</p>";
+
     const assistantBubble = appendMessage("assistant", "분석을 준비 중입니다...");
     timeline.classList.remove("hidden");
     updateStage("accepted");
@@ -70,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const res = await fetch("/chat/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: jsonBody({ message, agent_id: agentId }),
+      body: JSON.stringify({ message, agent_id: agentId }),
     });
 
     if (!res.ok) {
@@ -89,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");
-      buffer = lines.pop(); // keep last incomplete line
+      buffer = lines.pop();
 
       let currentEvent = "message";
 
@@ -106,6 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (currentEvent === "status") {
               if (data.stage) updateStage(data.stage);
+            } else if (currentEvent === "keyword_expand") {
+              renderExpansions(data.query_keywords, data.derived_keywords);
+            } else if (currentEvent === "ontology_network") {
+              renderOntologyNetwork(data, []);
+            } else if (currentEvent === "hop_result") {
+              renderedHops.push(data);
+              renderHops(renderedHops);
             } else if (currentEvent === "token") {
               if (isFirstToken) {
                 bubbleEl.innerHTML = "";
@@ -118,6 +132,15 @@ document.addEventListener("DOMContentLoaded", () => {
               updateStage("done");
               if (data.final_answer) {
                 bubbleEl.innerHTML = formatMarkdown(data.final_answer);
+              }
+              if (data.query_keywords || data.derived_keywords) {
+                renderExpansions(data.query_keywords || [], data.derived_keywords || []);
+              }
+              if (data.network_trace && (data.network_trace.nodes || []).length > 0) {
+                renderOntologyNetwork(data.network_trace, data.superseded_facts || []);
+              }
+              if (data.hops && data.hops.length > 0) {
+                renderHops(data.hops);
               }
               renderScorecard(data.scorecard);
               renderWarnings(data.warnings);
@@ -132,30 +155,95 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function formatMarkdown(text) {
-    if (!text) return "";
-    let html = text
+  function renderExpansions(queryKeywords, derivedKeywords) {
+    if (!expansionContent) return;
+    if ((!queryKeywords || queryKeywords.length === 0) && (!derivedKeywords || derivedKeywords.length === 0)) {
+      expansionContent.innerHTML = "<p class='empty-hint'>v1 고정 파이프라인 모드 (파생어 전개 미사용)</p>";
+      return;
+    }
+    const qTags = (queryKeywords || []).map((k) => `<span class="kw-chip kw-core">${escapeHtml(k)}</span>`).join("");
+    const dTags = (derivedKeywords || []).map((k) => `<span class="kw-chip kw-derived">${escapeHtml(k)}</span>`).join("");
+    expansionContent.innerHTML = `
+      <div class="kw-group"><span class="kw-title">핵심 키워드:</span> ${qTags}</div>
+      <div class="kw-group"><span class="kw-title">파생어 전개:</span> ${dTags}</div>
+    `;
+  }
+
+  function renderOntologyNetwork(trace, superseded) {
+    if (!ontologyContent) return;
+    const nodes = trace.nodes || [];
+    const edges = trace.edges || [];
+    if (nodes.length === 0) {
+      ontologyContent.innerHTML = "<p class='empty-hint'>온톨로지 네트워크 데이터 없음</p>";
+      return;
+    }
+    const counts = { concept: 0, a_fact: 0, a_table: 0, b_chunk: 0 };
+    nodes.forEach((n) => {
+      if (counts[n.kind] !== undefined) counts[n.kind] += 1;
+    });
+
+    let supHtml = "";
+    if (superseded && superseded.length > 0) {
+      supHtml = `<div class="superseded-box">배제된 잠정 데이터: ${superseded.map((s) => `${escapeHtml(s.key)}=${escapeHtml(s.value)} (${escapeHtml(s.source_doc)})`).join(", ")}</div>`;
+    }
+
+    const sampleEdges = edges.slice(0, 6).map((e) =>
+      `<li><code>${escapeHtml(e.relation)}</code> (${escapeHtml(e.origin || "exp")}): ${escapeHtml(e.src)} → ${escapeHtml(e.dst)}</li>`
+    ).join("");
+
+    ontologyContent.innerHTML = `
+      <div class="ont-stats">
+        <span>Concept: <strong>${counts.concept}</strong></span>
+        <span>A-Fact: <strong>${counts.a_fact}</strong></span>
+        <span>A-Table: <strong>${counts.a_table}</strong></span>
+        <span>B-Chunk: <strong>${counts.b_chunk}</strong></span>
+      </div>
+      ${supHtml}
+      <ul class="ont-edge-list">${sampleEdges}</ul>
+    `;
+  }
+
+  function renderHops(hops) {
+    if (!hopsContent) return;
+    if (!hops || hops.length === 0) {
+      hopsContent.innerHTML = "<p class='empty-hint'>단일 패스 실행</p>";
+      return;
+    }
+    let html = "<div class='hop-timeline'>";
+    hops.forEach((h) => {
+      const stepsStr = (h.steps || []).map((s) => `<span class="hop-tool">${escapeHtml(s.tool)}</span>`).join(" ");
+      html += `<div class="hop-item"><strong>Hop ${h.hop}</strong>: ${stepsStr}</div>`;
+    });
+    html += "</div>";
+    hopsContent.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+  }
 
-    // Headers
+  function formatMarkdown(text) {
+    if (!text) return "";
+    let html = escapeHtml(text);
+
+    html = html.replace(/^#### (.*$)/gim, "<h4>$1</h4>");
     html = html.replace(/^### (.*$)/gim, "<h3>$1</h3>");
     html = html.replace(/^## (.*$)/gim, "<h2>$1</h2>");
     html = html.replace(/^# (.*$)/gim, "<h1>$1</h1>");
-
-    // Bold
     html = html.replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>");
     html = html.replace(/\*(.*?)\*/gim, "<em>$1</em>");
+    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
 
-    // Simple table parser
     html = html.replace(/((?:\|[^\n]+\|\r?\n)+)/g, (match) => {
       const rows = match.trim().split("\n");
       if (rows.length < 2) return match;
 
       let tableHtml = "<table>";
       rows.forEach((r, idx) => {
-        if (r.includes("---")) return; // skip divider
+        if (r.includes("---")) return;
         const cells = r.split("|").slice(1, -1).map((c) => c.trim());
         const tag = idx === 0 ? "th" : "td";
         tableHtml += "<tr>" + cells.map((c) => `<${tag}>${c}</${tag}>`).join("") + "</tr>";
@@ -164,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return tableHtml;
     });
 
-    return html.replace(/\n\n/g, "<br><br>");
+    return html.replace(/\n\n/g, "<br><br>").replace(/\n/g, "<br>");
   }
 
   function renderScorecard(scorecard) {
@@ -175,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const s = scorecard.summary;
     const isPass = s.quality_pass;
 
-    let html = `
+    scorecardContent.innerHTML = `
       <div class="scorecard-metric">
         <span>품질 판정 (Quality Pass):</span>
         <span class="${isPass ? 'scorecard-badge-pass' : 'scorecard-badge-fail'}">
@@ -195,7 +283,6 @@ document.addEventListener("DOMContentLoaded", () => {
         <span>${scorecard.stop_reason || 'N/A'}</span>
       </div>
     `;
-    scorecardContent.innerHTML = html;
   }
 
   function renderWarnings(warnings) {
@@ -205,13 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     let html = "<ul style='padding-left: 18px; font-size: 0.82rem; color: var(--accent-amber);'>";
     warnings.forEach((w) => {
-      html += `<li>${typeof w === 'object' ? JSON.stringify(w) : w}</li>`;
+      html += `<li>${escapeHtml(typeof w === 'object' ? JSON.stringify(w) : w)}</li>`;
     });
     html += "</ul>";
     warningsContent.innerHTML = html;
-  }
-
-  function jsonBody(obj) {
-    return JSON.stringify(obj);
   }
 });

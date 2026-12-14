@@ -1,22 +1,63 @@
-"""SQLite-based document index — L2 search backend.
+"""SQLite-based document index — L2 keyword + lightweight hybrid vector search backend.
 
 Tables:
-    aliases     — term alias mappings (L1↔L2 bridge)
-    prose_chunks — atomic prose chunks for L2 retrieval
-    terms       — indexed terms with TF scores for keyword search
-
-No embedding vectors — keyword/BM25-style matching only.
-§1.4: Embedding is L2 auxiliary only, not primary for L1 structured.
+    aliases      — term alias mappings (L1↔L2 bridge)
+    prose_chunks — atomic prose chunks with loc, linked_a_nodes, embedding_json
+    terms        — indexed terms with TF scores for BM25/TF-IDF search
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
 import sqlite3
 from pathlib import Path
 from typing import Any
+
+
+class LocalHashEmbedder:
+    """Zero-dependency deterministic 128-dim signed-hash embedding for Korean/Latin text."""
+
+    DIM = 128
+
+    @classmethod
+    def embed(cls, text: str) -> list[float]:
+        tokens = _tokenize(text)
+        if not tokens:
+            return [0.0] * cls.DIM
+
+        vec = [0.0] * cls.DIM
+        # Add unigram tokens + character bigrams for fuzzy Korean compound matching
+        features: list[tuple[str, float]] = [(t, 1.0) for t in tokens]
+        for t in tokens:
+            if len(t) >= 2:
+                for i in range(len(t) - 1):
+                    features.append((f"bg:{t[i:i+2]}", 0.5))
+
+        for feat, weight in features:
+            digest = hashlib.blake2b(feat.encode("utf-8"), digest_size=8).digest()
+            idx = int.from_bytes(digest[:4], "little") % cls.DIM
+            sign = 1.0 if (digest[4] & 1) == 0 else -1.0
+            vec[idx] += sign * weight
+
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm > 0:
+            vec = [round(v / norm, 6) for v in vec]
+        return vec
+
+
+def cosine_similarity(v1: list[float], v2: list[float]) -> float:
+    """Compute cosine similarity between two equal-length float vectors."""
+    if not v1 or not v2 or len(v1) != len(v2):
+        return 0.0
+    dot = sum(a * b for a, b in zip(v1, v2))
+    n1 = math.sqrt(sum(a * a for a in v1))
+    n2 = math.sqrt(sum(b * b for b in v2))
+    if n1 == 0 or n2 == 0:
+        return 0.0
+    return dot / (n1 * n2)
 
 
 class IndexDB:
@@ -71,6 +112,9 @@ class IndexDB:
                     tokens TEXT DEFAULT '',
                     page INTEGER DEFAULT NULL,
                     block_id TEXT DEFAULT '',
+                    loc TEXT DEFAULT '',
+                    linked_a_nodes TEXT DEFAULT '[]',
+                    embedding_json TEXT DEFAULT '',
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
 
@@ -87,6 +131,14 @@ class IndexDB:
                 CREATE INDEX IF NOT EXISTS idx_terms_term ON terms(term);
                 CREATE INDEX IF NOT EXISTS idx_prose_source ON prose_chunks(source_path);
             """)
+            # Safe schema migration for pre-existing DBs
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(prose_chunks)").fetchall()}
+            if "loc" not in cols:
+                conn.execute("ALTER TABLE prose_chunks ADD COLUMN loc TEXT DEFAULT ''")
+            if "linked_a_nodes" not in cols:
+                conn.execute("ALTER TABLE prose_chunks ADD COLUMN linked_a_nodes TEXT DEFAULT '[]'")
+            if "embedding_json" not in cols:
+                conn.execute("ALTER TABLE prose_chunks ADD COLUMN embedding_json TEXT DEFAULT ''")
             conn.commit()
         finally:
             self._close(conn)
@@ -118,10 +170,7 @@ class IndexDB:
             self._close(conn)
 
     def resolve_alias(self, term: str) -> list[str]:
-        """Resolve a term to all its canonical forms.
-
-        Returns list of canonical terms (may be multiple).
-        """
+        """Resolve a term to all its canonical forms."""
         conn = self._connect()
         try:
             rows = conn.execute(
@@ -165,21 +214,28 @@ class IndexDB:
         source_tag: str = "",
         page: int | None = None,
         block_id: str = "",
+        *,
+        loc: str = "",
+        linked_a_nodes: list[str] | None = None,
+        embedding: list[float] | None = None,
     ) -> None:
-        """Add a prose chunk and index its terms."""
+        """Add a prose chunk, index its terms, and store embedding + A-path linkages."""
         tokens = _tokenize(text)
         token_str = " ".join(tokens)
+        emb = embedding if embedding is not None else LocalHashEmbedder.embed(text)
+        emb_json = json.dumps(emb)
+        linked_json = json.dumps(linked_a_nodes or [], ensure_ascii=False)
 
         conn = self._connect()
         try:
             conn.execute(
                 """INSERT OR REPLACE INTO prose_chunks
-                   (chunk_id, source_path, source_tag, text, tokens, page, block_id)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (chunk_id, source_path, source_tag, text, token_str, page, block_id),
+                   (chunk_id, source_path, source_tag, text, tokens, page, block_id, loc,
+                    linked_a_nodes, embedding_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (chunk_id, source_path, source_tag, text, token_str, page, block_id, loc, linked_json, emb_json),
             )
 
-            # Index terms with TF
             term_counts: dict[str, int] = {}
             for t in tokens:
                 term_counts[t] = term_counts.get(t, 0) + 1
@@ -198,10 +254,7 @@ class IndexDB:
             self._close(conn)
 
     def add_prose_chunks_batch(self, chunks: list[dict[str, Any]]) -> None:
-        """Batch add prose chunks.
-
-        Each chunk: {chunk_id, text, source_path, source_tag?, page?, block_id?}
-        """
+        """Batch add prose chunks."""
         for chunk in chunks:
             self.add_prose_chunk(
                 chunk_id=chunk["chunk_id"],
@@ -210,7 +263,20 @@ class IndexDB:
                 source_tag=chunk.get("source_tag", ""),
                 page=chunk.get("page"),
                 block_id=chunk.get("block_id", ""),
+                loc=chunk.get("loc", ""),
+                linked_a_nodes=chunk.get("linked_a_nodes"),
+                embedding=chunk.get("embedding"),
             )
+
+    def _hydrate_row(self, row: sqlite3.Row) -> dict[str, Any]:
+        r = dict(row)
+        raw_links = r.get("linked_a_nodes") or "[]"
+        if isinstance(raw_links, str):
+            try:
+                r["linked_a_nodes"] = json.loads(raw_links)
+            except json.JSONDecodeError:
+                r["linked_a_nodes"] = []
+        return r
 
     def search_prose(
         self,
@@ -219,29 +285,22 @@ class IndexDB:
         limit: int = 10,
         source_tags: list[str] | None = None,
     ) -> list[dict[str, Any]]:
-        """Search prose chunks by keyword matching (BM25-style).
-
-        Returns chunks sorted by relevance score, highest first.
-        §1.4: This is L2 auxiliary search — NOT for L1 structured slots.
-        """
+        """Search prose chunks by keyword matching (BM25-style)."""
         query_tokens = _tokenize(query)
         if not query_tokens:
             return []
 
         conn = self._connect()
         try:
-            # Get total document count for IDF
             total_docs = conn.execute(
                 "SELECT COUNT(*) as cnt FROM prose_chunks"
             ).fetchone()["cnt"]
             if total_docs == 0:
                 return []
 
-            # Score each chunk
             chunk_scores: dict[str, float] = {}
 
             for token in query_tokens:
-                # Also search aliases
                 expanded = [token] + self.resolve_alias(token)
                 all_aliases = set()
                 for t in expanded:
@@ -254,7 +313,6 @@ class IndexDB:
                         (search_term,),
                     ).fetchall()
 
-                    # IDF component
                     df = len(rows)
                     if df == 0:
                         continue
@@ -268,7 +326,6 @@ class IndexDB:
             if not chunk_scores:
                 return []
 
-            # Fetch top chunks
             sorted_ids = sorted(chunk_scores, key=chunk_scores.get, reverse=True)[:limit]
             placeholders = ",".join("?" * len(sorted_ids))
 
@@ -277,19 +334,70 @@ class IndexDB:
 
             results = []
             for row in rows:
-                r = dict(row)
+                r = self._hydrate_row(row)
                 r["score"] = chunk_scores.get(r["chunk_id"], 0)
                 results.append(r)
 
-            # Filter by source_tags if specified
             if source_tags:
                 results = [r for r in results if r.get("source_tag") in source_tags]
 
-            # Sort by score
             results.sort(key=lambda x: x["score"], reverse=True)
             return results[:limit]
         finally:
             self._close(conn)
+
+    def search_hybrid(
+        self,
+        query: str,
+        *,
+        limit: int = 10,
+        source_tags: list[str] | None = None,
+        alpha: float = 0.6,
+    ) -> list[dict[str, Any]]:
+        """Hybrid search combining normalized BM25 score and cosine vector similarity."""
+        if not query or not query.strip():
+            return []
+
+        bm25_hits = self.search_prose(query, limit=max(limit * 3, 20), source_tags=source_tags)
+        bm25_map = {h["chunk_id"]: float(h.get("score", 0.0)) for h in bm25_hits}
+        max_bm25 = max(bm25_map.values(), default=0.0)
+
+        q_vec = LocalHashEmbedder.embed(query)
+        conn = self._connect()
+        try:
+            rows = conn.execute("SELECT * FROM prose_chunks").fetchall()
+        finally:
+            self._close(conn)
+
+        results: list[dict[str, Any]] = []
+        for row in rows:
+            r = self._hydrate_row(row)
+            if source_tags and r.get("source_tag") not in source_tags:
+                continue
+            cid = r["chunk_id"]
+            bm25_norm = (bm25_map.get(cid, 0.0) / max_bm25) if max_bm25 > 0 else 0.0
+
+            emb_vec: list[float] = []
+            raw_emb = r.get("embedding_json") or ""
+            if raw_emb:
+                try:
+                    emb_vec = json.loads(raw_emb)
+                except json.JSONDecodeError:
+                    emb_vec = []
+            if not emb_vec:
+                emb_vec = LocalHashEmbedder.embed(r.get("text", ""))
+
+            vec_sim = max(0.0, cosine_similarity(q_vec, emb_vec))
+            combined = alpha * bm25_norm + (1.0 - alpha) * vec_sim
+            if combined <= 0.05 and bm25_norm == 0.0:
+                continue
+            r["bm25_score"] = round(bm25_norm, 4)
+            r["vector_score"] = round(vec_sim, 4)
+            r["score"] = round(combined, 4)
+            results.append(r)
+
+        results.sort(key=lambda x: x["score"], reverse=True)
+        return results[:limit]
 
     def get_chunk(self, chunk_id: str) -> dict[str, Any] | None:
         """Get a single prose chunk by ID."""
@@ -299,7 +407,7 @@ class IndexDB:
                 "SELECT * FROM prose_chunks WHERE chunk_id = ?",
                 (chunk_id,),
             ).fetchone()
-            return dict(row) if row else None
+            return self._hydrate_row(row) if row else None
         finally:
             self._close(conn)
 
@@ -311,7 +419,7 @@ class IndexDB:
                 "SELECT * FROM prose_chunks WHERE source_path = ?",
                 (source_path,),
             ).fetchall()
-            return [dict(r) for r in rows]
+            return [self._hydrate_row(r) for r in rows]
         finally:
             self._close(conn)
 
@@ -352,17 +460,11 @@ _JOSA_SUFFIXES = (
 
 
 def _tokenize(text: str) -> list[str]:
-    """Simple tokenizer — lowercase, split on non-alphanumeric, filter short tokens.
-
-    Handles Korean (Hangul) and Latin characters.
-    Strips common Korean particles (josa) to index both base stems and full forms.
-    """
+    """Simple tokenizer — lowercase, split on non-alphanumeric, filter short tokens."""
     if not text:
         return []
     text = text.lower()
-    # Split on non-word characters but keep Korean
     tokens = re.findall(r"[a-z0-9\uac00-\ud7af]+", text)
-    # Filter very short tokens (1 char for Latin, keep single Korean chars)
     filtered = [t for t in tokens if len(t) > 1 or (len(t) == 1 and ord(t) >= 0xAC00)]
 
     expanded: list[str] = []

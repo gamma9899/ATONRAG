@@ -7,6 +7,8 @@ dependencies = [
     "shared-doc-kit",
     "doc-normalize-tool",
     "doc-read-tool",
+    "doc-index-tool",
+    "doc-ontology-tool",
     "pyyaml>=6.0",
     "openai>=1.30",
 ]

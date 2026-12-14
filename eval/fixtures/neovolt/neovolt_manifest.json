@@ -1,0 +1,53 @@
+{
+  "agent_id": "neovolt",
+  "files": [
+    {
+      "rel_path": "reports/2026_1Q_경영실적_최종본_v3.pptx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_1Q_경영실적_최종본_v3.pptx",
+      "tags": [
+        "authoritative_report",
+        "pptx"
+      ]
+    },
+    {
+      "rel_path": "tables/2026_사업부별_매출집계_임시.xlsx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_사업부별_매출집계_임시.xlsx",
+      "tags": [
+        "provisional_sheet",
+        "xlsx"
+      ]
+    },
+    {
+      "rel_path": "reports/202604_배터리원가_이슈보고서.pdf",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/202604_배터리원가_이슈보고서.pdf",
+      "tags": [
+        "cost_issue_report",
+        "pdf"
+      ]
+    },
+    {
+      "rel_path": "reports/202604_배터리원가_분석노트.docx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/202604_배터리원가_분석노트.docx",
+      "tags": [
+        "cost_issue_note",
+        "docx"
+      ]
+    },
+    {
+      "rel_path": "tables/2026_월별_생산라인_실적.csv",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_월별_생산라인_실적.csv",
+      "tags": [
+        "production_table",
+        "csv"
+      ]
+    },
+    {
+      "rel_path": "rdb/2026_생산실적_rdb.sqlite",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_생산실적_rdb.sqlite",
+      "tags": [
+        "production_rdb",
+        "sqlite"
+      ]
+    }
+  ]
+}

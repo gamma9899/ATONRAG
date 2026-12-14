@@ -15,10 +15,8 @@ Stages:
 
 from __future__ import annotations
 
-import copy
 import json
 import logging
-import os
 from pathlib import Path
 from typing import Any, Generator
 
@@ -26,7 +24,6 @@ from doc_insight_agent.config import Budget, Config
 from doc_insight_agent.derive import compute_derived
 from doc_insight_agent.lookup import run_lookup
 from doc_insight_agent.loop import run_loop
-from doc_insight_agent.notes import load_notes, merge_notes_into_plan
 from doc_insight_agent.pipeline import (
     apply_pipeline_params,
     apply_question_gating,
@@ -49,6 +46,7 @@ from doc_insight_agent.retrieval import fill_narrative_slots
 from doc_insight_agent.scorecard import slot_scorecard
 from doc_normalize_tool.normalize import normalize_file
 from parse_harness.parse_client import parse_pdf_to_dir
+
 from apps.siga_chat.agents_registry import get_agent
 
 logger = logging.getLogger(__name__)
@@ -308,8 +306,120 @@ def check_node(state: SIGAGraphState) -> SIGAGraphState:
     return state
 
 
+def _is_v2_request(state: dict[str, Any]) -> bool:
+    agent_id = state.get("agent_id", "demo_corp")
+    agent = get_agent(agent_id)
+    if agent and getattr(agent, "engine_version", "v1") == "v2":
+        return True
+    cfg = state.get("config")
+    if cfg and getattr(cfg, "engine_mode", "v1") == "v2" and agent_id != "demo_corp":
+        return True
+    return False
+
+
+def ensure_v2_agent_stores(
+    agent: Any,
+    cache_root: str | Path = ".cache/v2",
+) -> tuple[Any, Any, dict[str, Any], str]:
+    """Ensure Dual-Track IndexDB and OntologyStore exist for a v2 agent."""
+    import yaml
+    from doc_index_tool.index_db import IndexDB
+    from doc_ontology_tool.graph_store import OntologyStore
+
+    from eval.batch_ingest import run_dual_track_ingest
+
+    base_dir = Path(cache_root) / agent.agent_id
+    ont_path = base_dir / "ontology.sqlite"
+    idx_path = base_dir / "index.sqlite"
+
+    playbook_cfg: dict[str, Any] = {}
+    if agent.pipeline_path and Path(agent.pipeline_path).exists():
+        playbook_cfg = yaml.safe_load(Path(agent.pipeline_path).read_text(encoding="utf-8")) or {}
+    playbook_text = load_playbook(agent.playbook_path) if agent.playbook_path else ""
+
+    if not ont_path.exists() or not idx_path.exists():
+        run_dual_track_ingest(
+            agent_id=agent.agent_id,
+            manifest_path=agent.manifest_path,
+            golden_set_path=getattr(agent, "golden_set_path", None),
+            pipeline_path=agent.pipeline_path,
+            cache_dir=Path(".cache") / "normalize",
+            output_dir=cache_root,
+            entity_hint=str(playbook_cfg.get("entity", "")),
+        )
+
+    store = OntologyStore(ont_path)
+    index_db = IndexDB(idx_path)
+    return store, index_db, playbook_cfg, playbook_text
+
+
+def _run_v2_into_state(
+    state: SIGAGraphState,
+    *,
+    on_event: Any = None,
+) -> SIGAGraphState:
+    from doc_insight_agent.agentic.executor import run_agentic_workflow
+
+    query = str(state.get("query", "")).strip()
+    if not query:
+        state["error"] = "empty_query"
+        state["final_answer"] = ""
+        state["stop_early"] = True
+        return state
+
+    agent_id = state.get("agent_id", "neovolt")
+    agent = get_agent(agent_id)
+    if not agent:
+        state["error"] = f"Unknown agent_id: {agent_id}"
+        state["final_answer"] = ""
+        state["stop_early"] = True
+        return state
+
+    cfg = state.get("config") or Config.from_env()
+    budget = state.get("budget") or Budget.from_config(cfg)
+    llm_client = None
+    if cfg.use_llm:
+        try:
+            from doc_insight_agent.llm_client import LLMClient
+            llm_client = LLMClient(cfg, budget)
+        except Exception:
+            pass
+
+    store, index_db, playbook_cfg, playbook_text = ensure_v2_agent_stores(agent)
+    try:
+        res = run_agentic_workflow(
+            query,
+            store,
+            index_db,
+            config=cfg,
+            budget=budget,
+            playbook_config=playbook_cfg,
+            playbook_text=playbook_text,
+            llm_client=llm_client,
+            on_event=on_event,
+        )
+    finally:
+        store.close()
+        index_db.close()
+
+    state["engine_version"] = "v2"
+    state["final_answer"] = res["final_answer"]
+    state["scorecard"] = res["scorecard"]
+    state["checks"] = res["checks"]
+    state["warnings"] = res["warnings"]
+    state["stop_reason"] = res["stop_reason"]
+    state["hops"] = res["hops"]
+    state["query_keywords"] = res["query_keywords"]
+    state["derived_keywords"] = res["derived_keywords"]
+    state["network_trace"] = res["network_trace"]
+    state["superseded_facts"] = res["superseded_facts"]
+    state["derived_metrics"] = res["derived_metrics"]
+    state["tabular_results"] = res["tabular_results"]
+    return state
+
+
 class SIGAGraph:
-    """Deterministic LangGraph runner for the 6-stage core loop."""
+    """Deterministic LangGraph runner for the 6-stage core loop (v1) + v2 Agentic router."""
 
     STAGES = ["prepare", "plan", "extract", "derive", "synthesize", "check"]
 
@@ -326,6 +436,9 @@ class SIGAGraph:
     def invoke(self, initial_state: dict[str, Any]) -> dict[str, Any]:
         """Execute all nodes synchronously to completion."""
         state = SIGAGraphState(initial_state)
+        if _is_v2_request(state):
+            return _run_v2_into_state(state)
+
         for stage_name in self.STAGES:
             fn = self.nodes[stage_name]
             state = fn(state)
@@ -336,11 +449,26 @@ class SIGAGraph:
     def stream(
         self, initial_state: dict[str, Any]
     ) -> Generator[tuple[str, dict[str, Any]], None, None]:
-        """Stream execution stage-by-stage for SSE (§6.4).
-
-        Yields (next_stage_label, current_state) at each boundary.
-        """
+        """Stream execution stage-by-stage for SSE (§6.4 + v2 events)."""
         state = SIGAGraphState(initial_state)
+
+        if _is_v2_request(state):
+            captured: list[tuple[str, dict[str, Any]]] = []
+            yield ("accepted", state)
+            yield ("prepare", state)
+            yield ("plan", state)
+            state = _run_v2_into_state(state, on_event=lambda ev, data: captured.append((ev, data)))
+            if state.get("stop_early"):
+                yield ("done", state)
+                return
+            for ev_name, ev_data in captured:
+                yield ("v2_event", {"event": ev_name, "data": ev_data})
+            yield ("extract", state)
+            yield ("derive", state)
+            yield ("synthesize", state)
+            yield ("check", state)
+            yield ("done", state)
+            return
 
         # Stage 0: accepted
         yield ("accepted", state)

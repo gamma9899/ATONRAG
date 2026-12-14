@@ -397,3 +397,76 @@ body {
   color: var(--accent-rose);
   font-weight: 700;
 }
+
+/* v2 Ontology & Multi-Hop Inspector Styles */
+.kw-group {
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.kw-title {
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.kw-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  margin: 2px;
+}
+
+.kw-core {
+  background-color: rgba(56, 189, 248, 0.18);
+  color: var(--accent-blue);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.kw-derived {
+  background-color: rgba(6, 182, 212, 0.16);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+}
+
+.ont-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+
+.superseded-box {
+  background-color: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--accent-amber);
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.ont-edge-list {
+  padding-left: 16px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.hop-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.hop-tool {
+  display: inline-block;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  color: var(--accent-blue);
+}

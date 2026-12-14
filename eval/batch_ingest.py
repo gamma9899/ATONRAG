@@ -230,17 +230,173 @@ def run_batch_ingest(
     return report
 
 
+def run_dual_track_ingest(
+    agent_id: str,
+    *,
+    manifest_data: dict[str, Any] | None = None,
+    manifest_path: str | Path | None = None,
+    golden_set_path: str | Path | None = None,
+    pipeline_path: str | Path | None = None,
+    cache_dir: str | Path = ".cache/normalize",
+    output_dir: str | Path = ".cache/v2",
+    entity_hint: str = "",
+    llm_client: Any = None,
+) -> dict[str, Any]:
+    """Run v2 Dual-Track ingest (A-path JSON+exp & B-path RAG) + 2nd-stage Ontology build."""
+    import yaml
+    from doc_index_tool.index_db import IndexDB
+    from doc_normalize_tool.dual_track import route_dual_track
+    from doc_ontology_tool.builder import build_ontology_graph
+    from doc_ontology_tool.graph_store import OntologyStore
+
+    if manifest_data is None and manifest_path is not None:
+        p = Path(manifest_path)
+        manifest_data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"agent_id": agent_id, "files": []}
+    elif manifest_data is None:
+        manifest_data = {"agent_id": agent_id, "files": []}
+
+    playbook_config: dict[str, Any] = {}
+    if pipeline_path and Path(pipeline_path).exists():
+        playbook_config = yaml.safe_load(Path(pipeline_path).read_text(encoding="utf-8")) or {}
+    if not entity_hint:
+        entity_hint = str(playbook_config.get("entity", ""))
+
+    golden_set: list[dict[str, Any]] | None = None
+    if golden_set_path and Path(golden_set_path).exists():
+        raw_g = json.loads(Path(golden_set_path).read_text(encoding="utf-8"))
+        if isinstance(raw_g, list):
+            golden_set = raw_g
+
+    out_dir = Path(output_dir) / agent_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    c_dir = Path(cache_dir)
+    c_dir.mkdir(parents=True, exist_ok=True)
+
+    index_db_path = out_dir / "index.sqlite"
+    ontology_db_path = out_dir / "ontology.sqlite"
+    if index_db_path.exists():
+        index_db_path.unlink()
+    if ontology_db_path.exists():
+        ontology_db_path.unlink()
+
+    index_db = IndexDB(index_db_path)
+    ontology_store = OntologyStore(ontology_db_path)
+
+    # Seed aliases into IndexDB
+    for canonical, alias_list in (playbook_config.get("aliases") or {}).items():
+        if isinstance(alias_list, list):
+            for al in alias_list:
+                index_db.add_alias(str(canonical), str(al), source="playbook")
+
+    all_a_facts: list[dict[str, Any]] = []
+    all_a_tables: list[dict[str, Any]] = []
+    all_b_chunks: list[dict[str, Any]] = []
+
+    for entry in manifest_data.get("files", []):
+        rel_path = entry.get("rel_path", "")
+        local_path = entry.get("local_path", "")
+        tags = entry.get("tags", [])
+        f_path = Path(local_path) if local_path else Path(rel_path)
+        if not f_path.exists():
+            continue
+
+        parsed_dir = None
+        if f_path.suffix.lower() == ".pdf":
+            pdf_parsed_dir = c_dir / "parsed" / f_path.stem
+            try:
+                parse_pdf_to_dir(f_path, pdf_parsed_dir)
+                parsed_dir = pdf_parsed_dir
+            except Exception as e:
+                logger.warning("Parse harness failed for %s: %s", f_path, e)
+
+        blocks = normalize_file(
+            f_path,
+            cache_dir=c_dir,
+            tags=tags,
+            parsed_dir=str(parsed_dir) if parsed_dir else None,
+        )
+        dt = route_dual_track(
+            blocks,
+            source_doc=f_path.name,
+            source_path=str(f_path),
+            entity_hint=entity_hint,
+            tags=tags,
+            llm_client=llm_client,
+        )
+        all_a_facts.extend(dt["a_facts"])
+        all_a_tables.extend(dt["a_tables"])
+        all_b_chunks.extend(dt["b_chunks"])
+
+    for chunk in all_b_chunks:
+        index_db.add_prose_chunk(
+            chunk_id=chunk["chunk_id"],
+            text=chunk["text"],
+            source_path=chunk.get("source_path", chunk["source_doc"]),
+            source_tag=chunk.get("source_tag", ""),
+            page=chunk.get("page"),
+            loc=chunk.get("loc", ""),
+            linked_a_nodes=chunk.get("linked_a_nodes"),
+        )
+
+    ont_summary = build_ontology_graph(
+        ontology_store,
+        all_a_facts,
+        all_a_tables,
+        all_b_chunks,
+        golden_set=golden_set,
+        playbook_config=playbook_config,
+        llm_client=llm_client,
+    )
+
+    a_path_file = out_dir / "a_path.json"
+    a_path_file.write_text(
+        json.dumps({"a_facts": all_a_facts, "a_tables": all_a_tables}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    return {
+        "agent_id": agent_id,
+        "a_facts_count": len(all_a_facts),
+        "a_tables_count": len(all_a_tables),
+        "b_chunks_count": len(all_b_chunks),
+        "ontology": ont_summary,
+        "a_path_file": str(a_path_file),
+        "index_db_path": str(index_db_path),
+        "ontology_db_path": str(ontology_db_path),
+    }
+
+
 def main() -> None:
     """CLI entry point for batch ingest."""
     parser = argparse.ArgumentParser(description="Run batch ingestion and quality classification.")
     parser.add_argument("--agent-id", required=True, help="Agent/tenant identifier")
     parser.add_argument("--manifest", required=True, help="Path to manifest JSON")
+    parser.add_argument(
+        "--mode",
+        default="v1",
+        choices=["v1", "v2"],
+        help="Ingest mode (v1 legacy or v2 dual-track+ontology)",
+    )
+    parser.add_argument("--golden-set", default=None, help="Optional golden set JSON for v2 mode")
+    parser.add_argument("--pipeline", default=None, help="Optional pipeline YAML for v2 mode")
     parser.add_argument("--strict", action="store_true", help="Enforce CORPUS_SYNC_STRICT=1")
     parser.add_argument("--cache-dir", default=".cache/normalize", help="Normalize cache directory")
     parser.add_argument("--output-dir", default="eval", help="Report output directory")
 
     args = parser.parse_args()
     try:
+        if args.mode == "v2":
+            summary = run_dual_track_ingest(
+                agent_id=args.agent_id,
+                manifest_path=args.manifest,
+                golden_set_path=args.golden_set,
+                pipeline_path=args.pipeline,
+                cache_dir=args.cache_dir,
+                output_dir=args.output_dir,
+            )
+            print(json.dumps(summary, indent=2, ensure_ascii=False))
+            return
+
         run_batch_ingest(
             agent_id=args.agent_id,
             manifest_path=args.manifest,

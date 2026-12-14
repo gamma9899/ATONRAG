@@ -13,6 +13,7 @@ dependencies = [
     "doc-normalize-tool",
     "doc-read-tool",
     "doc-index-tool",
+    "doc-ontology-tool",
     "parse-harness",
     "siga-chat",
     "fastapi>=0.141.1",
@@ -40,6 +41,7 @@ doc-insight-agent = { workspace = true }
 doc-normalize-tool = { workspace = true }
 doc-read-tool = { workspace = true }
 doc-index-tool = { workspace = true }
+doc-ontology-tool = { workspace = true }
 parse-harness = { workspace = true }
 siga-chat = { workspace = true }
 

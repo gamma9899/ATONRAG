@@ -1,0 +1,82 @@
+# NeoVolt v2 Domain Knowledge & Ontology Seed Configuration
+entity: "네오볼트"
+engine_version: "v2"
+
+params_hint:
+  time_scope: "2026Q1"
+  prev_scope: "2025Q4"
+  entity: "네오볼트"
+
+# 파생어 전개 (Keyword & Concept Expansion) 도메인 계층
+concept_expansions:
+  재무성과:
+    - 매출액
+    - 영업이익
+    - 당기순이익
+    - 영업이익률
+    - 전분기
+  재무제표:
+    - 매출액
+    - 영업이익
+    - 당기순이익
+    - 제조원가
+  수익성:
+    - 영업이익
+    - 영업이익률
+    - 제조원가
+    - 리튬 단가
+    - 울산2공장 수율
+    - 수율
+  원가:
+    - 리튬 단가
+    - 제조원가
+    - 울산2공장 수율
+    - 불량률
+  생산:
+    - 울산2공장 수율
+    - 수율
+    - 불량률
+    - 생산라인
+
+# 도메인 표준 용어 및 다국어 별칭 (Aliases)
+aliases:
+  매출액:
+    - 매출
+    - 총매출
+    - revenue
+    - sales
+  영업이익:
+    - 영업익
+    - operating profit
+    - op
+  당기순이익:
+    - 순이익
+    - net income
+  리튬 단가:
+    - lithium price
+    - 리튬 가격
+    - 원자재 단가
+    - 원재료 단가
+  울산2공장 수율:
+    - ulsan plant 2 yield
+    - 울산 2공장 수율
+    - 공장 수율
+    - 수율
+    - yield_pct
+
+# 온톨로지 인과 힌트 (Ontology Causal Edges Seed)
+causal_hints:
+  - effect: "수익성"
+    causes: ["리튬 단가", "울산2공장 수율", "제조원가"]
+  - effect: "영업이익"
+    causes: ["리튬 단가", "울산2공장 수율", "제조원가"]
+  - effect: "제조원가"
+    causes: ["리튬 단가", "울산2공장 수율"]
+
+scenarios:
+  - id: neovolt_q1_multihop
+    question: "2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?"
+    keywords: ["재무성과", "수익성", "원인"]
+    params:
+      time_scope: "2026Q1"
+      prev_scope: "2025Q4"

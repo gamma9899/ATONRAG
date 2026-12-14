@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATON-RAG | Agentic Tool-Orchestrated Ontology Network RAG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-card: #111827;
+      --bg-elevated: #172033;
+      --border: #25334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.15);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-bg: rgba(251, 113, 133, 0.14);
+      --radius: 12px;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 0%, #101b33 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 12, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; }
+    .brand-pill {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 0.85rem;
+      padding: 4px 12px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .brand-name { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .hero-tag {
+      display: inline-block; font-size: 0.8rem; font-weight: 600;
+      color: var(--blue); background: var(--blue-bg); border: 1px solid rgba(56,189,248,0.35);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18; margin-bottom: 16px;
+      background: linear-gradient(to right, #f8fafc, #93c5fd, #c4b5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 820px; color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+
+    .metrics-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .metric-pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot-blue { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+    .dot-purple { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+    .dot-amber { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); text-decoration: none; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); text-decoration: none; }
+
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .sec-title { font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+
+    /* Simulator */
+    .sim-controls {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 20px;
+    }
+    .scenario-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .chip-btn {
+      background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--blue-bg); border-color: var(--blue); color: var(--blue);
+    }
+    .query-bar { display: flex; gap: 10px; }
+    .query-bar input {
+      flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; font-size: 0.94rem; outline: none;
+    }
+    .query-bar input:focus { border-color: var(--blue); }
+
+    .sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .panel-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--blue);
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Keyword expansion */
+    .kw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.84rem; }
+    .kw-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .kw-core { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.4); }
+    .kw-derived { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
+
+    /* SVG Ontology */
+    .svg-wrap {
+      background: #0b111e; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px; overflow-x: auto;
+    }
+    svg#ontology-svg { width: 100%; height: 320px; display: block; }
+    .svg-node { cursor: pointer; transition: opacity 0.2s; }
+    .svg-node:hover rect, .svg-node:hover ellipse { stroke-width: 2.8; }
+
+    .node-inspector {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-family: var(--mono); font-size: 0.78rem; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Multi-hop timeline */
+    .hop-card {
+      background: var(--bg-elevated); border-left: 3px solid var(--blue);
+      border-radius: 6px; padding: 10px 12px; font-size: 0.85rem;
+    }
+    .hop-card.hop-2 { border-left-color: var(--green); }
+    .hop-card.hop-cc { border-left-color: var(--purple); }
+    .tool-tag {
+      display: inline-block; background: var(--bg); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 0.74rem;
+      color: var(--amber); margin-right: 4px;
+    }
+
+    /* Answer & table */
+    .answer-box { font-size: 0.9rem; line-height: 1.65; }
+    .answer-box table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; }
+    .answer-box th, .answer-box td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+    .answer-box th { background: var(--bg-elevated); color: var(--blue); }
+    .superseded-banner {
+      background: var(--rose-bg); border: 1px solid rgba(251,113,133,0.4);
+      color: #fecdd3; font-size: 0.8rem; padding: 8px 12px; border-radius: 8px;
+    }
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .score-cell {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; text-align: center; font-size: 0.8rem;
+    }
+    .score-val { display: block; font-size: 1.05rem; font-weight: 700; color: var(--green); }
+
+    /* Architecture cards */
+    .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .arch-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px;
+    }
+    .arch-step { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .arch-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .arch-card ul { padding-left: 18px; color: var(--muted); font-size: 0.85rem; }
+    .arch-card li { margin-bottom: 5px; }
+
+    /* Data & Docs Table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+    .data-table th { background: var(--bg-elevated); color: var(--blue); }
+
+    footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-pill">ATON-RAG</span>
+        <span class="brand-name">Agentic Tool-Orchestrated Ontology Network</span>
+      </div>
+      <div class="nav-links">
+        <a href="#simulator">Live Simulator</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#corpus">NeoVolt Corpus</a>
+        <a href="https://github.com/gamma9899/ATONRAG" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <span class="hero-tag">Clean-Room Portfolio · Synthetic NeoVolt Dataset</span>
+      <h1>ATON-RAG: Dual-Track Ontology &amp; Dynamic Multi-Hop RAG</h1>
+      <p>
+        부서별로 파편화된 보고서(pptx, docx, pdf)와 미갱신 테이블(xlsx, csv, RDB) 사이에서 최신 확정 데이터를 정확히 찾아내기 위해,
+        <strong>형식 무관 A/B 경로 분리(JSON+exp / RAG)</strong>, <strong><code>exp</code> 주도 경량 온톨로지</strong>,
+        그리고 <strong>Batch Tool Registry 기반 동적 멀티홉 에이전트</strong>를 결합한 오픈소스 구현체입니다.
+      </p>
+      <div class="metrics-bar">
+        <div class="metric-pill"><span class="dot-green"></span>117 / 117 Pytest Passed</div>
+        <div class="metric-pill"><span class="dot-blue"></span>Zero-Core-Pollution</div>
+        <div class="metric-pill"><span class="dot-purple"></span>exp-Driven Ontology + supersedes</div>
+        <div class="metric-pill"><span class="dot-amber"></span>Deterministic derive.OPS (No-LLM Math)</div>
+      </div>
+      <div class="cta-row">
+        <a href="#simulator" class="btn btn-primary">▶ 인터랙티브 데모 실행</a>
+        <a href="./aton_rag_portfolio_slides.pptx" class="btn btn-secondary">📊 발표 슬라이드 다운로드 (.pptx)</a>
+        <a href="./aton_rag_portfolio_slides.md" class="btn btn-secondary">📐 Mermaid 슬라이드 명세 (.md)</a>
+        <a href="https://github.com/gamma9899/ATONRAG" target="_blank" class="btn btn-secondary">💻 GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Section 1: Interactive Simulator -->
+    <section id="simulator">
+      <h2 class="sec-title">1. 실시간 질의 파이프라인 시뮬레이터 (NeoVolt 가상 코퍼스)</h2>
+      <p class="sec-sub">시나리오를 클릭하면 파생어 전개 → 온톨로지 네트워크 탐색(잠정치 배제) → 멀티홉 툴 실행 → 결정론적 계산 결과를 즉시 시연합니다.</p>
+
+      <div class="sim-controls">
+        <div class="scenario-chips">
+          <button class="chip-btn active" data-sc="multihop">🔥 복합 Multi-Hop: 1분기 재무성과 변화 및 수익성 하락 원인</button>
+          <button class="chip-btn" data-sc="conflict">🛡️ 확정 vs 잠정 충돌: 네오볼트 1분기 확정 매출액</button>
+          <button class="chip-btn" data-sc="tabular">🗄️ 대용량 테이블 드릴다운: 울산2공장 1분기 수율 추이</button>
+        </div>
+        <form id="sim-form" class="query-bar">
+          <input id="sim-input" type="text" value="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?" />
+          <button type="submit" class="btn btn-primary">질의 실행</button>
+        </form>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left: Keyword Expansion + SVG Ontology Network -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>🕸️ 파생어 전개 &amp; 온톨로지 탐색 네트워크</span>
+            <span style="font-size:0.76rem; color:var(--muted);">노드를 클릭하면 exp JSON을 확인합니다</span>
+          </div>
+          <div id="kw-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div class="svg-wrap">
+            <svg id="ontology-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div id="node-inspector" class="node-inspector">노드를 클릭하면 해당 노드의 `exp` 메타데이터와 원천 출처가 여기에 표시됩니다.</div>
+        </div>
+
+        <!-- Right: Multi-hop Trace + Verified Answer + Scorecard -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>🤖 Tool Registry 기반 멀티홉 추론 &amp; 교차검증 결과</span>
+            <span style="font-size:0.76rem; color:var(--green);">Quality PASS</span>
+          </div>
+          <div id="hops-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="superseded-container"></div>
+          <div id="answer-container" class="answer-box"></div>
+          <div id="scorecard-container" class="score-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Architecture -->
+    <section id="architecture">
+      <h2 class="sec-title">2. 배치 소화 &amp; Batch Tool Registry 아키텍처</h2>
+      <p class="sec-sub">원천 데이터를 A/B 경로와 경량 온톨로지로 가공하는 동시에, 런타임 에이전트가 사용할 접근 도구(Tool Card)를 자동 등록합니다.</p>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--blue);">Step 1 · Extraction</div>
+          <h3>형식 무관 파싱 &amp; 라우팅</h3>
+          <ul>
+            <li>확장자(pptx vs xlsx) 구분 없이 전수 파싱</li>
+            <li>표·문장 내 수치 → A 경로(정형)</li>
+            <li>원인·배경 서술 → B 경로(비정형)</li>
+            <li><code>source_doc</code> 공통 연결키 보존</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--green);">Step 2 · Dual-Track</div>
+          <h3>1차 가공: A(JSON+exp) &amp; B(RAG)</h3>
+          <ul>
+            <li><strong>A 경로</strong>: <code>key:value</code> + 한 줄 맥락 설명(<code>exp</code>)</li>
+            <li>50행 초과 테이블은 <code>table_meta</code>로 요약</li>
+            <li><strong>B 경로</strong>: BM25 + 128차원 해시 임베딩</li>
+            <li><code>linked_a_nodes</code>로 A-B 상호 검증</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--purple);">Step 3 · 2nd Augmentation</div>
+          <h3>검색 중심 경량 온톨로지</h3>
+          <ul>
+            <li><code>exp</code> 주도 개념·인과·동일문서 엣지 생성</li>
+            <li><code>supersedes</code>로 확정본이 잠정치 배제</li>
+            <li>질문만 있는 불완전 골든셋도 힌트로 흡수</li>
+            <li>파생어 전개로 상위어↔세목 즉시 연결</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--amber);">Step 4 · Tool Registry</div>
+          <h3>배치 도구 등록 &amp; 동적 플랜</h3>
+          <ul>
+            <li><code>OntologyExpandTool</code> / <code>APathFactTool</code></li>
+            <li><code>BPathRagTool</code> / <code>CrossCheckTool</code></li>
+            <li><code>TabularQueryTool</code> (CSV·SQLite Read-Only)</li>
+            <li>중간 지표 괴리 시 Re-Hop 동적 추가</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Virtual Corpus & Docs -->
+    <section id="corpus">
+      <h2 class="sec-title">3. Clean-Room 가상 코퍼스 (NeoVolt) &amp; 설계 문서</h2>
+      <p class="sec-sub">모든 파일은 실무 문제(보고서 내 확정치 vs 임시 엑셀 잠정치 vs 대용량 생산 DB)를 재현하기 위해 Python으로 합성 생성되었습니다.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>가상 원천 파일명</th>
+            <th>유형</th>
+            <th>포함 데이터 및 역할</th>
+            <th>적용 경로</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>2026_1Q_경영실적_최종본_v3.pptx</code></td>
+            <td>PPTX</td>
+            <td>slide_1 확정 실적 표(매출 4,250억 / 영업이익 340억) + 요약 코멘트</td>
+            <td>A 경로 (확정 ★) + B 경로</td>
+          </tr>
+          <tr>
+            <td><code>2026_사업부별_매출집계_임시.xlsx</code></td>
+            <td>XLSX</td>
+            <td>미갱신 잠정 매출 4,120억(영업이익 누락) — <code>supersedes</code> 검증용</td>
+            <td>A 경로 (잠정 배제 ✕)</td>
+          </tr>
+          <tr>
+            <td><code>202604_배터리원가_분석노트.docx</code> / <code>.pdf</code></td>
+            <td>DOCX / PDF</td>
+            <td>리튬 단가 +18.0% 표 + 울산2공장 초기 가동 수율 저하 원인 서술</td>
+            <td>A 경로 + B 경로</td>
+          </tr>
+          <tr>
+            <td><code>2026_월별_생산라인_실적.csv</code> / <code>.sqlite</code></td>
+            <td>CSV / RDB</td>
+            <td>120행 공장·라인별 월간 가동률 및 수율(울산2공장 26Q1 84.5%)</td>
+            <td>A 경로 <code>table_meta</code> + TabularQueryTool</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:14px;">
+        <a href="./aton_rag_portfolio_slides.pptx" class="btn btn-secondary">📊 발표 슬라이드 (.pptx)</a>
+        <a href="./aton_rag_portfolio_slides.md" class="btn btn-secondary">📐 Mermaid 슬라이드 (.md)</a>
+        <a href="./siga_rag_v2_upgrade_plan.md" class="btn btn-secondary">🛠️ 아키텍처 업그레이드 플랜 (.md)</a>
+        <a href="./siga_rag_architecture_spec.md" class="btn btn-secondary">📘 코어 엔지니어링 상세 명세 (.md)</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      ATON-RAG — Clean-room re-architecture portfolio using 100% synthetic NeoVolt &amp; DemoCorp fixtures ·
+      <a href="https://github.com/gamma9899/ATONRAG" target="_blank">github.com/gamma9899/ATONRAG</a>
+    </div>
+  </footer>
+
+  <script>
+    const SCENARIOS = {
+      multihop: {
+        query: "2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?",
+        coreKws: ["재무성과", "수익성"],
+        derivedKws: ["매출액", "영업이익", "당기순이익", "영업이익률", "리튬 단가", "울산2공장 수율", "제조원가"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "재무성과 / 수익성", exp: "상위 도메인 개념: 질의 키워드에서 파생어 7개 전개", source: "playbook/neovolt" },
+          { id: "C1", kind: "concept", x: 130, y: 112, label: "매출액", exp: "개념 노드: derived_from(재무성과)", source: "ontology" },
+          { id: "C2", kind: "concept", x: 320, y: 112, label: "영업이익", exp: "개념 노드: derived_from(재무성과, 수익성)", source: "ontology" },
+          { id: "C3", kind: "concept", x: 510, y: 112, label: "원가 / 수율", exp: "개념 노드: caused_by(수익성, 영업이익)", source: "ontology" },
+          { id: "A40", kind: "a_fact", x: 105, y: 205, label: "A-040: 4,250억 (확정)", exp: "네오볼트 2026Q1 확정 매출액: 4,250억원 (전기 2025Q4: 4,040억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "A88", kind: "superseded", x: 105, y: 282, label: "A-088: 4,120억 (잠정✕)", exp: "네오볼트 2026Q1 잠정 매출액: 4,120억원 — A-040(확정)의 supersedes 엣지로 배제됨", source: "2026_사업부별_매출집계_임시.xlsx" },
+          { id: "A41", kind: "a_fact", x: 320, y: 205, label: "A-041: 340억 (확정)", exp: "네오볼트 2026Q1 확정 영업이익: 340억원 (전기 2025Q4: 410억원) [slide_1/table_1]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "B112", kind: "b_chunk", x: 475, y: 205, label: "B-112: 원인 청크", exp: "1분기 리튬 단가 전분기 대비 +18.0% 급등 및 울산2공장 초기 가동 수율 84.5% 저하 서술", source: "202604_배터리원가_분석노트.docx" },
+          { id: "ATBL", kind: "a_table", x: 520, y: 282, label: "A-TBL-01: 라인실적", exp: "대용량 테이블 line_performance (120행, 2025-04~2026-03) -> TabularQueryTool 등록", source: "2026_월별_생산라인_실적.csv" }
+        ],
+        edges: [
+          { from: "C0", to: "C1", label: "derived_from", color: "#a78bfa" },
+          { from: "C0", to: "C2", label: "derived_from", color: "#a78bfa" },
+          { from: "C0", to: "C3", label: "caused_by", color: "#fbbf24" },
+          { from: "C1", to: "A40", label: "has_metric", color: "#38bdf8" },
+          { from: "A40", to: "A88", label: "supersedes", color: "#fb7185" },
+          { from: "C2", to: "A41", label: "has_metric", color: "#38bdf8" },
+          { from: "C3", to: "B112", label: "related_to", color: "#34d399" },
+          { from: "C3", to: "ATBL", label: "has_metric", color: "#fbbf24" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — 지표 수집 & 최신성 판별", tools: ["OntologyExpandTool", "APathFactTool"], detail: "파생어 7개 전개 후 매출 4,250억(+5.2% ↑) vs 영업이익 340억(-17.1% ↓) 지표 괴리 감지 → 동적 Re-Hop 트리거" },
+          { cls: "hop-2", title: "Hop 2 (Dynamic Re-Hop) — 원인 & 대용량 테이블 드릴다운", tools: ["BPathRagTool", "TabularQueryTool"], detail: "리튬 단가 +18.0% 서술 포착 및 120행 CSV에서 plant='울산2공장' 자동 필터 (26Q1 평균 수율 84.5% 집계)" },
+          { cls: "hop-cc", title: "Cross-Check & Derive — A↔B 대조 및 무LLM 연산", tools: ["CrossCheckTool", "derive.OPS"], detail: "B 경로 수치를 A 경로 확정 팩트와 교차 검증 완료 · Python OPS로 QoQ(+5.2%, -17.1%) 및 영업이익률(8.0%, -2.1%p) 산출" }
+        ],
+        superseded: "※ `supersedes` 자동 감사 배제: `2026_사업부별_매출집계_임시.xlsx` (매출액=4,120억원, 잠정)",
+        answerHtml: `
+          <strong>1. 확정 재무성과 비교 (A 경로 + Python 결정론 연산)</strong>
+          <table>
+            <tr><th>항목 (확정)</th><th>2025Q4</th><th>2026Q1</th><th>전분기 대비(QoQ)</th></tr>
+            <tr><td>매출액</td><td>4,040억원</td><td><strong>4,250억원</strong></td><td style="color:#34d399;"><strong>+5.2%</strong></td></tr>
+            <tr><td>영업이익</td><td>410억원</td><td><strong>340억원</strong></td><td style="color:#fb7185;"><strong>-17.1%</strong></td></tr>
+            <tr><td>영업이익률</td><td>10.1%</td><td><strong>8.0%</strong></td><td style="color:#fb7185;"><strong>-2.1%p</strong></td></tr>
+          </table>
+          <strong>2. 수익성 하락 핵심 원인 (B 경로 + TabularQueryTool)</strong><br>
+          • <strong>리튬 단가 급등</strong>: 전분기 12.5 → 14.75 USD/kg (<strong>+18.0%</strong> 상승) (<code>202604_배터리원가_분석노트.docx</code>)<br>
+          • <strong>울산2공장 수율 저하</strong>: 2026Q1 평균 수율 <strong>84.5%</strong>로 전기(91.2%) 대비 -6.7%p 하락 (<code>2026_월별_생산라인_실적.csv</code> 36행 동적 집계)
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Anchor Rate", val: "100.0%" },
+          { label: "Hops / Superseded", val: "2 Hops / 1 Excluded" }
+        ]
+      },
+      conflict: {
+        query: "네오볼트 2026년 1분기 확정 매출액은 얼마야?",
+        coreKws: ["매출액", "확정"],
+        derivedKws: ["매출", "총매출", "2026Q1"],
+        nodes: [
+          { id: "C1", kind: "concept", x: 320, y: 45, label: "Concept: 매출액", exp: "매출액 표준 개념 노드 (aliases: 매출, 총매출, revenue)", source: "ontology" },
+          { id: "A40", kind: "a_fact", x: 190, y: 165, label: "A-040: 4,250억 (확정 ★)", exp: "네오볼트 2026Q1 확정 매출액: 4,250억원 [2026_1Q_경영실적_최종본_v3.pptx]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "A88", kind: "superseded", x: 450, y: 165, label: "A-088: 4,120억 (잠정 ✕)", exp: "네오볼트 2026Q1 잠정 매출액: 4,120억원 — confirmed_over_provisional로 배제", source: "2026_사업부별_매출집계_임시.xlsx" },
+          { id: "G1", kind: "b_chunk", x: 320, y: 270, label: "golden_hint (g1)", exp: "불완전 골든셋 g1: source_doc 힌트 가중치 0.8 보강", source: "neovolt_golden_set.json" }
+        ],
+        edges: [
+          { from: "C1", to: "A40", label: "has_metric", color: "#38bdf8" },
+          { from: "C1", to: "A88", label: "has_metric", color: "#fb7185" },
+          { from: "A40", to: "A88", label: "supersedes", color: "#fb7185" },
+          { from: "C1", to: "G1", label: "golden_hint", color: "#34d399" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — 단발 정형 팩트 조회 & 권한 판별", tools: ["OntologyExpandTool", "APathFactTool"], detail: "PPTX 표(4,250억 확정)와 임시 XLSX(4,120억 잠정) 동시 포착 → `supersedes` 엣지로 확정치 단일 선택" },
+          { cls: "hop-cc", title: "Cross-Check — 충분한 근거 확보로 조기 종료", tools: ["CrossCheckTool"], detail: "원인/복합 추론이 불필요한 단일 질의로 판단하여 불필요한 Re-Hop 생략" }
+        ],
+        superseded: "※ `supersedes` 충돌 해결: `2026_사업부별_매출집계_임시.xlsx` (4,120억원 잠정) 자동 배제 → PPTX 확정치 우선",
+        answerHtml: `
+          <strong>네오볼트 2026년 1분기 확정 매출액은 4,250억원입니다.</strong><br><br>
+          • <strong>채택 근거</strong>: <code>2026_1Q_경영실적_최종본_v3.pptx</code> (<code>slide_1/table_1</code>, 확정) — 전기(4,040억원) 대비 <strong>+5.2%</strong><br>
+          • <strong>제외 내역</strong>: <code>2026_사업부별_매출집계_임시.xlsx</code>의 잠정치 4,120억원은 최신 확정본에 의해 대체됨
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Anchor Rate", val: "100.0%" },
+          { label: "Hops / Superseded", val: "1 Hop / 1 Excluded" }
+        ]
+      },
+      tabular: {
+        query: "울산2공장 2026년 1분기 생산 수율 추이 알려줘",
+        coreKws: ["생산", "울산2공장 수율"],
+        derivedKws: ["수율", "불량률", "생산라인", "yield_pct"],
+        nodes: [
+          { id: "C3", kind: "concept", x: 320, y: 45, label: "Concept: 울산2공장 수율", exp: "도메인 개념 노드 (aliases: yield_pct, 공장 수율)", source: "ontology" },
+          { id: "ATBL", kind: "a_table", x: 185, y: 175, label: "A-TBL-01: 라인실적 CSV", exp: "120행 대용량 CSV: month, plant, line_id, yield_pct, defect_rate_pct", source: "2026_월별_생산라인_실적.csv" },
+          { id: "ARDB", kind: "a_table", x: 455, y: 175, label: "A-TBL-02: SQLite RDB", exp: "SQLite 테이블 line_performance (120행) Read-Only SQL 조회 대상", source: "2026_생산실적_rdb.sqlite" },
+          { id: "B112", kind: "b_chunk", x: 320, y: 270, label: "B-112: 수율 이슈 노트", exp: "울산2공장 초기 가동 안정화 과정에서 26Q1 수율 84.5% 기록", source: "202604_배터리원가_분석노트.docx" }
+        ],
+        edges: [
+          { from: "C3", to: "ATBL", label: "has_metric", color: "#fbbf24" },
+          { from: "C3", to: "ARDB", label: "has_metric", color: "#fbbf24" },
+          { from: "C3", to: "B112", label: "related_to", color: "#34d399" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — 온톨로지 탐색 & 대용량 테이블 포착", tools: ["OntologyExpandTool"], detail: "전체 행을 JSON으로 풀지 않고 등록된 `A-TBL-01` 메타 노드로 즉시 라우팅" },
+          { cls: "hop-2", title: "Hop 2 — Read-Only 테이블 동적 필터링 & 분기 집계", tools: ["TabularQueryTool", "BPathRagTool"], detail: "Tool Registry의 `TabularQueryTool` 호출: `plant='울산2공장'` 36행 추출 및 분기 평균 산출" }
+        ],
+        superseded: "",
+        answerHtml: `
+          <strong>울산2공장 월별 생산라인 실적 동적 집계 (`TabularQueryTool`)</strong>
+          <table>
+            <tr><th>기간 (집계)</th><th>평균 수율 (yield_pct)</th><th>평균 불량률</th><th>집계 행 수</th></tr>
+            <tr><td>2025Q4</td><td>91.2%</td><td>2.1%</td><td>9행 (3개 라인 × 3개월)</td></tr>
+            <tr><td><strong>2026Q1</strong></td><td style="color:#fb7185;"><strong>84.5% (-6.7%p)</strong></td><td>5.4%</td><td>9행 (3개 라인 × 3개월)</td></tr>
+          </table>
+          • <strong>원천 메타</strong>: <code>2026_월별_생산라인_실적.csv</code> (총 120행 중 조건 매칭 36행 Read-Only 조회)<br>
+          • <strong>배경 서술</strong>: <code>202604_배터리원가_분석노트.docx</code> — 신규 EV셀 라인 초기 가동 안정화 영향
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Table Filtered", val: "36 / 120 Rows" },
+          { label: "Hops Executed", val: "2 Hops" }
+        ]
+      }
+    };
+
+    const NODE_COLORS = {
+      concept: { fill: "#2e1065", stroke: "#a78bfa", text: "#ede9fe" },
+      a_fact: { fill: "#0c2d48", stroke: "#38bdf8", text: "#e0f2fe" },
+      superseded: { fill: "#3b0a18", stroke: "#fb7185", text: "#ffe4e6" },
+      b_chunk: { fill: "#064e3b", stroke: "#34d399", text: "#d1fae5" },
+      a_table: { fill: "#451a03", stroke: "#fbbf24", text: "#fef3c7" }
+    };
+
+    function renderScenario(key) {
+      const sc = SCENARIOS[key];
+      document.getElementById("sim-input").value = sc.query;
+      document.querySelectorAll(".chip-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.sc === key);
+      });
+
+      // 1. Keywords
+      const kwHtml = `
+        <div class="kw-row"><span style="color:var(--muted);">핵심 키워드:</span> ${sc.coreKws.map(k => `<span class="kw-badge kw-core">${k}</span>`).join("")}</div>
+        <div class="kw-row"><span style="color:var(--muted);">파생어 전개:</span> ${sc.derivedKws.map(k => `<span class="kw-badge kw-derived">${k}</span>`).join("")}</div>
+      `;
+      document.getElementById("kw-container").innerHTML = kwHtml;
+
+      // 2. SVG Ontology Graph
+      const svg = document.getElementById("ontology-svg");
+      const nodeMap = Object.fromEntries(sc.nodes.map(n => [n.id, n]));
+      let svgHtml = `
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+          </marker>
+        </defs>
+      `;
+
+      sc.edges.forEach(e => {
+        const s = nodeMap[e.from], t = nodeMap[e.to];
+        const mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
+        const dash = e.label === "supersedes" ? 'stroke-dasharray="5,4"' : '';
+        svgHtml += `<line x1="${s.x}" y1="${s.y + 16}" x2="${t.x}" y2="${t.y - 16}" stroke="${e.color}" stroke-width="1.6" ${dash} marker-end="url(#arrow)" />`;
+        svgHtml += `<rect x="${mx - 36}" y="${my - 9}" width="72" height="16" rx="4" fill="#0b111e" opacity="0.9" />`;
+        svgHtml += `<text x="${mx}" y="${my + 3}" text-anchor="middle" fill="${e.color}" font-size="9.5" font-family="JetBrains Mono, monospace">${e.label}</text>`;
+      });
+
+      sc.nodes.forEach(n => {
+        const st = NODE_COLORS[n.kind];
+        const dash = n.kind === "superseded" ? 'stroke-dasharray="4,3"' : '';
+        if (n.kind === "concept") {
+          svgHtml += `
+            <g class="svg-node" data-nid="${n.id}">
+              <ellipse cx="${n.x}" cy="${n.y}" rx="74" ry="20" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.8" />
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="11" font-weight="600">${n.label}</text>
+            </g>`;
+        } else {
+          svgHtml += `
+            <g class="svg-node" data-nid="${n.id}">
+              <rect x="${n.x - 84}" y="${n.y - 18}" width="168" height="36" rx="7" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.6" ${dash} />
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="10.5" font-weight="600">${n.label}</text>
+            </g>`;
+        }
+      });
+      svg.innerHTML = svgHtml;
+
+      const inspector = document.getElementById("node-inspector");
+      const firstFact = sc.nodes.find(n => n.kind === "a_fact") || sc.nodes[0];
+      inspector.textContent = JSON.stringify({ node_id: firstFact.id, kind: firstFact.kind, source_doc: firstFact.source, exp: firstFact.exp }, null, 2);
+
+      svg.querySelectorAll(".svg-node").forEach(el => {
+        el.addEventListener("click", () => {
+          const n = nodeMap[el.dataset.nid];
+          inspector.textContent = JSON.stringify({ node_id: n.id, kind: n.kind, label: n.label, source_doc: n.source, exp: n.exp }, null, 2);
+        });
+      });
+
+      // 3. Hops
+      document.getElementById("hops-container").innerHTML = sc.hops.map(h => `
+        <div class="hop-card ${h.cls}">
+          <div style="font-weight:700; margin-bottom:4px;">${h.title}</div>
+          <div style="margin-bottom:4px;">${h.tools.map(t => `<span class="tool-tag">${t}</span>`).join("")}</div>
+          <div style="color:#cbd5e1; font-size:0.82rem;">${h.detail}</div>
+        </div>
+      `).join("");
+
+      // 4. Superseded + Answer + Scorecard
+      document.getElementById("superseded-container").innerHTML = sc.superseded
+        ? `<div class="superseded-banner">${sc.superseded}</div>`
+        : "";
+      document.getElementById("answer-container").innerHTML = sc.answerHtml;
+      document.getElementById("scorecard-container").innerHTML = sc.scorecard.map(c => `
+        <div class="score-cell"><span style="color:var(--muted);">${c.label}</span><span class="score-val">${c.val}</span></div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderScenario(btn.dataset.sc));
+    });
+
+    document.getElementById("sim-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = document.getElementById("sim-input").value;
+      if (q.includes("수율") || q.includes("울산") || q.includes("공장")) {
+        renderScenario("tabular");
+      } else if (q.includes("확정 매출") || (q.includes("매출") && !q.includes("원인") && !q.includes("수익성"))) {
+        renderScenario("conflict");
+      } else {
+        renderScenario("multihop");
+      }
+    });
+
+    renderScenario("multihop");
+  </script>
+</body>
+</html>
