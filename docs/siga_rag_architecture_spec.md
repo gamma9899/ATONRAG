@@ -1,6 +1,9 @@
-# SIGA-RAG 시스템 아키텍처 및 데이터 파이프라인 명세서
-> **부제: Structured Insight Gated Augmentation RAG**  
-> *대형/소형 LLM의 수치 환각(Hallucination)을 원천 차단하고 프론티어급 정밀도를 달성하는 엔터프라이즈 구조화 문서 인텔리전스 에이전트 시스템*
+# ATON-RAG 코어 아키텍처 및 데이터 파이프라인 상세 명세서
+> **부제: v1 SIGA-RAG (Structured Insight Gated Augmentation) 코어 + v2.1 OGDA 경량 온톨로지 · 에이전틱 하이브리드 확장**  
+> *대형/소형 LLM의 수치 환각(Hallucination)을 원천 차단하고, 청킹 손실·파편화된 기업 문서까지 정밀 탐색하는 엔터프라이즈 문서 인텔리전스 에이전트 시스템*
+
+> [!NOTE]
+> 본 문서의 **Section 0~2**는 v1 SIGA-RAG 코어(`demo_corp`, 6노드 결정론적 루프 및 불변식 T1/T3/T4)를, **Section 4**는 이를 그대로 계승·확장한 **ATON-RAG v2.1(`neovolt`, Dual-Track `exp` · 경량 온톨로지 · OGDA Data Caveats · `FileInspectTool` 하이브리드)** 구조를 설명합니다.
 
 ---
 
@@ -400,3 +403,40 @@ SIGA-RAG는 검색과 생성을 단일 벡터 공간에 위임하지 않고, 정
 ### 4. 제로 코어 오염(Zero-Core-Pollution) 기반의 확장 가능한 멀티 테넌트 아키텍처
 - 코어 추출 엔진(`doc_insight_agent`) 내부에는 단 하나의 기업명이나 정답 숫자도 하드코딩하지 않고, 모든 도메인 지식과 시나리오를 외부 플레이북(`*.md`)과 파이프라인(`*.pipeline.yaml`) 계약으로 분리.
 - 동일한 엔진 코드로 복수의 기업/도메인 테넌트를 코드 수정 없이 즉시 온보딩할 수 있는 엔터프라이즈 확장성 확보.
+
+---
+
+## 4. ATON-RAG v2.1 확장 아키텍처 (OGDA 경량 온톨로지 + 하이브리드 에이전틱 엔진)
+
+v1의 6단계 고정 파이프라인과 T1/T3/T4 불변식을 훼손하지 않고 완전히 분리된 계층(`doc_ontology_tool`, `doc_insight_agent/agentic/`) 위에 구축된 **v2.1 차세대 파이프라인**입니다.
+
+### 4.1 2-Stage 배치 확장 (Dual-Track `exp` + `normalized_docs/` + OGDA Data Caveats)
+
+#### [엔지니어 기술 명세]
+1. **형식 무관 Dual-Track 라우팅 (`doc_normalize_tool/dual_track.py`)**: 확장자가 아니라 블록 성격으로 정형 지표(`APathFact` + 고유 맥락 설명문 `exp`)와 비정형 서술(`BPathChunk`, BM25+128차원 해시 벡터)로 분리하고 공통 `source_doc`로 결합. 50행 초과 `csv`/`sqlite`는 `APathTableMeta`(`table_meta`)로 요약 분리.
+2. **읽기 전용 원문 미러 (`normalized_docs/`)**: 배치 시 `eval/batch_ingest.py`가 `[loc: ...]`와 라인 번호를 보존한 마크다운 미러를 생성(대용량 테이블은 스키마+3행 샘플만 기록).
+3. **2차 온톨로지 & OGDA Data Caveats (`doc_ontology_tool/builder.py`)**: `exp` 주도 관계망 구축 시 동일 `(key, as_of)` 3-Way 충돌(`v3 최종본` > `v1 초안` / `임시 xlsx`)을 `supersedes`로 판별하고, 패자 노드에 `⚠️ [Pitfall]`, 승자 노드에 `ℹ️ [Verified]` 경고 노트(`payload["caveat"]`)를 자동 태깅(NeoVolt 실빌드 **77노드 · 457엣지 · 12 `supersedes` · 17 Data Caveats**). 불완전 골든셋(질문만 존재 등)도 `golden_hint` 보조 가중치로 안전 수용.
+4. **Batch Tool Registry (6종 자동 등록)**: `OntologyExpandTool`, `APathFactTool`, `BPathRagTool`, `TabularQueryTool`(다중 엔티티 비교 `breakdown_by_filter`), `CrossCheckTool`(`derive.OPS`), `FileInspectTool`.
+
+#### [데이터 관점의 쉬운 예시 설명]
+- **상황**: 9개 파일에 공식 실적·초안·잠정 엑셀·원가 노트·전략회의록 각주·120행 공장 DB가 뒤섞여 있을 때, 시스템은 미리 **정리된 숫자 카드(`A경로 + exp`)**, **설명 메모지(`B경로`)**, **함정 딱지(`Data Caveat`: "v1 초안 보지 말 것")**, 그리고 **줄 번호가 매겨진 원본 복사본(`normalized_docs/`)**을 함께 책상 위에 세팅해 둡니다.
+
+### 4.2 런타임 2-Tier 하이브리드 에스컬레이션 (Fast Path + Deep Path)
+
+```text
+[사용자 질의]
+   │
+   ▼  Fast Path (초고속 · 결정론 우선)
+[Hop 1] OntologyExpandTool (파생어 전개) + APathFactTool (supersedes/Caveat 적용)
+   │
+   ├─▶ 지표 괴리/원인 질의 ─▶ [Hop 2] BPathRagTool + TabularQueryTool (120행 Read-Only 집계)
+   │
+   └─▶ 각주·단서조항 / 미등록 롱테일 ─▶ Deep Path [OGDA 제약형 파일 판독]
+          • grounded_read: 온톨로지 검증 문서만 읽어 각주(예: UL9540A 6/15 단서조항) 복구
+          • fallback_grep: 배제 문서(v1 초안/임시 xlsx) 제외 후 미등록 롱테일(예: 코마츠테크) 검색
+   │
+   ▼
+[CrossCheckTool + derive.OPS] 무LLM 연산 & 감사 로그(`audit_mode`, `caveats`) 포함 최종 보고서
+```
+
+- **보안·정합성 보증**: `FileInspectTool`은 LLM을 호출하지 않으며, `_safe_resolve()`로 `..`·절대경로·심볼릭 링크 탈출을 전면 차단합니다. (전체 **122개 Pytest** 통과)

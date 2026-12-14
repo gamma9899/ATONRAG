@@ -1,7 +1,7 @@
-# SIGA-RAG v2 업그레이드 상세 개발 플랜 (가상 데이터 + 경량 온톨로지 + 동적 에이전틱 워크플로우)
+# ATON-RAG v2 → v2.1 업그레이드 상세 개발 플랜 (구 SIGA-RAG 계승)
 
-> **목적**: 현행 [sigar](file:///Users/aa/sigar) (v1: 슬롯·파이프라인 중심 6노드 고정 그래프)의 강점인 **Zero-Core-Pollution 원칙, 결정론적 연산(`derive.py`), 불변식 테스트(T1/T3/T4)**를 100% 보존하면서, **형식 무관 Dual-Track 1차 가공(A 경로 `JSON+exp` / B 경로 `RAG`) → `exp` 주도 검색 중심 온톨로지 증강(2차 가공) → 파생어 전개 + 동적 멀티홉 에이전틱 워크플로우**로 업그레이드하기 위한 단계별 실행 설계서입니다.  
-> **대상 가상 도메인**: 100% Clean-room 합성 기업 **`네오볼트(NeoVolt)`**
+> **목적**: 현행 v1 코어(슬롯·파이프라인 중심 6노드 고정 그래프)의 강점인 **Zero-Core-Pollution 원칙, 결정론적 연산(`derive.py`), 불변식 테스트(T1/T3/T4)**를 100% 보존하면서, **형식 무관 Dual-Track 1차 가공(A 경로 `JSON+exp` / B 경로 `RAG`) + `normalized_docs/` 미러 → `exp` · OGDA Data Caveats 기반 경량 온톨로지 증강(2차 가공) → 파생어 전개 · 6종 Tool Registry(`FileInspectTool` 포함) 동적 멀티홉 에이전틱 워크플로우**로 업그레이드하기 위한 단계별 실행 설계서입니다.  
+> **대상 가상 도메인**: 100% Clean-room 합성 기업 **`네오볼트(NeoVolt)`** (v1 `DemoCorp` 공존)
 
 ---
 
@@ -44,18 +44,16 @@
 현업의 파편화·최신성 불일치·암묵지 문제를 그대로 재현하는 가상 코퍼스를 생성합니다.
 
 * **생성/수정 파일 목록**
-  - `eval/fixtures/neovolt/generate_neovolt_fixtures.py` (재현 가능한 픽스처 생성 스크립트)
+  - `eval/fixtures/neovolt/generate_neovolt_fixtures.py` (재현 가능한 9종 파편화 픽스처 생성 스크립트)
   - 생성 산출물 (`eval/fixtures/neovolt/`):
-    1. `2026_1Q_경영실적_최종본_v3.pptx`: p.4 표/차트(1Q 확정 매출 4,250억, 영업이익 340억 / 25.4Q 매출 4,040억, 영업이익 410억), p.5 경영진 요약 코멘트
-    2. `2026_사업부별_매출집계_임시.xlsx`: 잠정 매출 4,120억만 기록, 영업이익 누락, 비표준 컬럼명(`사업부`, `매출(백만)`, `비고`)
-    3. `202604_배터리원가_이슈보고서.pdf`: p.2 리튬 단가 변동 표(+18% QoQ), p.3 울산 2공장 수율 저하 서술 문단
-    4. `2026_월별_생산라인_실적.csv` (및 `.parquet` 지원 시 동시 생성): 120행 이상의 라인별 월간 수율·불량률 대용량 테이블 (`table_meta` 라우팅 검증용)
-    5. `neovolt_manifest.json`: 위 파일들의 메타/경로 매니페스트
-    6. `neovolt_golden_set.json`: **현업의 불완전한 골든셋 형태**를 의도적으로 모사
-       - Case 1 (완전): 질문 + 참조 경로 + 권장 답변 모두 존재
-       - Case 2 (경로 누락): 질문과 짧은 권장 답변 메모만 있고 파일 경로 누락
-       - Case 3 (질문만 존재): 질문만 있고 경로·권장답변 모두 공란
-       - Case 4 (미등록 멀티홉 평가 질의): 골든셋에 아예 없는 복합 질의 (*"2026년 1분기 재무성과 변화와 수익성 하락 원인은?"*)
+    1. `2026_1Q_경영실적_최종본_v3.pptx`: 확정 표(매출 4,250억, 영업이익 340억, 당기순이익 255억 / 25Q4 4,040억, 410억, 310억) + 요약 코멘트
+    2. `2026_1Q_경영실적_초안_v1.pptx`: 마감 전 구버전 초안(매출 4,180억, 영업이익 370억 — 3-Way 버전 충돌 검증용)
+    3. `2026_사업부별_매출집계_임시.xlsx`: 잠정 매출 4,120억(EV셀 2,720 + ESS 1,400)만 기록, 영업이익 누락
+    4. `202604_배터리원가_이슈보고서.pdf` & `202604_배터리원가_분석노트.docx`: 리튬 단가(+18.0%), 울산2공장 수율 저하(84.5%)
+    5. `2026_2Q_경영전략_및_수주전망_회의록.docx`: 2Q 가이던스(4,600억, OPM 10.5%, 수율 91.0%, CAPEX 3,800억) + 말미 각주 2종(`[각주 1]` ApexAuto `UL9540A` 6월 15일 인증 단서조항 / `[각주 2]` 미등록 롱테일 `코마츠테크(KomatsuTech)` 5월 10일 납기)
+    6. `2026_글로벌_수주파이프라인_트래커.xlsx`: ApexAuto(1.2조 협의지연), EuroGrid(4,500억 확정), K-Energy(2,800억 검토중)
+    7. `2026_월별_생산라인_실적.csv` & `2026_생산실적_rdb.sqlite`: 3개 공장(울산1·울산2·청주) 120행 대용량 테이블 (`table_meta` & 다중 공장 `TabularQueryTool` 검증용)
+    8. `neovolt_manifest.json` & `neovolt_golden_set.json`: **현업의 불완전한 골든셋 형태**(완전 1건, 경로 누락 1건, 질문만 존재 2건) 모사
   - `playbooks/neovolt.md` & `playbooks/neovolt.pipeline.yaml`
   - `apps/siga_chat/agents_registry.py`: `_REGISTRY`에 `"neovolt"` 테넌트 등록 (`engine_version: "v2"` 메타 포함)
 * **의존성 참고**: `.pptx`/`.xlsx`/`.docx` 직접 파싱/생성을 위해 `pyproject.toml`에 `python-pptx`, `openpyxl`, `python-docx` 등 추가 여부를 결정하거나, 미설치 시에도 표준 라이브러리/zip-XML 파서로 동작하도록 구현한다.
@@ -194,3 +192,20 @@
 | **3. 불완전 골든셋 파싱 오류** | 현업 골든셋은 질문만 있거나 경로/정답이 비어 있는 경우가 많음 | 골든셋 스키마 모든 보조 필드를 `Optional` + coerce 처리하고, 엣지 생성은 **`exp` 100% 주도**, 골든셋은 존재 시 가중치만 보강 |
 | **4. 에이전틱 멀티홉 무한 루프** | Re-Hop 조건이 계속 충족되어 API 호출/시간 폭주 | `Budget` + `MAX_HOPS`(기본 3) 강제, 이미 방문한 `(tool, args_hash)` 중복 실행 차단, `no_progress` 감지 시 즉시 `Synthesize`로 종료 |
 | **5. `uv` 워크스페이스 패키지 인식 누락** | `packages/doc_ontology_tool` 생성 후 루트 `pyproject.toml` 미등록 시 `ImportError` 발생 | 루트 `pyproject.toml`의 `dependencies`와 `[tool.uv.sources]`에 `doc-ontology-tool` 등록 후 반드시 `uv sync` 실행 |
+
+---
+
+### Phase 6 (v2.1 구현 완료): OGDA 제약형 하이브리드 `FileInspectTool` & Data Caveats
+
+[OGDA (arXiv:2611.12114)](https://arxiv.org/abs/2611.12114) 논문의 **Ontology-Grounded Constrained Access**와 **Data Pitfall Experience Strings**를 결합해, 청킹 손실(각주·단서조항)과 미등록 롱테일 질의를 컨텍스트 폭발 없이 해결하는 2-Tier 하이브리드 확장을 완료했습니다.
+
+* **배치 원문 미러 (`eval/batch_ingest.py`)**:
+  - `run_dual_track_ingest()` 실행 시 `<out_dir>/normalized_docs/<source_doc>.md` + `manifest.json` 자동 생성 (50행 초과 CSV/SQLite는 스키마+샘플 3행만 기록).
+* **OGDA Data Caveat / Pitfall Notes (`doc_ontology_tool/builder.py`)**:
+  - `supersedes` 판별 직후 배제 노드(`⚠️ [Pitfall]`) 및 채택 노드(`ℹ️ [Verified]`)에 `payload["caveat"]` 자동 기록, 전량 배제된 `superseded_source_docs` 목록 집계(NeoVolt 기준 77노드 · 457엣지 · 12 `supersedes` · 17 Data Caveats).
+* **6번째 도구 `FileInspectTool` (`doc_insight_agent/agentic/tools.py`, `planner.py`, `executor.py`)**:
+  - **Zero-LLM & Read-Only 샌드박스**: `_safe_resolve()`로 `..`·절대경로·심볼릭 링크 탈출 전면 차단.
+  - **`mode="grounded_read"`**: 각주/단서/조건 신호 감지 시 온톨로지가 선별한 비배제 `allowed_source_docs` 내에서만 원문 정밀 판독.
+  - **`mode="fallback_grep"`**: 미등록 롱테일 토큰 감지 시 `Data Caveat` 배제 문서(`excluded_source_docs`)를 제외하고 전체 `normalized_docs/` 검색 + `event: file_inspect` SSE 발행.
+* **다중 엔티티 테이블 비교 (`TabularQueryTool`)**: 단일 엔티티 필터 호환성을 유지하면서 복수 공장/엔티티 비교 시 `breakdown_by_filter`로 동시 집계.
+* **최종 검증 결과**: `tests/test_file_inspect_hybrid.py` 등 **122/122 Pytest 통과** 및 GitHub Pages([docs/index.html](./index.html)) 동적 샌드박스 연동 완료.
