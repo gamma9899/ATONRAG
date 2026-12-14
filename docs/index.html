@@ -611,9 +611,12 @@
           </div>
           <div class="scenario-chips" id="demo-chips">
             <button type="button" class="chip-btn selected" data-sc="exec_multihop">🔥 3-Hop 전사 심화 복합 질의: 1Q 재무·원가/수율 교차검증 + 2Q 가이던스·수주리스크 보고서</button>
+            <button type="button" class="chip-btn" data-sc="mega_hybrid_multihop">👑 초복합 단일질의 4-Hop 풀-하이브리드 (6종 총동원): 버전충돌·120행수율·각주원문·CAPEX 종합</button>
             <button type="button" class="chip-btn" data-sc="conflict_3way">🛡️ 3-Way 버전 충돌 검증: v3 최종 vs v1 초안 vs 임시 xlsx 정합성 감사</button>
             <button type="button" class="chip-btn" data-sc="plant_strategy">🗄️ 전 공장 수율 비교 + 2Q 울산2공장 정상화 &amp; CAPEX 전략 분석</button>
             <button type="button" class="chip-btn" data-sc="hybrid_inspect">🔍 하이브리드 정밀판독 &amp; 롱테일 폴백: ApexAuto 인증 단서조항(각주) + 코마츠테크 장비 납기</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_longtail_grep">🔎 순수 롱테일 폴백 (fallback_grep): 코팅 노즐 모듈 · 리튬 LTA 헤지 · K-Energy 원문 탐색</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_pitfall_guard">🚧 OGDA 배제 문서 함정 방어: 초안 v1(4,180억)·임시표(4,120억) 직접 질의 격리 감사</button>
           </div>
           <form id="sim-form" class="query-bar">
             <input id="sim-input" type="text" value="2026년 1분기 전사 재무성과를 확정치 기준으로 전분기 대비 분석하고, 수익성 하락 원인을 원자재 단가와 공장별 생산 수율 데이터까지 교차 검증한 뒤, 2분기 가이던스 및 북미 고객사 수주 리스크 대응 전략까지 경영 보고서로 작성해줘." />
@@ -676,10 +679,14 @@
             </div>
             <div class="scenario-chips" id="live-quick-chips">
               <button type="button" class="chip-btn selected" data-lq="2026년 1분기 재무성과와 수익성 하락 원인을 리튬 단가, 공장별 수율, 2분기 북미 수주 리스크까지 교차 분석해줘">🔥 복합 멀티홉: 재무성과 + 원가/수율 + 2Q 북미 수주 리스크</button>
+              <button type="button" class="chip-btn" data-lq="2026년 1분기 매출·영업이익 확정치를 초안 v1·임시 집계표와 대조하고, 리튬 단가와 울산2공장 120행 수율을 울산1·청주공장과 비교한 뒤, 2분기 정상화 전제인 코마츠테크 코팅 노즐 납기, ApexAuto UL9540A 인증 단서조항(각주), EuroGrid 수주 및 연간 CAPEX까지 전부 교차 분석해줘">👑 초복합 단일질의 4-Hop 풀-하이브리드 (6종 총동원)</button>
               <button type="button" class="chip-btn" data-lq="청주공장 2026년 1분기 수율과 불량률 추이를 울산1공장, 울산2공장과 비교해줘">🏭 미등록 자유 질의: 청주공장 vs 울산1·2공장 수율 비교</button>
               <button type="button" class="chip-btn" data-lq="네오볼트 영업이익과 당기순이익 전분기 대비 변화 및 2분기 목표 영업이익률은?">📉 지표+가이던스: 영업이익·순이익 QoQ 및 2분기 목표</button>
               <button type="button" class="chip-btn" data-lq="ApexAuto 수주 리스크와 연간 CAPEX 투자 규모 및 2분기 매출 가이던스 알려줘">🌐 수주+전략: ApexAuto 리스크 · 연간 CAPEX · 2Q 가이던스</button>
               <button type="button" class="chip-btn" data-lq="코마츠테크 장비 납기와 ApexAuto UL9540A 인증 단서조항은?">🔎 미등록 롱테일 + 각주 질의 (FileInspectTool): 코마츠테크 납기 · UL9540A 단서조항</button>
+              <button type="button" class="chip-btn" data-lq="ApexAuto 계약의 UL9540A 인증 지연 페널티 면제 단서조항 각주 원문을 확인해줘">📄 grounded_read 단독: UL9540A 계약 단서조항 각주 원문 정독</button>
+              <button type="button" class="chip-btn" data-lq="코팅 노즐 모듈 교체 시점과 LTA 장기 공급 헤지, K-Energy 수주 상태 찾아줘">🔍 fallback_grep 단독: 코팅 노즐 · 리튬 LTA · K-Energy</button>
+              <button type="button" class="chip-btn" data-lq="2026년 1분기 매출액 초안 v1(4,180억)과 임시 집계(4,120억) 대비 최종본 차이 및 Data Caveats 확인해줘">🚧 OGDA 버전 충돌 감사: 초안 v1 · 임시 집계 격리 검증</button>
             </div>
             <form id="live-form" class="query-bar">
               <input id="live-input" type="text" value="2026년 1분기 재무성과와 수익성 하락 원인을 리튬 단가, 공장별 수율, 2분기 북미 수주 리스크까지 교차 분석해줘" />
@@ -1653,6 +1660,151 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
           { label: "Audit Mode", val: "Grounded + Grep" },
           { label: "Pitfall Docs Isolated", val: "2 Excluded" }
         ]
+      },
+      mega_hybrid_multihop: {
+        query: "2026년 1분기 매출·영업이익 확정치를 초안 v1·임시 집계표와 대조하고, 리튬 단가와 울산2공장 120행 수율을 울산1·청주공장과 비교한 뒤, 2분기 정상화 전제인 코마츠테크 코팅 노즐 납기, ApexAuto UL9540A 인증 단서조항(각주), EuroGrid 수주 및 연간 CAPEX까지 전부 교차 분석해줘.",
+        reportTitle: "[네오볼트] 4-Hop 풀-하이브리드(6종 도구 총동원) 전사 정밀 교차감사 보고서",
+        reportMeta: "Ontology Fast Path + Dynamic Re-Hop + TabularQuery (120행) + FileInspect Deep Path (grounded_read + fallback_grep) + Python derive.OPS",
+        coreKws: ["매출·영업이익", "초안 v1·임시", "120행 수율", "코마츠테크", "UL9540A", "CAPEX"],
+        derivedKws: ["v3 최종본", "리튬 단가", "울산1·2·청주공장", "EuroGrid", "페널티 면제", "LTA"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "4-Hop 풀-하이브리드 허브", exp: "단일 초복합 질의에서 정형+RAG+120행DB+OGDA 각주 원문판독까지 6종 전 도구를 동적 편성", source: "agentic/planner" },
+          { id: "V3", kind: "a_fact", x: 115, y: 140, label: "v3 확정: 4,250억/340억", exp: "2026Q1 최종 확정 매출 4,250억(+5.2%), 영업이익 340억(-17.1%), 순이익 255억", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "SUP", kind: "superseded", x: 525, y: 140, label: "v1(4,180억)·임시(4,120억)", exp: "Data Caveats Pitfall 17건 중 버전 충돌 문서 — A팩트 및 FileInspect 탐색 모두 자동 격리", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "TBL", kind: "a_table", x: 115, y: 255, label: "120행: 울산1·2·청주 수율", exp: "TabularQueryTool 전 공장 120행 집계: 울산2공장 84.5%(-6.7%p) vs 울산1·청주 고수율 유지", source: "2026_월별_생산라인_실적.csv" },
+          { id: "FN1", kind: "b_chunk", x: 320, y: 255, label: "각주1: UL9540A (6/15)", exp: "grounded_read 판독: 6/15 인증 지연 시 3Q 초도물량 15% 4Q 이연 및 페널티 면제", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "FN2", kind: "a_fact", x: 525, y: 255, label: "각주2: 코마츠테크 (5/10)", exp: "fallback_grep + 전략 A팩트: 코팅 노즐 5/10 납품 확정 · EuroGrid 4,500억 · CAPEX 3,800억", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" }
+        ],
+        edges: [
+          { from: "C0", to: "V3", label: "fast_path", color: "#1a73e8" },
+          { from: "C0", to: "SUP", label: "supersedes_block", color: "#c5221f" },
+          { from: "C0", to: "TBL", label: "tabular_120r", color: "#b06000" },
+          { from: "V3", to: "FN1", label: "grounded_read", color: "#137333" },
+          { from: "FN1", to: "FN2", label: "rehop_grep", color: "#1a73e8" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Fast Path & OGDA Gate) — v3 최종본 확정 vs v1/임시표 격리", tools: ["OntologyExpandTool", "APathFactTool"], detail: "매출(4,250억)·영업이익(340억) 확정치 회수 및 초안 v1(4,180억)·임시 xlsx(4,120억) supersedes 배제" },
+          { cls: "hop-1", title: "Hop 2 (Multi-Source Tabular) — 리튬 원가 + 120행 3개 공장 수율 비교", tools: ["BPathRagTool", "TabularQueryTool"], detail: "탄산리튬 +18.0%(14.75 USD/kg)와 120행 생산 DB 내 울산2공장(84.5%) vs 울산1·청주공장 라인 수율 전수 대조" },
+          { cls: "hop-2", title: "Hop 3 (Dynamic Re-Hop · Deep Path) — grounded_read + fallback_grep 연속 판독", tools: ["FileInspectTool"], detail: "저커버리지 단서조항 자동 감지 → UL9540A [각주 1](6/15, 15% 이연) + 미등록 고유명사 코마츠테크 [각주 2](5/10 납품) 원문 추출" },
+          { cls: "hop-2", title: "Hop 4 (Python Derive & CrossCheck) — QoQ/비중/가이던스 무결성 검증", tools: ["CrossCheckTool"], detail: "2Q 목표(매출 4,600억·OPM 10.5%·EuroGrid 4,500억·CAPEX 3,800억) 포함 전 세목 수치 일치율 100% 확인" }
+        ],
+        superseded: "※ 전방위 하이브리드 가드: Fast Path(A/B/120행) + Deep Path(FileInspectTool) 양쪽 모두에서 <code>초안_v1.pptx</code>·<code>임시.xlsx</code>를 격리하고, 6종 도구를 4-Hop으로 직렬·병렬 조율했습니다.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>4-Hop 풀-하이브리드 종합 감사 결론:</strong> 단일 복합 질의에 대해 <strong>온톨로지 BFS + 120행 SQL/CSV 집계 + A↔B 교차검증 + <code>FileInspectTool</code>(<code>grounded_read</code>·<code>fallback_grep</code>) + Python <code>derive.OPS</code></strong> 6종 도구를 모두 가동한 결과, 1분기 실적(<strong>매출 4,250억 · 영업이익 340억 · OPM 8.0%</strong>), 원가·수율 저하 원인(<strong>리튬 +18.0%, 울산2공장 84.5%</strong>), 그리고 청킹 누락 대상이던 <strong>UL9540A 6월 15일 단서조항</strong> 및 <strong>코마츠테크 5월 10일 납품</strong> 전제조건까지 누락·혼선 없이 단일 보고서로 통합했습니다.
+          </div>
+          <h4>1. 다중 소스 교차 검증 &amp; 버전 충돌 감사 마스터 표 (<code>derive.OPS</code> + <code>FileInspectTool</code>)</h4>
+          <table>
+            <tr><th>영역</th><th>핵심 지표 / 전제조건</th><th>확정 수치 / 원문 근거</th><th>대조 · 배제 · 비고</th></tr>
+            <tr><td><strong>재무 실적</strong></td><td>1Q 매출 / 영업이익 / 순이익</td><td><strong>4,250억(+5.2%)</strong> / <strong>340억(-17.1%)</strong> / 255억</td><td>초안 v1(4,180억, -70억) · 임시(4,120억, -130억) 배제</td></tr>
+            <tr><td><strong>원가 · 수율</strong></td><td>리튬 단가 &amp; 울산2공장(120행 DB)</td><td><strong>14.75 USD/kg (+18.0%)</strong> / <strong>84.5% (-6.7%p)</strong></td><td>울산1 · 청주공장 정상 수율 대비 2공장만 램프업 저하</td></tr>
+            <tr><td><strong>Deep 각주 1</strong></td><td>ApexAuto UL9540A 계약 단서</td><td><strong>2026-06-15 기한</strong> 초과 시 3Q 15% 4Q 자동 이연</td><td><code>grounded_read</code>: 페널티 면제 조항 원문 확보</td></tr>
+            <tr><td><strong>Deep 각주 2</strong></td><td>코마츠테크 장비 납기 &amp; 2Q 목표</td><td><strong>5월 10일 노즐 납품 확정</strong> → 2Q 수율 91.0% · 4,600억</td><td><code>fallback_grep</code>: EuroGrid 4,500억 · CAPEX 3,800억 연계</td></tr>
+          </table>
+          <h4>2. 왜 이 질의에서 4-Hop 풀-하이브리드가 필수였는가?</h4>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--blue);">Fast Path 단독의 한계 보완</strong><br><br>
+              • 정형 A팩트와 120행 테이블만으로는 2분기 전략회의록 하단의 <strong>[각주 1·2]</strong>가 검색되지 않아 정상화 전제조건(코마츠테크 5/10)과 이연 면책 기준(6/15)이 누락될 위험을 <code>FileInspectTool</code> 에스컬레이션으로 차단했습니다.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--green);">파일 단독 탐색의 한계 보완</strong><br><br>
+              • 반대로 파일 탐색 에이전트 단독이었다면 <code>초안_v1.pptx</code>(4,180억)와 <code>임시.xlsx</code>(4,120억)가 함께 grep되어 수치 충돌·120행 평균 산술 오류가 발생했을 문제를 <code>OGDA supersedes</code> + Python <code>derive.OPS</code>로 원천 차단했습니다.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Tools Activated", val: "6 / 6 All Tools" },
+          { label: "Hybrid Escalation", val: "4-Hop + Deep" },
+          { label: "Pitfall / Quality", val: "2 Isolated · PASS" }
+        ]
+      },
+      hybrid_longtail_grep: {
+        query: "코팅 노즐 모듈 교체 시점과 리튬 LTA 장기 공급 헤지, 그리고 국내 K-Energy 수주 상태 원문을 찾아줘.",
+        reportTitle: "[네오볼트] 순수 롱테일 폴백(fallback_grep) 원문 회수 보고서",
+        reportMeta: "Tier-1 Unmodeled Miss Detection → FileInspectTool (audit_mode: fallback_grep, Zero-LLM)  |  Verified Mirrors Only",
+        coreKws: ["코팅 노즐", "LTA", "K-Energy"],
+        derivedKws: ["온톨로지 미등록 롱테일", "normalized_docs grep", "7종 검증 미러"],
+        usedTools: ["OntologyExpandTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "Tier-1 미등록 롱테일 질의", exp: "파생어 사전 및 정형 Key 목록에 없는 세부 부품명·계약 약어·신규 프로젝트명 입력", source: "agentic/planner" },
+          { id: "MISS", kind: "b_chunk", x: 145, y: 145, label: "Tier-1: 키워드 미스 감지", exp: "'코팅 노즐', 'LTA', 'K-Energy'가 A팩트 핵심 키에 직접 매핑되지 않아 Tier-2 에스컬레이션 트리거", source: "tier1_coverage_check" },
+          { id: "SUP", kind: "superseded", x: 505, y: 145, label: "초안v1 · 임시xlsx (사전 제외)", exp: "fallback_grep 전 단계에서 Pitfall 문서 2종을 읽기 목록에서 제거해 오탐 방지", source: "ogda_guard" },
+          { id: "DOC1", kind: "a_fact", x: 145, y: 255, label: "회의록: 노즐 5/10 · LTA", exp: "fallback_grep 히트: 코팅 노즐 모듈 5월 10일 납품 확정 + 리튬 LTA 헤지 계획", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "DOC2", kind: "a_table", x: 505, y: 255, label: "트래커: K-Energy 2,800억", exp: "fallback_grep 히트: 국내 ESS 2차 K-Energy 2,800억원 (진행상태: 검토중)", source: "2026_글로벌_수주파이프라인_트래커.xlsx" }
+        ],
+        edges: [
+          { from: "C0", to: "MISS", label: "low_coverage", color: "#b06000" },
+          { from: "C0", to: "SUP", label: "pre_exclude", color: "#c5221f" },
+          { from: "MISS", to: "DOC1", label: "fallback_grep", color: "#1a73e8" },
+          { from: "MISS", to: "DOC2", label: "fallback_grep", color: "#137333" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Tier-1 Coverage Check) — 미등록 고유명사 3종 누락 감지", tools: ["OntologyExpandTool"], detail: "'코팅 노즐', 'LTA', 'K-Energy' 토큰이 Fast Path 요약 증거에 부재함을 감지해 Deep Path 자동 전환" },
+          { cls: "hop-2", title: "Hop 2 (Deep Path · fallback_grep) — 검증 완료 7종 미러 라인 단위 스캔", tools: ["FileInspectTool"], detail: "superseded 2종을 제외한 normalized_docs/ 7종만 결정론적 grep → 회의록.docx와 파이프라인_트래커.xlsx 동시 히트" },
+          { cls: "hop-2", title: "Hop 3 (Zero-LLM Grounding) — 원문 행 기반 근거 고정 및 검증", tools: ["CrossCheckTool"], detail: "LLM 추측 없이 추출된 원문 라인 번호(5/10 납품, LTA 헤지, K-Energy 2,800억 검토중)를 그대로 보고서 바인딩" }
+        ],
+        superseded: "※ 안전 가드: 전체 파일 무차별 grep이 아니라 <code>Data Caveat</code> 기반 배제 문서 2종을 제외한 <strong>검증 미러 7종</strong>만 스캔했습니다.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>롱테일 원문 회수 결과 (<code>fallback_grep</code>):</strong> 온톨로지 사전과 KPI 요약 테이블에 사전 모델링되지 않은 3개 롱테일 질의어를 <code>FileInspectTool</code>이 검증된 정규화 문서 미러 7종에서 모두 회수했습니다. ① <strong>코팅 노즐 모듈 교체</strong>는 <strong>5월 10일 납품 확정</strong>, ② <strong>리튬 LTA(장기 공급계약)</strong>는 2분기 원가 변동성 헤지 수단, ③ <strong>K-Energy(국내 ESS 2차)</strong>는 예상 규모 <strong>2,800억원 · 검토중</strong> 상태입니다.
+          </div>
+          <h4>1. <code>fallback_grep</code> 다중 문서 스캔 히트 내역 (Zero-LLM)</h4>
+          <table>
+            <tr><th>미등록 검색어</th><th>회수 원천 문서 (검증 미러)</th><th>추출 원문 근거 및 수치</th></tr>
+            <tr><td><code>코팅 노즐</code></td><td><code>2Q_경영전략_및_수주전망_회의록.docx</code></td><td>코마츠테크 코팅 노즐 모듈 교체 <strong>5월 10일 납품 확정</strong> ([각주 2])</td></tr>
+            <tr><td><code>LTA</code> / <code>헤지</code></td><td><code>2Q_경영전략_및_수주전망_회의록.docx</code></td><td>리튬 장기 공급계약(<strong>LTA</strong>) 체결을 통한 원가 변동성 헤지 계획</td></tr>
+            <tr><td><code>K-Energy</code></td><td><code>2026_글로벌_수주파이프라인_트래커.xlsx</code></td><td>국내 ESS 2차 | 고객사 <strong>K-Energy</strong> | <strong>2,800억원</strong> | 진행상태: <strong>검토중</strong></td></tr>
+          </table>
+        `,
+        scorecard: [
+          { label: "Audit Mode", val: "fallback_grep" },
+          { label: "Mirrors Scanned", val: "7 / 9 (2 Excluded)" },
+          { label: "Long-Tail Recall", val: "3 / 3 (100%)" }
+        ]
+      },
+      hybrid_pitfall_guard: {
+        query: "2026년 1분기 매출액 초안 v1(4,180억)과 사업부별 임시 집계(4,120억)가 왜 최종 확정 실적과 다른지 Data Caveats와 원문 근거 기준으로 감사해줘.",
+        reportTitle: "[네오볼트] OGDA 배제 문서 함정 방어(Pitfall Isolation) 버전 감사 보고서",
+        reportMeta: "supersedes Version Shield + OGDA 17 Data Caveats + Constrained FileInspect Guard  |  Silent-Error Prevention",
+        coreKws: ["매출액", "초안 v1", "임시 집계", "Data Caveats"],
+        derivedKws: ["4,180억 vs 4,250억", "4,120억 vs 4,250억", "supersedes", "higher_authority_version"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "버전 충돌 & 함정 방어 감사", exp: "사용자가 구버전 수치를 직접 언급하며 질의할 때도 확정본 우선순위와 결함 경고를 유지", source: "ogda_guard" },
+          { id: "V3", kind: "a_fact", x: 320, y: 145, label: "권위 기준: v3 최종본 (4,250억)", exp: "authoritative_report 판정 — 매출 4,250억 · 영업이익 340억 · 순이익 255억", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "V1", kind: "superseded", x: 145, y: 255, label: "배제 1: 초안_v1 (4,180억)", exp: "마감 전 초안 — 매출 -70억 과소, 영업이익 370억(+30억) 과대 계상 → supersedes 배제", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "TMP", kind: "superseded", x: 505, y: 255, label: "배제 2: 임시_xlsx (4,120억)", exp: "EV셀 2,720 + ESS 1,400 = 4,120억(잠정) — 확정본 대비 -130억 미반영 → supersedes 배제", source: "2026_사업부별_매출집계_임시.xlsx" }
+        ],
+        edges: [
+          { from: "C0", to: "V3", label: "confirmed_winner", color: "#137333" },
+          { from: "V3", to: "V1", label: "supersedes (-70억)", color: "#c5221f" },
+          { from: "V3", to: "TMP", label: "supersedes (-130억)", color: "#c5221f" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (OGDA Caveat Collection) — 동일 지표 충돌 3개 문서 탐지", tools: ["OntologyExpandTool", "APathFactTool"], detail: "2026Q1 매출액에 대해 v3 최종본(4,250억), 초안 v1(4,180억), 임시 xlsx(4,120억) 간 Pitfall 엣지 및 Data Caveat 확인" },
+          { cls: "hop-2", title: "Hop 2 (Constrained FileInspect Guard) — 배제 문서 직접 읽기 차단 & 확정 원문 대조", tools: ["FileInspectTool"], detail: "함정 문서 2종의 normalized_docs 읽기를 격리 유지한 상태에서, 최종본 v3 원문([loc: slide_1/table_1])과 OGDA Caveats 사유만 추출" },
+          { cls: "hop-1", title: "Hop 3 (Python Audit Diff) — 문서 간 차액 정량 산출", tools: ["CrossCheckTool"], detail: "최종본 대비 초안 v1(-70억 / 영업이익 +30억) 및 임시표(-130억 잠정치 누락) 차이를 확정 계산해 보고" }
+        ],
+        superseded: "※ OGDA 방어 성공: 사용자가 질의문에 '4,180억·4,120억'을 직접 명시해 파일 검색을 유도해도, <code>FileInspectTool</code>이 <code>is_superseded=true</code> 문서 2종을 권위 답변 소스로 오염시키지 않도록 차단했습니다.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>버전 충돌 및 함정 방어 감사 결과:</strong> 파일시스템 단독 에이전트가 '4,180억'이나 '4,120억' 키워드로 검색 시 초안/임시 파일을 확정 사실처럼 혼용 답변할 위험(<strong>침묵 오류 · Silent Error</strong>)을 <strong>OGDA <code>supersedes</code> + 제약형 <code>FileInspectTool</code></strong>로 차단했습니다. 2026년 1분기 유일한 확정 기준은 <strong><code>2026_1Q_경영실적_최종본_v3.pptx</code>(매출 4,250억원 · 영업이익 340억원)</strong>입니다.
+          </div>
+          <h4>1. 동일 분기(2026Q1) 문서별 수치 괴리 &amp; OGDA Data Caveats 감사 내역</h4>
+          <table>
+            <tr><th>원천 문서</th><th>상태 태그</th><th>매출액 (영업이익)</th><th>최종본 대비 차이 및 배제 사유</th></tr>
+            <tr><td><strong><code>2026_1Q_경영실적_최종본_v3.pptx</code></strong></td><td><span style="color:var(--green); font-weight:700;">확정 (채택)</span></td><td><strong>4,250억원 (340억원)</strong></td><td>기준 확정치 (Authoritative Report)</td></tr>
+            <tr><td><code>2026_1Q_경영실적_초안_v1.pptx</code></td><td><span style="color:var(--red); font-weight:700;">superseded (배제)</span></td><td>4,180억원 (370억원)</td><td>매출 <strong>-70억 과소</strong> / 영업이익 <strong>+30억 과대</strong> (마감 전 초안)</td></tr>
+            <tr><td><code>2026_사업부별_매출집계_임시.xlsx</code></td><td><span style="color:var(--red); font-weight:700;">superseded (배제)</span></td><td>4,120억원 (잠정)</td><td>EV셀 2,720억 + ESS 1,400억 잠정 합산 (<strong>-130억 누락</strong>)</td></tr>
+          </table>
+        `,
+        scorecard: [
+          { label: "Pitfalls Isolated", val: "2 Docs Blocked" },
+          { label: "Caveats Triggered", val: "confirmed_over_provisional" },
+          { label: "Silent Error Risk", val: "0%" }
+        ]
       }
     };
 
@@ -2053,8 +2205,8 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
       return derived;
     }
 
-    const FI_STOPWORDS = new Set(["알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과"]);
-    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|clause|footnote|condition|deadline/i;
+    const FI_STOPWORDS = new Set(["알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과", "찾아줘", "원문", "전부", "확인해줘", "분석해줘", "알려", "대조", "상태", "시점"]);
+    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|정독|초안|임시|잠정|clause|footnote|condition|deadline/i;
 
     function tokenizeStemsKo(text) {
       if (!text) return [];
@@ -2152,7 +2304,7 @@ ${escapeHtml(supLines || "supersedes 엣지 로드 완료")}
         const res = scanDocList(verifiedDocs, "grounded_read", groundedTerms);
         if (res.hits.length > 0) return res;
       }
-      const fallbackTerms = Array.from(new Set([...(missingToks.length ? missingToks : qStems), ...(preDerivedTerms || [])]));
+      const fallbackTerms = Array.from(new Set([...missingToks, ...qStems, ...(preDerivedTerms || [])]));
       return scanDocList(allDocs.filter(d => !supDocs.has(d)), "fallback_grep", fallbackTerms);
     }
 

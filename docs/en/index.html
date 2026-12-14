@@ -603,9 +603,12 @@
           </div>
           <div class="scenario-chips" id="demo-chips">
             <button type="button" class="chip-btn selected" data-sc="exec_multihop">🔥 3-Hop Enterprise Synthesis: Q1 Financials, Lithium Cost/Yield &amp; Q2 North America Order Risk</button>
+            <button type="button" class="chip-btn" data-sc="mega_hybrid_multihop">👑 Mega 4-Hop Full-Hybrid (All 6 Tools): Version Audit + 120-Row Yield + Footnotes + CAPEX</button>
             <button type="button" class="chip-btn" data-sc="conflict_3way">🛡️ 3-Way Version Conflict Audit: v3 Final vs v1 Draft vs Provisional Excel</button>
             <button type="button" class="chip-btn" data-sc="plant_strategy">🗄️ All-Plant Yield Benchmark (120 Rows) + Ulsan 2 Recovery &amp; CAPEX</button>
             <button type="button" class="chip-btn" data-sc="hybrid_inspect">🔍 Hybrid Deep Read &amp; Long-Tail Grep: ApexAuto UL9540A Clause + KomatsuTech Delivery</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_longtail_grep">🔎 Pure Long-Tail Fallback (fallback_grep): Coating Nozzle · Lithium LTA · K-Energy Pipeline</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_pitfall_guard">🚧 OGDA Superseded Trap Defense: Auditing Direct Queries for v1 Draft (4,180B) &amp; Temp XLSX (4,120B)</button>
           </div>
           <form id="sim-form" class="query-bar">
             <input id="sim-input" type="text" value="Analyze NeoVolt's 2026 Q1 confirmed financial performance QoQ, cross-check margin decline against lithium cost and plant yield data, and provide 2Q guidance with North America order risk mitigation." />
@@ -666,10 +669,14 @@
             </div>
             <div class="scenario-chips" id="live-quick-chips">
               <button type="button" class="chip-btn selected" data-lq="Analyze 2026 Q1 financial performance, profitability drivers, lithium cost, plant yields, and Q2 ApexAuto order risk">🔥 Multi-Hop: Financials + Lithium/Yield + Q2 ApexAuto Risk</button>
+              <button type="button" class="chip-btn" data-lq="Audit confirmed 2026 Q1 revenue and operating profit against the v1 draft and provisional Excel sheet, compare lithium cost and 120-row Ulsan Plant 2 yield against Ulsan 1 and Cheongju, and verify KomatsuTech coating nozzle delivery, ApexAuto UL9540A certification delay clause footnote, EuroGrid order, and annual CAPEX">👑 Mega 4-Hop Full-Hybrid (All 6 Tools Orchestrated)</button>
               <button type="button" class="chip-btn" data-lq="Compare 2026 Q1 yield and defect rates across Cheongju, Ulsan Plant 1, and Ulsan Plant 2">🏭 Tabular Compare: Cheongju vs Ulsan Plant 1 &amp; 2</button>
               <button type="button" class="chip-btn" data-lq="Show operating profit and net income QoQ changes alongside Q2 target operating margin">📉 Metrics + Guidance: OP &amp; Net Income QoQ vs Q2 Target</button>
               <button type="button" class="chip-btn" data-lq="Summarize ApexAuto order risk, annual CAPEX budget, and Q2 revenue guidance">🌐 Strategy + Orders: ApexAuto Risk · CAPEX · Q2 Guidance</button>
               <button type="button" class="chip-btn" data-lq="What are the KomatsuTech equipment delivery date and ApexAuto UL9540A certification clause?">🔎 Long-Tail + Footnote (FileInspectTool): KomatsuTech · UL9540A</button>
+              <button type="button" class="chip-btn" data-lq="Inspect the ApexAuto contract footnote clause for UL9540A certification delay penalty waiver">📄 Pure grounded_read: UL9540A Footnote Penalty Waiver</button>
+              <button type="button" class="chip-btn" data-lq="Find raw mentions of coating nozzle module replacement, LTA long-term supply hedging, and K-Energy domestic ESS project">🔍 Pure fallback_grep: Coating Nozzle · Lithium LTA · K-Energy</button>
+              <button type="button" class="chip-btn" data-lq="Audit 2026 Q1 revenue version conflicts comparing v1 draft and provisional Excel against the final report with Data Caveats">🚧 OGDA Conflict Audit: Isolate Draft v1 &amp; Temp XLSX</button>
             </div>
             <form id="live-form" class="query-bar">
               <input id="live-input" type="text" value="Analyze 2026 Q1 financial performance, profitability drivers, lithium cost, plant yields, and Q2 ApexAuto order risk" />
@@ -1665,6 +1672,151 @@ ${escapeHtml(supLines || "supersedes edges loaded")}
           { label: "Audit Mode", val: "Grounded + Grep" },
           { label: "Pitfall Docs Blocked", val: "2 Excluded" }
         ]
+      },
+      mega_hybrid_multihop: {
+        query: "Audit confirmed 2026 Q1 revenue and operating profit against the v1 draft and provisional Excel sheet, compare lithium cost and 120-row Ulsan Plant 2 yield against Ulsan 1 and Cheongju, and verify KomatsuTech coating nozzle delivery, ApexAuto UL9540A certification delay clause footnote, EuroGrid order, and annual CAPEX.",
+        reportTitle: "[NeoVolt] Mega 4-Hop Full-Hybrid (All 6 Tools Orchestrated) Enterprise Audit Briefing",
+        reportMeta: "Ontology Fast Path + Dynamic Re-Hop + TabularQuery (120 Rows) + FileInspect Deep Path (grounded_read + fallback_grep) + Python derive.OPS",
+        coreKws: ["Revenue/OP", "v1 Draft/Temp", "120-Row Yield", "KomatsuTech", "UL9540A", "CAPEX"],
+        derivedKws: ["v3 Final", "Lithium Cost", "Ulsan 1/2 & Cheongju", "EuroGrid", "Penalty Waiver", "LTA"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "4-Hop Full-Hybrid Hub", exp: "Single mega-query orchestrating all 6 tools across structured JSON, RAG, 120-row DB, and OGDA file inspection", source: "agentic/planner" },
+          { id: "V3", kind: "a_fact", x: 115, y: 140, label: "v3 Final: 425B / 34B", exp: "Confirmed Q1 revenue 4,250B (+5.2% QoQ), operating profit 340B (-17.1%), net income 255B KRW", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "SUP", kind: "superseded", x: 525, y: 140, label: "v1(4,180B)·Temp(4,120B)", exp: "OGDA Data Caveats pitfall versions — isolated from both A-facts and FileInspectTool reads", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "TBL", kind: "a_table", x: 115, y: 255, label: "120 Rows: All-Plant Yield", exp: "TabularQueryTool across Ulsan 1, Ulsan 2 (84.5%, -6.7%p), and Cheongju lines", source: "2026_월별_생산라인_실적.csv" },
+          { id: "FN1", kind: "b_chunk", x: 320, y: 255, label: "Footnote 1: UL9540A (Jun 15)", exp: "grounded_read: 15% Q3->Q4 auto-deferral & penalty waiver if delayed past June 15, 2026", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "FN2", kind: "a_fact", x: 525, y: 255, label: "Footnote 2: Komatsu (May 10)", exp: "fallback_grep + Guidance: coating nozzle delivery May 10 · EuroGrid 4,500B · CAPEX 3,800B KRW", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" }
+        ],
+        edges: [
+          { from: "C0", to: "V3", label: "fast_path", color: "#1a73e8" },
+          { from: "C0", to: "SUP", label: "supersedes_block", color: "#c5221f" },
+          { from: "C0", to: "TBL", label: "tabular_120r", color: "#b06000" },
+          { from: "V3", to: "FN1", label: "grounded_read", color: "#137333" },
+          { from: "FN1", to: "FN2", label: "rehop_grep", color: "#1a73e8" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Fast Path & OGDA Gate) — Lock v3 Final vs Isolate Draft v1 & Temp XLSX", tools: ["OntologyExpandTool", "APathFactTool"], detail: "Selected authoritative Q1 revenue (4,250B) and OP (340B) while isolating v1 draft (4,180B) and temp xlsx (4,120B) via supersedes." },
+          { cls: "hop-1", title: "Hop 2 (Multi-Source Tabular) — Lithium Cost + 120-Row All-Plant Yield Benchmark", tools: ["BPathRagTool", "TabularQueryTool"], detail: "Paired +18.0% lithium surge (14.75 USD/kg) with line-level aggregations across Ulsan 1, Ulsan 2 (84.5%), and Cheongju." },
+          { cls: "hop-2", title: "Hop 3 (Dynamic Re-Hop · Deep Path) — Sequential grounded_read + fallback_grep", tools: ["FileInspectTool"], detail: "Low-coverage clause signal triggered Footnote 1 (UL9540A Jun 15 / 15% deferral) & Footnote 2 (KomatsuTech May 10 delivery)." },
+          { cls: "hop-2", title: "Hop 4 (Python Derive & CrossCheck) — Deterministic QoQ, Margin & Guidance Audit", tools: ["CrossCheckTool"], detail: "Verified Q2 guidance (4,600B rev, 10.5% OPM, EuroGrid 4,500B, CAPEX 3,800B) with 100% Track A-B consistency." }
+        ],
+        superseded: "※ Full-Stack Hybrid Guard: Isolated <code>초안_v1.pptx</code> &amp; <code>임시.xlsx</code> across both Ontology Fast Path and FileInspect Deep Path while coordinating all 6 tools.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Mega 4-Hop Full-Hybrid Audit Synthesis:</strong> Orchestrating <strong>all 6 tools</strong> on a single complex query unified Q1 confirmed financials (<strong>4,250B rev · 340B OP · 8.0% OPM</strong>), root causes (<strong>lithium +18.0%, Ulsan 2 84.5% yield</strong> vs Ulsan 1/Cheongju), and buried strategy footnotes (<strong>UL9540A June 15 waiver</strong> &amp; <strong>KomatsuTech May 10 delivery</strong>) with zero silent errors or missing facets.
+          </div>
+          <h4>1. Cross-Source Audit Matrix (<code>derive.OPS</code> + <code>TabularQuery</code> + <code>FileInspectTool</code>)</h4>
+          <table>
+            <tr><th>Domain</th><th>Target Metric / Condition</th><th>Confirmed Value / Source Line</th><th>Audit Diff &amp; Caveat</th></tr>
+            <tr><td><strong>Financials</strong></td><td>Q1 Revenue / OP / Net Income</td><td><strong>4,250B (+5.2%)</strong> / <strong>340B (-17.1%)</strong> / 255B</td><td>Excluded v1 draft (4,180B, -70B) &amp; temp xlsx (4,120B, -130B)</td></tr>
+            <tr><td><strong>Cost &amp; Yield</strong></td><td>Lithium Spot &amp; Ulsan 2 (120-Row DB)</td><td><strong>14.75 USD/kg (+18.0%)</strong> / <strong>84.5% (-6.7%p)</strong></td><td>Ulsan 1 &amp; Cheongju lines maintained stable baseline yields</td></tr>
+            <tr><td><strong>Deep Footnote 1</strong></td><td>ApexAuto UL9540A Contract Clause</td><td><strong>June 15, 2026 deadline</strong> (15% Q3→Q4 deferral)</td><td><code>grounded_read</code>: penalty waiver clause recovered verbatim</td></tr>
+            <tr><td><strong>Deep Footnote 2</strong></td><td>KomatsuTech Nozzle &amp; Q2 Guidance</td><td><strong>May 10 delivery confirmed</strong> → Q2 91.0% · 4,600B</td><td><code>fallback_grep</code>: EuroGrid 4,500B · CAPEX 3,800B KRW linked</td></tr>
+          </table>
+          <h4>2. Why Single-Paradigm Agents Fail on This Query</h4>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--blue);">Fast Path Alone Drops Buried Footnotes</strong><br><br>
+              • KPI extraction and RAG chunking skip table footnotes, risking missed gating conditions (KomatsuTech May 10 delivery and UL9540A June 15 deferral).
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--green);">File-Only Grep Suffers Version &amp; Math Drift</strong><br><br>
+              • Pure filesystem grep would pull conflicting 4,180B/4,120B figures and ask an LLM to average 120 CSV rows by hand; OGDA + <code>derive.OPS</code> eliminate both failure modes.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Tools Activated", val: "6 / 6 All Tools" },
+          { label: "Hybrid Escalation", val: "4-Hop + Deep" },
+          { label: "Pitfall / Quality", val: "2 Isolated · PASS" }
+        ]
+      },
+      hybrid_longtail_grep: {
+        query: "Find raw mentions of coating nozzle module replacement, lithium LTA long-term supply hedging, and K-Energy pipeline status.",
+        reportTitle: "[NeoVolt] Pure Long-Tail Fallback (fallback_grep) Raw Recovery Report",
+        reportMeta: "Tier-1 Unmodeled Miss Detection → FileInspectTool (audit_mode: fallback_grep, Zero-LLM)  |  Verified Mirrors Only",
+        coreKws: ["Coating Nozzle", "LTA Hedging", "K-Energy"],
+        derivedKws: ["Unmodeled Long-Tail", "normalized_docs grep", "7 Verified Mirrors"],
+        usedTools: ["OntologyExpandTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "Unmodeled Long-Tail Query", exp: "Sub-component names, contract acronyms, and niche projects absent from ontology dictionary", source: "agentic/planner" },
+          { id: "MISS", kind: "b_chunk", x: 145, y: 145, label: "Tier-1: Low-Coverage Miss", exp: "Terms missing from Track A KPI dictionary automatically trigger Tier-2 escalation", source: "tier1_coverage_check" },
+          { id: "SUP", kind: "superseded", x: 505, y: 145, label: "v1 Draft · Temp XLSX (Blocked)", exp: "Pre-excluded 2 pitfall mirrors before scanning so grep hits stay clean", source: "ogda_guard" },
+          { id: "DOC1", kind: "a_fact", x: 145, y: 255, label: "Minutes: Nozzle May 10 · LTA", exp: "fallback_grep hit: coating nozzle May 10 confirmed + lithium LTA hedging plan", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "DOC2", kind: "a_table", x: 505, y: 255, label: "Tracker: K-Energy 280B", exp: "fallback_grep hit: Domestic ESS Phase 2 K-Energy 2,800B KRW (Under Review)", source: "2026_글로벌_수주파이프라인_트래커.xlsx" }
+        ],
+        edges: [
+          { from: "C0", to: "MISS", label: "low_coverage", color: "#b06000" },
+          { from: "C0", to: "SUP", label: "pre_exclude", color: "#c5221f" },
+          { from: "MISS", to: "DOC1", label: "fallback_grep", color: "#1a73e8" },
+          { from: "MISS", to: "DOC2", label: "fallback_grep", color: "#137333" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Tier-1 Coverage Check) — Detect 3 Unmodeled Entities", tools: ["OntologyExpandTool"], detail: "Confirmed missing coverage for coating nozzle, LTA, and K-Energy in summary facts → escalated to Deep Path." },
+          { cls: "hop-2", title: "Hop 2 (Deep Path · fallback_grep) — Bounded Scan Across 7 Verified Mirrors", tools: ["FileInspectTool"], detail: "Executed deterministic grep over 7 non-superseded normalized_docs/ mirrors, hitting Strategy Minutes & Pipeline Tracker." },
+          { cls: "hop-2", title: "Hop 3 (Zero-LLM Grounding) — Bind Exact Raw Lines to Output", tools: ["CrossCheckTool"], detail: "Grounded May 10 delivery, LTA hedging, and K-Energy 280B (Under Review) verbatim with zero hallucination." }
+        ],
+        superseded: "※ Bounded Safety: Scanned <strong>only 7 verified mirrors</strong> after isolating 2 pitfall documents via Data Caveats.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Long-Tail Recovery Findings (<code>fallback_grep</code>):</strong> Despite having zero pre-indexed dictionary aliases for these niche terms, <code>FileInspectTool</code> recovered all 3 across verified mirrors: ① <strong>Coating nozzle module replacement</strong> is confirmed for <strong>May 10</strong>, ② <strong>Lithium LTA (long-term agreement)</strong> hedges Q2 raw material volatility, and ③ <strong>K-Energy</strong> domestic ESS Phase 2 stands at <strong>2,800B KRW (Under Review)</strong>.
+          </div>
+          <h4>1. <code>fallback_grep</code> Exact Raw Excerpts (Zero-LLM)</h4>
+          <table>
+            <tr><th>Long-Tail Term</th><th>Verified Mirror Hit</th><th>Verbatim Evidence &amp; Status</th></tr>
+            <tr><td><code>Coating Nozzle</code></td><td><code>2Q_경영전략_및_수주전망_회의록.docx</code></td><td>KomatsuTech coating nozzle module replacement <strong>May 10 confirmed</strong> ([Footnote 2])</td></tr>
+            <tr><td><code>LTA / Hedging</code></td><td><code>2Q_경영전략_및_수주전망_회의록.docx</code></td><td>Long-term lithium supply agreement (<strong>LTA</strong>) to hedge Q2 cost volatility</td></tr>
+            <tr><td><code>K-Energy</code></td><td><code>2026_글로벌_수주파이프라인_트래커.xlsx</code></td><td>Domestic ESS Phase 2 | <strong>K-Energy</strong> | <strong>2,800B KRW</strong> | Status: <strong>Under Review</strong></td></tr>
+          </table>
+        `,
+        scorecard: [
+          { label: "Audit Mode", val: "fallback_grep" },
+          { label: "Mirrors Scanned", val: "7 / 9 (2 Excluded)" },
+          { label: "Long-Tail Recall", val: "3 / 3 (100%)" }
+        ]
+      },
+      hybrid_pitfall_guard: {
+        query: "Audit why the 2026 Q1 revenue figures in v1 draft (4,180B) and provisional Excel (4,120B) differ from the confirmed report using Data Caveats and raw evidence.",
+        reportTitle: "[NeoVolt] OGDA Superseded Trap Defense (Pitfall Isolation) Audit Report",
+        reportMeta: "supersedes Version Shield + OGDA 17 Data Caveats + Constrained FileInspect Guard  |  Silent-Error Prevention",
+        coreKws: ["Revenue", "v1 Draft", "Provisional Excel", "Data Caveats"],
+        derivedKws: ["4,180B vs 4,250B", "4,120B vs 4,250B", "supersedes", "higher_authority_version"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "Conflict & Trap Defense Audit", exp: "Maintains authoritative priority & pitfall warnings even when user queries quote draft numbers directly", source: "ogda_guard" },
+          { id: "V3", kind: "a_fact", x: 320, y: 145, label: "Winner: v3 Final (4,250B)", exp: "Authoritative Q1 revenue 4,250B · operating profit 340B · net income 255B KRW", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "V1", kind: "superseded", x: 145, y: 255, label: "Blocked 1: Draft v1 (4,180B)", exp: "Pre-close draft: revenue -70B understated, OP +30B overstated (370B) → blocked by supersedes", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "TMP", kind: "superseded", x: 505, y: 255, label: "Blocked 2: Temp XLSX (4,120B)", exp: "Provisional sum (EV 2,720 + ESS 1,400 = 4,120B), -130B stale vs confirmed → blocked", source: "2026_사업부별_매출집계_임시.xlsx" }
+        ],
+        edges: [
+          { from: "C0", to: "V3", label: "confirmed_winner", color: "#137333" },
+          { from: "V3", to: "V1", label: "supersedes (-70B)", color: "#c5221f" },
+          { from: "V3", to: "TMP", label: "supersedes (-130B)", color: "#c5221f" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (OGDA Caveat Collection) — Detect 3-Document Revenue Conflict", tools: ["OntologyExpandTool", "APathFactTool"], detail: "Flagged Pitfall edges & Data Caveats linking v3 Final (4,250B) over v1 Draft (4,180B) and Temp XLSX (4,120B)." },
+          { cls: "hop-2", title: "Hop 2 (Constrained FileInspect Guard) — Keep Pitfalls Isolated During Read", tools: ["FileInspectTool"], detail: "Verified v3 Final verbatim table lines while blocking direct reads from the 2 superseded files as authoritative sources." },
+          { cls: "hop-1", title: "Hop 3 (Python Audit Diff) — Quantify Exact Draft/Provisional Variances", tools: ["CrossCheckTool"], detail: "Computed deterministic diffs (-70B draft revenue / +30B draft OP / -130B provisional shortfall)." }
+        ],
+        superseded: "※ OGDA Defense Verified: Even when user queries cite <code>4,180B</code> / <code>4,120B</code> directly, <code>FileInspectTool</code> blocks both <code>is_superseded=true</code> files from polluting authoritative answers.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Superseded Trap Defense Findings:</strong> A naive grep agent searching for "4,180B" or "4,120B" would treat stale drafts as valid truth (<strong>Silent Error</strong>). <strong>OGDA <code>supersedes</code> + Constrained <code>FileInspectTool</code></strong> blocked both pitfalls and anchored on <strong><code>2026_1Q_경영실적_최종본_v3.pptx</code> (4,250B revenue · 340B OP)</strong>.
+          </div>
+          <h4>1. Q1 2026 Multi-Version Discrepancy &amp; OGDA Data Caveats Table</h4>
+          <table>
+            <tr><th>Source Document</th><th>OGDA Status</th><th>Revenue (Operating Profit)</th><th>Variance vs Final &amp; Exclusion Reason</th></tr>
+            <tr><td><strong><code>2026_1Q_경영실적_최종본_v3.pptx</code></strong></td><td><span style="color:var(--green); font-weight:700;">Confirmed (Active)</span></td><td><strong>4,250B (340B)</strong></td><td>Authoritative Final Benchmark</td></tr>
+            <tr><td><code>2026_1Q_경영실적_초안_v1.pptx</code></td><td><span style="color:var(--red); font-weight:700;">superseded (Blocked)</span></td><td>4,180B (370B)</td><td>Revenue <strong>-70B lower</strong> / OP <strong>+30B overstated</strong> (pre-close draft)</td></tr>
+            <tr><td><code>2026_사업부별_매출집계_임시.xlsx</code></td><td><span style="color:var(--red); font-weight:700;">superseded (Blocked)</span></td><td>4,120B (Provisional)</td><td>EV 2,720B + ESS 1,400B temp sum (<strong>-130B stale gap</strong>)</td></tr>
+          </table>
+        `,
+        scorecard: [
+          { label: "Pitfalls Isolated", val: "2 Docs Blocked" },
+          { label: "Caveats Triggered", val: "confirmed_over_provisional" },
+          { label: "Silent Error Risk", val: "0%" }
+        ]
       }
     };
 
@@ -1794,7 +1946,12 @@ ${escapeHtml(supLines || "supersedes edges loaded")}
       [/komatsutech|komatsu/i, "코마츠테크"],
       [/ul9540a|certification/i, "UL9540A 인증"],
       [/footnote|clause|condition|waiver|deferral/i, "각주 단서조항 조건"],
-      [/delivery|nozzle|equipment|stabilization/i, "납기 장비 수율"],
+      [/delivery|equipment|stabilization/i, "납기 장비 수율"],
+      [/coating|nozzle/i, "코팅 노즐"],
+      [/\blta\b|long[- ]term supply|hedg/i, "LTA 장기 공급 헤지"],
+      [/k-energy/i, "K-Energy 국내 ESS"],
+      [/eurogrid/i, "EuroGrid"],
+      [/draft|provisional|superseded|conflict|caveat/i, "초안 임시 잠정 매출액 영업이익"],
       [/q1|first quarter/i, "2026Q1"],
       [/q2|second quarter/i, "2026Q2"]
     ];
@@ -2087,8 +2244,8 @@ ${escapeHtml(supLines || "supersedes edges loaded")}
       return derived;
     }
 
-    const FI_STOPWORDS = new Set(["what", "when", "where", "how", "about", "the", "and", "for", "with", "are", "date", "show", "check", "알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과"]);
-    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|clause|footnote|condition|deadline|waiver|deferral|delivery|certification/i;
+    const FI_STOPWORDS = new Set(["what", "when", "where", "how", "about", "the", "and", "for", "with", "are", "date", "show", "check", "find", "raw", "mentions", "status", "inspect", "audit", "draft", "provisional", "comparing", "against", "final", "알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과", "찾아줘", "원문"]);
+    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|정독|초안|임시|잠정|clause|footnote|condition|deadline|waiver|deferral|certification|inspect/i;
 
     function tokenizeStemsKo(text) {
       if (!text) return [];
@@ -2187,7 +2344,7 @@ ${escapeHtml(supLines || "supersedes edges loaded")}
         const res = scanDocList(verifiedDocs, "grounded_read", groundedTerms);
         if (res.hits.length > 0) return res;
       }
-      const fallbackTerms = Array.from(new Set([...(missingToks.length ? missingToks : qStems), ...(preDerivedTerms || [])]));
+      const fallbackTerms = Array.from(new Set([...missingToks, ...qStems, ...(preDerivedTerms || [])]));
       return scanDocList(allDocs.filter(d => !supDocs.has(d)), "fallback_grep", fallbackTerms);
     }
 
