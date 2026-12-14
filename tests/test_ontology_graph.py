@@ -122,14 +122,22 @@ def test_keyword_expansion_and_network_traversal_on_neovolt(tmp_path: Path) -> N
     assert "매출액" in active_keys
     assert "영업이익" in active_keys
 
-    # Confirmed 4,250 must be active; provisional 4,120 must be superseded
+    # Confirmed 4,250 must be active; provisional 4,120 & draft 4,180 must both be superseded (3-way conflict)
     active_rev_vals = [f["numeric_value"] for f in result["active_a_facts"] if f["key"] == "매출액"]
     sup_rev_vals = [f["numeric_value"] for f in result["superseded_a_facts"] if f["key"] == "매출액"]
     assert 4250.0 in active_rev_vals
     assert 4120.0 in sup_rev_vals
+    assert 4180.0 in sup_rev_vals
 
     # Large tables and B chunks must be reachable via the ontology network
     assert len(result["a_tables"]) >= 1
     assert len(result["b_chunks"]) >= 1
     assert len(result["network_trace"]["nodes"]) > 0
     assert len(result["network_trace"]["edges"]) > 0
+
+    # Specific plant/metric queries must also yield non-empty derived_keywords
+    for specific_q in ("청주공장 수율 현황", "영업이익 변화", "ApexAuto 수주 리스크"):
+        sp_res = expand_keywords_and_traverse(
+            specific_q, store, index_db=index_db, playbook_config=playbook_cfg, max_hops=2
+        )
+        assert len(sp_res["derived_keywords"]) > 0, f"Empty derived_keywords for: {specific_q}"

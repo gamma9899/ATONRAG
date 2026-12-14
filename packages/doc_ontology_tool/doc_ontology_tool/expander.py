@@ -70,11 +70,16 @@ def expand_keywords_and_traverse(
             if len(derived_keywords) < max_expansions:
                 derived_keywords.append(clean)
 
-    # 1. Playbook concept expansions (breadth from query keywords)
+    # 1. Playbook concept expansions (direct + fuzzy token match from query keywords)
     expansions_map = (playbook_config or {}).get("concept_expansions") or {}
     for qk in query_keywords:
         for child in expansions_map.get(qk, []) or []:
             _add_derived(str(child))
+        qk_tok = set(_tokenize(qk))
+        for k_parent, children in expansions_map.items():
+            if qk_tok & set(_tokenize(str(k_parent))):
+                for child in children or []:
+                    _add_derived(str(child))
 
     # 2. Graph-based expansion along `derived_from` and `caused_by` edges
     concept_nodes = store.list_nodes(kind="concept")
@@ -84,9 +89,22 @@ def expand_keywords_and_traverse(
         cid = label_to_cid.get(qk)
         if not cid:
             continue
-        for edge, nbr in store.neighbors(cid, relations=["derived_from", "caused_by"]):
+        for _edge, nbr in store.neighbors(cid, relations=["derived_from", "caused_by"]):
             if nbr["kind"] == "concept":
                 _add_derived(nbr["label"])
+
+    # 2b. Fallback sibling/contextual concept expansion when derived_keywords is still sparse
+    if len(derived_keywords) < 3:
+        for qk in list(query_keywords):
+            for cn in concept_nodes:
+                if qk.lower() in cn["label"].lower() or cn["label"].lower() in qk.lower():
+                    for _e1, mid in store.neighbors(cn["node_id"]):
+                        if mid["kind"] == "concept":
+                            _add_derived(mid["label"])
+                        else:
+                            for _e2, c2 in store.neighbors(mid["node_id"]):
+                                if c2["kind"] == "concept":
+                                    _add_derived(c2["label"])
 
     # 3. Optional LLM keyword expansion when live LLM is enabled
     if llm_client is not None and len(derived_keywords) < max_expansions:

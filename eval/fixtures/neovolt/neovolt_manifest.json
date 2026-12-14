@@ -48,6 +48,30 @@
         "production_rdb",
         "sqlite"
       ]
+    },
+    {
+      "rel_path": "drafts/2026_1Q_경영실적_초안_v1.pptx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_1Q_경영실적_초안_v1.pptx",
+      "tags": [
+        "draft_report",
+        "pptx"
+      ]
+    },
+    {
+      "rel_path": "strategy/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_2Q_경영전략_및_수주전망_회의록.docx",
+      "tags": [
+        "strategy_note",
+        "docx"
+      ]
+    },
+    {
+      "rel_path": "sales/2026_글로벌_수주파이프라인_트래커.xlsx",
+      "local_path": "/Users/aa/sigar/eval/fixtures/neovolt/2026_글로벌_수주파이프라인_트래커.xlsx",
+      "tags": [
+        "order_tracker",
+        "xlsx"
+      ]
     }
   ]
 }

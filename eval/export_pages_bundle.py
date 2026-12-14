@@ -135,37 +135,62 @@ def export_bundle(out_dir: Path | str | None = None) -> dict[str, Path]:
         raw_sources = {
             "pptx": {
                 "filename": files["pptx"].name,
-                "kind": "보고서 (PPTX)",
-                "note": "최신 확정 매출(4,250억) & 영업이익(340억) 표와 요약 코멘트가 함께 담긴 보고서",
+                "kind": "확정 보고서 (PPTX v3)",
+                "note": "최신 확정 매출(4,250억) & 영업이익(340억) & 당기순이익(255억) 표와 요약 코멘트가 혼재",
                 "blocks": normalize_file(files["pptx"], cache_dir=tmp_path / "cache"),
+            },
+            "pptx_draft": {
+                "filename": files["pptx_draft"].name,
+                "kind": "초안 보고서 (PPTX v1)",
+                "note": "마감 전 초안 수치(매출 4,180억, 영업익 370억) — v3 확정본의 supersedes 엣지로 자동 배제됨",
+                "blocks": normalize_file(files["pptx_draft"], cache_dir=tmp_path / "cache"),
             },
             "xlsx": {
                 "filename": files["xlsx"].name,
-                "kind": "스프레드시트 (XLSX)",
-                "note": "영업이익이 누락되고 매출액이 잠정치(4,120억)로 남아 있는 미갱신 임시 엑셀",
+                "kind": "임시 스프레드시트 (XLSX)",
+                "note": "영업이익이 누락되고 매출액이 잠정치(4,120억)로 남아 있는 미갱신 임시 엑셀 (3-Way 충돌 대상)",
                 "blocks": normalize_file(files["xlsx"], cache_dir=tmp_path / "cache"),
             },
             "docx_pdf": {
                 "filename": f"{files['docx'].name} / {files['pdf'].name}",
-                "kind": "분석 노트 (DOCX / PDF)",
+                "kind": "원가 분석 노트 (DOCX / PDF)",
                 "note": "리튬 단가 +18.0% 표와 울산2공장 초기 가동 수율 저하(84.5%) 원인이 담긴 이슈 문서",
                 "blocks": normalize_file(files["docx"], cache_dir=tmp_path / "cache"),
+            },
+            "docx_strategy": {
+                "filename": files["docx_strategy"].name,
+                "kind": "2분기 전략 회의록 (DOCX)",
+                "note": (
+                    "2Q 매출 가이던스(4,600억), 목표 영업이익률(10.5%), "
+                    "울산2공장 목표수율(91.0%), CAPEX(3,800억), ApexAuto 리스크"
+                ),
+                "blocks": normalize_file(files["docx_strategy"], cache_dir=tmp_path / "cache"),
+            },
+            "xlsx_orders": {
+                "filename": files["xlsx_orders"].name,
+                "kind": "수주 파이프라인 트래커 (XLSX)",
+                "note": (
+                    "영업팀 독자 양식: 북미 ApexAuto(12,000억 협의지연), "
+                    "유럽 EuroGrid(4,500억 확정), K-Energy(2,800억)"
+                ),
+                "blocks": normalize_file(files["xlsx_orders"], cache_dir=tmp_path / "cache"),
             },
             "csv_sqlite": {
                 "filename": f"{files['csv'].name} / {files['sqlite'].name}",
                 "kind": "대용량 테이블 / RDB (120행)",
-                "note": "50행 초과로 인해 table_meta + TabularQueryTool 대상으로 등록된 월별 생산실적 데이터",
+                "note": "50행 초과로 인해 table_meta + TabularQueryTool 대상으로 등록된 3개 공장 월별 생산실적 데이터",
                 "row_count": len(tabular_rows),
                 "columns": ["month", "plant", "line_id", "output_mwh", "yield_pct", "defect_rate_pct"],
             },
             "golden_set": {
                 "filename": files["golden_set"].name,
                 "kind": "불완전 골든셋 (JSON)",
-                "note": "질문만 있거나 경로가 누락된 현업 환경을 재현한 보조 힌트 데이터",
+                "note": "4건 중 2건은 질문만 있고 경로/모범답안이 누락된 현업 불완전 골든셋 시나리오",
                 "entries": golden_set,
             },
         }
 
+        superseded_edges = [e for e in ontology_graph.get("edges", []) if e.get("relation") == "supersedes"]
         bundle = {
             "agent_id": "neovolt",
             "entity": playbook_cfg.get("entity", "네오볼트"),
@@ -182,6 +207,17 @@ def export_bundle(out_dir: Path | str | None = None) -> dict[str, Path]:
             "tabular_rows": tabular_rows,
             "golden_set": golden_set,
             "raw_sources": raw_sources,
+            "batch_summary": {
+                "raw_files_count": 9,
+                "a_facts_count": len(a_facts),
+                "a_tables_count": len(a_tables),
+                "b_chunks_count": len(b_chunks),
+                "nodes_count": len(ontology_graph.get("nodes", [])),
+                "edges_count": len(ontology_graph.get("edges", [])),
+                "supersedes_count": len(superseded_edges),
+                "tabular_rows_count": len(tabular_rows),
+                "tools_registered": len(TOOL_REGISTRY_CATALOG),
+            },
         }
 
     json_path = dest_dir / "neovolt_runtime_bundle.json"

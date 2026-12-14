@@ -109,12 +109,12 @@ def infer_status_and_period(
     combined = " ".join(combined_parts).lower()
 
     status: StatusType = "unknown"
-    if any(tok in combined for tok in ("잠정", "임시", "provisional", "draft", "예상", "preview")):
+    if any(tok in combined for tok in ("잠정", "임시", "초안", "provisional", "draft", "예상", "preview")):
         status = "provisional"
     if any(tok in combined for tok in ("확정", "최종", "confirmed", "authoritative", "audited")):
-        # Explicit confirmed in row/title overrides generic filename tokens unless row itself says 잠정
+        # Explicit confirmed in row/title overrides generic filename tokens unless row itself says 잠정/초안
         row_str = " ".join(str(v) for v in (row or {}).values()).lower()
-        if not any(tok in row_str for tok in ("잠정", "임시", "draft", "provisional")):
+        if not any(tok in row_str for tok in ("잠정", "임시", "초안", "draft", "provisional")):
             status = "confirmed"
 
     period = _normalize_period(" ".join(combined_parts))

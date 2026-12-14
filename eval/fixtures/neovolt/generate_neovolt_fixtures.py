@@ -414,6 +414,62 @@ def generate_neovolt_fixtures(out_dir: Path | str = "eval/fixtures/neovolt") -> 
     finally:
         conn.close()
 
+    # 6b. Outdated v1 draft PPTX (creates 3-way conflict vs v3 final & temporary xlsx)
+    pptx_draft_path = dest / "2026_1Q_경영실적_초안_v1.pptx"
+    _write_pptx(
+        pptx_draft_path,
+        slides=[
+            {
+                "paragraphs": ["네오볼트 2026년 1분기 경영실적 초안 v1 (마감전 수치)"],
+                "tables": [
+                    [
+                        ["항목", "2025Q4", "2026Q1", "상태"],
+                        ["매출액", "4,040억원", "4,180억원", "초안"],
+                        ["영업이익", "410억원", "370억원", "초안"],
+                    ]
+                ],
+            }
+        ],
+    )
+
+    # 6c. 2Q Strategy & Order Guidance DOCX
+    docx_strategy_path = dest / "2026_2Q_경영전략_및_수주전망_회의록.docx"
+    _write_docx(
+        docx_strategy_path,
+        paragraphs=[
+            "네오볼트 2026년 2분기 경영전략 및 수주 리스크 점검 회의록.",
+            "북미 완성차 고객사 ApexAuto 향 1.2조원 규모 EV셀 3세대 수주 계약은 현지 인증 일정 지연으로 2분기 후반으로 이연될 리스크가 존재한다.",
+            "울산2공장 신규 라인은 5월 중 안정화를 완료해 2분기 목표 수율 91.0% 정상화를 달성하고, 리튬 장기 공급계약(LTA) 체결을 통해 원가 변동성을 헤지할 계획이다.",
+            "유럽 EuroGrid ESS 프로젝트(4,500억원)는 최종 확정되었으며 연간 설비투자(CAPEX)는 3,800억원 규모로 집행한다.",
+        ],
+        tables=[
+            [
+                ["항목", "2026Q1", "2026Q2", "비고"],
+                ["매출 가이던스", "4,250억원", "4,600억원", "확정"],
+                ["목표 영업이익률", "8.0%", "10.5%", "확정"],
+                ["울산2공장 목표 수율", "84.5%", "91.0%", "확정"],
+                ["연간 CAPEX", "920억원", "3,800억원", "확정"],
+            ]
+        ],
+    )
+
+    # 6d. Global Order Pipeline Tracker XLSX
+    xlsx_orders_path = dest / "2026_글로벌_수주파이프라인_트래커.xlsx"
+    _write_xlsx(
+        xlsx_orders_path,
+        sheets=[
+            (
+                "수주파이프라인",
+                [
+                    ["프로젝트명", "고객사", "예상규모(억원)", "진행상태"],
+                    ["북미 EV셀 3세대", "ApexAuto", "12000", "협의지연"],
+                    ["유럽 ESS 그리드", "EuroGrid", "4500", "확정"],
+                    ["국내 ESS 2차", "K-Energy", "2800", "검토중"],
+                ],
+            )
+        ],
+    )
+
     # 7. Manifest
     manifest_path = dest / "neovolt_manifest.json"
     manifest = {
@@ -449,6 +505,21 @@ def generate_neovolt_fixtures(out_dir: Path | str = "eval/fixtures/neovolt") -> 
                 "local_path": str(sqlite_path.resolve()),
                 "tags": ["production_rdb", "sqlite"],
             },
+            {
+                "rel_path": "drafts/2026_1Q_경영실적_초안_v1.pptx",
+                "local_path": str(pptx_draft_path.resolve()),
+                "tags": ["draft_report", "pptx"],
+            },
+            {
+                "rel_path": "strategy/2026_2Q_경영전략_및_수주전망_회의록.docx",
+                "local_path": str(docx_strategy_path.resolve()),
+                "tags": ["strategy_note", "docx"],
+            },
+            {
+                "rel_path": "sales/2026_글로벌_수주파이프라인_트래커.xlsx",
+                "local_path": str(xlsx_orders_path.resolve()),
+                "tags": ["order_tracker", "xlsx"],
+            },
         ],
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -475,14 +546,22 @@ def generate_neovolt_fixtures(out_dir: Path | str = "eval/fixtures/neovolt") -> 
             # question only, both source_paths and recommended_answer omitted
             "question": "울산2공장 생산 수율 현황 알려줘",
         },
+        {
+            "id": "g4",
+            # question only, both source_paths and recommended_answer omitted
+            "question": "북미 고객사 수주 리스크와 2분기 가이던스",
+        },
     ]
     golden_path.write_text(json.dumps(golden_set, indent=2, ensure_ascii=False), encoding="utf-8")
 
     return {
         "pptx": pptx_path,
+        "pptx_draft": pptx_draft_path,
         "xlsx": xlsx_path,
+        "xlsx_orders": xlsx_orders_path,
         "pdf": pdf_path,
         "docx": docx_path,
+        "docx_strategy": docx_strategy_path,
         "csv": csv_path,
         "sqlite": sqlite_path,
         "manifest": manifest_path,
