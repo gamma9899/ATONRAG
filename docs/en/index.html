@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATON-RAG | Agentic Tool-Orchestrated Ontology Network RAG</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ATON-RAG | Dual-Track Ontology &amp; Hybrid FileInspect Agentic RAG" />
+  <meta property="og:description" content="Format-agnostic Dual-Track (JSON+exp / RAG), OGDA Lightweight Ontology &amp; Data Caveats, 6-Tool Batch Registry, and Constrained FileInspectTool for Enterprise Document Intelligence." />
+  <meta property="og:url" content="https://gamma9899.github.io/ATONRAG/en/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f3f4;
+      --border: #dadce0;
+      --border-subtle: #e8eaed;
+      --text: #202124;
+      --text-secondary: #3c4043;
+      --muted: #5f6368;
+      --blue: #1a73e8;
+      --blue-dark: #174ea6;
+      --blue-bg: #e8f0fe;
+      --purple: #5e35b1;
+      --purple-bg: #f3e8fd;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --rose: #c5221f;
+      --rose-bg: #fce8e6;
+      --radius: 8px;
+      --shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.06);
+      --shadow-sm: 0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.06);
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono); font-size: 0.84em;
+      background: var(--bg-elevated); color: var(--blue-dark);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px; border-radius: 4px;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--sans); }
+    .brand-pill {
+      background: var(--text);
+      color: #ffffff; font-family: var(--mono); font-weight: 600; font-size: 0.78rem;
+      padding: 4px 10px; border-radius: 4px; letter-spacing: 0.04em;
+    }
+    .brand-name { font-weight: 600; font-size: 0.96rem; color: var(--text); letter-spacing: -0.01em; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.87rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px; font-family: var(--mono); font-size: 0.74rem;
+    }
+    .lang-item { padding: 2px 8px; border-radius: 4px; color: var(--muted); font-weight: 600; }
+    a.lang-item:hover { color: var(--blue-dark); background: rgba(255, 255, 255, 0.7); text-decoration: none; }
+    .lang-item.active { background: var(--bg-card); color: var(--blue-dark); box-shadow: var(--shadow-xs); }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-block; font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      color: var(--blue-dark); background: var(--blue-bg); border: 1px solid #d2e3fc;
+      padding: 4px 11px; border-radius: 4px; margin-bottom: 14px; letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(2.05rem, 3.6vw, 2.9rem);
+      font-weight: 600; line-height: 1.18; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 14px;
+    }
+    .hero p { max-width: 920px; color: var(--text-secondary); font-size: 1.01rem; margin-bottom: 20px; }
+
+    .metrics-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .metric-pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 6px; font-size: 0.81rem; font-weight: 600; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-xs);
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot-blue { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+    .dot-purple { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+    .dot-amber { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 0.86rem;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: #1557b0; text-decoration: none; }
+    .btn-emerald { background: var(--green); color: #ffffff; }
+    .btn-emerald:hover { background: #0d5a26; text-decoration: none; }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border-color: var(--border); box-shadow: var(--shadow-xs); }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--blue); color: var(--blue-dark); text-decoration: none; }
+    .btn-sm { padding: 5px 11px; font-size: 0.78rem; border-radius: 5px; }
+
+    section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .sec-title {
+      font-family: var(--serif); font-size: 1.65rem; font-weight: 600;
+      letter-spacing: -0.015em; color: var(--text); margin-bottom: 8px;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
+    /* Background Cards */
+    .bg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .bg-grid { grid-template-columns: 1fr; } }
+    .bg-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-xs);
+    }
+    .bg-card.card-rose { border-top: 3px solid var(--rose); }
+    .bg-card.card-amber { border-top: 3px solid var(--amber); }
+    .bg-card.card-blue { border-top: 3px solid var(--blue); }
+    .bg-card h3 { font-size: 1.02rem; color: var(--text); }
+    .bg-card ul { padding-left: 18px; color: var(--text-secondary); font-size: 0.85rem; }
+    .bg-card li { margin-bottom: 6px; }
+
+    /* Main Workspace Tabs */
+    .main-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+      background: var(--bg-elevated); padding: 6px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .main-tab-btn {
+      flex: 1; min-width: 260px; padding: 12px 18px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s;
+    }
+    .main-tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.55); }
+    .main-tab-btn.active {
+      background: var(--bg-card); border-color: #aecbfa; color: var(--blue-dark);
+      box-shadow: var(--shadow-sm); font-weight: 700;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Notice Banner */
+    .demo-notice {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .demo-notice strong { color: var(--blue-dark); }
+
+    /* Controls & Chips */
+    .sim-controls {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow-xs);
+    }
+    .chips-header { font-size: 0.81rem; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .scenario-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip-btn {
+      background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.81rem; font-weight: 500; cursor: pointer;
+      transition: all 0.15s; text-align: left;
+    }
+    .chip-btn:hover, .chip-btn.selected {
+      background: var(--blue-bg); border-color: var(--blue); color: var(--blue-dark); font-weight: 600;
+    }
+    .query-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .query-bar input {
+      flex: 1; min-width: 240px; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 14px; font-size: 0.91rem; outline: none;
+    }
+    .query-bar input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.16); }
+    .pending-hint { font-size: 0.79rem; color: var(--amber); font-weight: 500; margin-top: 6px; min-height: 18px; }
+
+    .sim-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs);
+    }
+    .panel-title {
+      font-size: 0.93rem; font-weight: 700; color: var(--text);
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Keyword badges */
+    .kw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+    .kw-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+    .kw-core { background: var(--blue-bg); color: var(--blue-dark); border: 1px solid #aecbfa; }
+    .kw-derived { background: var(--purple-bg); color: var(--purple); border: 1px solid #d7aefb; }
+
+    /* SVG Ontology */
+    .svg-wrap {
+      background-color: #fafbfc;
+      background-image: radial-gradient(#dadce0 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 8px; overflow-x: auto;
+    }
+    svg.ont-svg { width: 100%; height: 320px; display: block; min-width: 560px; }
+    .svg-node { cursor: pointer; }
+    .svg-node:hover rect, .svg-node:hover ellipse { stroke-width: 2.8; }
+
+    .node-inspector {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 11px; font-family: var(--mono); font-size: 0.75rem; color: var(--text);
+      white-space: pre-wrap; word-break: break-word; max-height: 155px; overflow-y: auto;
+    }
+
+    /* Tool Registry */
+    .tool-registry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+    .treg-card {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 8px 10px; font-size: 0.75rem; opacity: 0.72; transition: all 0.2s;
+    }
+    .treg-card.used { opacity: 1; border-color: var(--blue); background: var(--blue-bg); }
+    .treg-name { font-family: var(--mono); font-weight: 700; color: var(--amber); font-size: 0.74rem; }
+    .treg-card.used .treg-name { color: var(--blue-dark); }
+    .treg-role { color: var(--muted); font-size: 0.71rem; margin-top: 2px; line-height: 1.35; }
+
+    /* Multi-hop timeline */
+    .hop-card {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-left: 3px solid var(--blue);
+      border-radius: 6px; padding: 10px 12px; font-size: 0.83rem; color: var(--text);
+    }
+    .hop-card.hop-2 { border-left-color: var(--green); }
+    .hop-card.hop-cc { border-left-color: var(--purple); }
+    .tool-tag {
+      display: inline-block; background: var(--bg-card); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 0.72rem;
+      color: var(--blue-dark); margin-right: 4px; font-weight: 600;
+    }
+
+    /* Executive Report Block */
+    .exec-report-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .exec-report-header {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .exec-report-body h4 { color: var(--blue-dark); margin: 18px 0 8px; font-size: 0.98rem; font-weight: 700; }
+    .exec-report-body table, .raw-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.83rem; }
+    .exec-report-body th, .exec-report-body td, .raw-table th, .raw-table td {
+      border-bottom: 1px solid var(--border-subtle); border-left: none; border-right: none;
+      padding: 8px 11px; text-align: left; color: var(--text);
+    }
+    .exec-report-body th, .raw-table th {
+      background: var(--bg-subtle); color: var(--text); font-weight: 700;
+      border-top: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text);
+    }
+    .raw-table tbody tr:hover { background: var(--bg-subtle); }
+    .exec-summary-callout {
+      background: var(--green-bg); border: 1px solid #ceead6; border-left: 4px solid var(--green);
+      color: #0d3b1e; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.9rem;
+    }
+    .report-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    @media (max-width: 860px) { .report-two-col { grid-template-columns: 1fr; } }
+    .report-subcard {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 14px; font-size: 0.86rem; color: var(--text-secondary);
+    }
+
+    .superseded-banner {
+      background: var(--rose-bg); border: 1px solid #fad2cf;
+      color: #a50e0e; font-size: 0.8rem; padding: 9px 12px; border-radius: 6px;
+    }
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .score-cell {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 8px 10px; text-align: center; font-size: 0.78rem;
+    }
+    .score-val { display: block; font-size: 1.0rem; font-weight: 700; color: var(--green); }
+
+    /* Tabs & Explorers */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tab-btn {
+      background: var(--bg-subtle); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 6px; font-size: 0.81rem; font-weight: 600; cursor: pointer;
+    }
+    .sub-tab-btn:hover { color: var(--text); border-color: #bdc1c6; }
+    .sub-tab-btn.active { background: var(--blue-bg); color: var(--blue-dark); border-color: var(--blue); }
+    .viewer-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 22px; box-shadow: var(--shadow-xs);
+    }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); font-size: 0.84rem;
+    }
+    .scroll-box { max-height: 340px; overflow-y: auto; }
+    .raw-pre {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 12px; font-family: var(--mono); font-size: 0.78rem; color: var(--text);
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .select-dark, .filter-input {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 6px; font-size: 0.81rem; outline: none;
+    }
+    .select-dark:focus, .filter-input:focus { border-color: var(--blue); }
+    .clickable-row { cursor: pointer; }
+    .clickable-row:hover { background: var(--blue-bg); }
+
+    /* Streaming & Stage Pills */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .stage-pill {
+      font-family: var(--mono); font-size: 0.73rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--muted);
+    }
+    .stage-pill.running { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); font-weight: 600; }
+    .stage-pill.done { border-color: var(--green); color: var(--green); background: var(--green-bg); font-weight: 600; }
+    .sse-console {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px; font-family: var(--mono); font-size: 0.76rem; line-height: 1.55; color: var(--text);
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sse-line {
+      padding: 6px 9px; border-radius: 5px; background: var(--bg-card);
+      border: 1px solid var(--border-subtle); border-left: 3px solid var(--border);
+    }
+    .sse-line.ev-kw { border-left-color: var(--purple); }
+    .sse-line.ev-ont { border-left-color: var(--blue); }
+    .sse-line.ev-hop { border-left-color: var(--amber); }
+    .sse-line.ev-cc { border-left-color: var(--green); }
+    .sse-tag { font-weight: 700; margin-right: 6px; color: var(--text); }
+
+    /* Batch Stage Skeleton Canvas */
+    .batch-stage-canvas {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .bstage-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: var(--radius); padding: 14px 16px; animation: fadeCard 0.25s ease-out; box-shadow: var(--shadow-xs);
+    }
+    .bstage-card.st-ab { border-left-color: var(--green); }
+    .bstage-card.st-ont { border-left-color: var(--purple); }
+    .bstage-card.st-treg { border-left-color: var(--amber); }
+    .bstage-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: var(--text);
+    }
+    .bstage-badge {
+      font-family: var(--mono); font-size: 0.71rem; padding: 2px 9px; border-radius: 4px;
+      background: var(--blue-bg); border: 1px solid #d2e3fc; color: var(--blue-dark); font-weight: 600;
+    }
+    .bstage-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 820px) { .bstage-two-col { grid-template-columns: 1fr; } }
+    .bstage-code {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 10px 12px; font-family: var(--mono); font-size: 0.75rem; color: var(--text);
+      white-space: pre-wrap; word-break: break-word; line-height: 1.5;
+    }
+    .exec-report-block.exec-flash {
+      box-shadow: 0 0 0 2px rgba(19, 115, 51, 0.35), 0 6px 20px rgba(19, 115, 51, 0.10);
+      border-color: var(--green);
+      transition: all 0.25s ease;
+    }
+    @keyframes fadeCard {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Architecture cards */
+    .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .arch-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow-xs);
+    }
+    .arch-step { font-family: var(--mono); font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .arch-card h3 { font-size: 1.02rem; margin-bottom: 10px; color: var(--text); }
+    .arch-card ul { padding-left: 18px; color: var(--text-secondary); font-size: 0.83rem; }
+    .arch-card li { margin-bottom: 5px; }
+
+    footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.84rem; background: var(--bg-subtle); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-pill">ATON-RAG</span>
+        <span class="brand-name">Agentic Tool-Orchestrated Ontology Network</span>
+      </div>
+      <div class="nav-links">
+        <a href="#background">Rationale</a>
+        <a href="#workspace">Interactive Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/gamma9899/ATONRAG" target="_blank">GitHub</a>
+        <span class="lang-switch" aria-label="Language switcher">
+          <a class="lang-item" href="../">KO</a>
+          <span class="lang-item active">EN</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <span class="hero-tag">Clean-Room Portfolio · Enriched Synthetic NeoVolt Corpus (9 Fragmented Files)</span>
+      <h1>ATON-RAG: Dual-Track Ontology &amp; Hybrid Agentic RAG</h1>
+      <p>
+        Built for fragmented enterprise environments where ground-truth figures live inside slide decks while outdated Excel drafts linger on shared drives:
+        ATON-RAG combines <strong>format-agnostic Dual-Track extraction (JSON+<code>exp</code> / RAG)</strong>, an <strong>OGDA-inspired lightweight ontology with <code>Data Caveats</code></strong>,
+        and a <strong>6-tool Batch Registry</strong> featuring constrained raw file inspection (<code>FileInspectTool</code>) to prevent both calculation hallucinations and chunking loss.
+      </p>
+      <div class="metrics-bar" id="hero-metrics">
+        <div class="metric-pill"><span class="dot-green"></span>122+ Pytest Passed</div>
+        <div class="metric-pill"><span class="dot-blue"></span>Zero-Core-Pollution · OGDA Hybrid</div>
+        <div class="metric-pill"><span class="dot-purple"></span>77 Nodes · 457 Edges · 12 Supersedes</div>
+        <div class="metric-pill"><span class="dot-amber"></span>6 Batch Tools · 120-Row DB · FileInspectTool</div>
+      </div>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="hero-btn-runtime">⚡ Live Query &amp; Report Demo</button>
+        <button type="button" class="btn btn-emerald" id="hero-btn-batch">🏭 Batch Ingestion Pipeline Demo</button>
+        <button type="button" class="btn btn-secondary" id="hero-btn-ontology">🕸️ Explore 77 Nodes · 457 Edges</button>
+        <button type="button" class="btn btn-secondary" id="hero-btn-tabular">🗄️ Inspect 120-Row Production DB</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Background & Rationale -->
+    <section id="background">
+      <h2 class="sec-title">1. Background &amp; Design Rationale — Why ATON-RAG?</h2>
+      <p class="sec-sub">Reproducing and solving real-world enterprise data fragmentation (low DX maturity, tribal knowledge, incomplete golden sets) using synthetic Clean-Room <strong>NeoVolt</strong> data.</p>
+
+      <div class="bg-grid">
+        <div class="bg-card card-rose">
+          <h3>① Enterprise Data Reality (Low DX)</h3>
+          <ul>
+            <li>Departments maintain ad-hoc folder layouts, column schemas, and terminology reliant on tribal knowledge</li>
+            <li>Confirmed KPI tables reside inside narrative <code>pptx</code>, <code>docx</code>, and <code>pdf</code> reports rather than SQL warehouses</li>
+            <li><code>v1 drafts</code>, <code>provisional Excel</code> sheets, and <code>v3 finals</code> coexist, causing silent version conflicts</li>
+          </ul>
+        </div>
+        <div class="bg-card card-amber">
+          <h3>② Limits of Naive RAG &amp; Pure Filesystem Agents</h3>
+          <ul>
+            <li>Evaluation <strong>Golden Sets</strong> frequently contain only questions without source paths or answers, while vector chunking drops <strong>footnotes and contract clauses</strong></li>
+            <li>Giving an LLM unconstrained filesystem tools (<code>grep/read</code>) over noisy files inflates latency, tokens, and draft misquotation risk</li>
+            <li>Single-shot retrieval fails on <strong>multi-hop causal queries</strong> across financial, cost, plant, and strategy documents</li>
+          </ul>
+        </div>
+        <div class="bg-card card-blue">
+          <h3>③ ATON-RAG v2.1 Two-Tier Hybrid Solution</h3>
+          <ul>
+            <li><strong>Batch (OGDA)</strong>: Split structured (<code>JSON+exp</code>) vs prose (RAG), build <code>normalized_docs/</code> mirrors, tag <code>Data Caveats</code>, and register <strong>6 Tools</strong></li>
+            <li><strong>Fast Path</strong>: Expand derivative keywords → Ontology BFS → <code>supersedes</code> filter → 120-row <code>TabularQueryTool</code> &amp; deterministic <code>derive.OPS</code></li>
+            <li><strong>Deep Path</strong>: Escalate footnotes or unmodeled long-tail entities to <code>FileInspectTool</code> (<code>grounded_read</code> / <code>fallback_grep</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Main 2-Tab Interactive Workspace -->
+    <section id="workspace">
+      <div class="main-tabs">
+        <button type="button" class="main-tab-btn" id="tab-btn-batch" data-main-tab="batch-pane">
+          🏭 1. Batch Ingestion Demo (A/B · 457 Edges · 17 Caveats · 120 Rows)
+        </button>
+        <button type="button" class="main-tab-btn active" id="tab-btn-runtime" data-main-tab="runtime-pane">
+          ⚡ 2. Runtime Query Demo (4 Deep Reports · OGDA Hybrid Live Sandbox)
+        </button>
+      </div>
+
+      <!-- MAIN TAB A: BATCH INGESTION DEMO -->
+      <div id="batch-pane" class="tab-pane">
+        <div class="demo-notice">
+          <div>
+            <strong>🏭 Batch Ingestion Demo:</strong> Watch how <strong>9 fragmented source files</strong> are normalized into <code>normalized_docs/</code> mirrors → <strong>Track A (JSON+<code>exp</code>) &amp; Track B (RAG)</strong> → <strong>Lightweight Ontology (77 nodes · 457 edges · 12 <code>supersedes</code> · 17 <code>Data Caveats</code>)</strong> → <strong>6 Batch Tools</strong>.
+          </div>
+          <button type="button" class="btn btn-emerald" id="run-batch-btn">▶ Run Step-by-Step Batch Pipeline</button>
+        </div>
+
+        <div class="stage-pills" id="batch-stages">
+          <span class="stage-pill" data-bst="raw">0. Raw Pool (9 Files)</span>
+          <span class="stage-pill" data-bst="route">1. Extract &amp; Mirror</span>
+          <span class="stage-pill" data-bst="track_ab">2A/2B. JSON+exp &amp; RAG</span>
+          <span class="stage-pill" data-bst="ontology">3. Ontology · supersedes · Caveats</span>
+          <span class="stage-pill" data-bst="treg">4. Tool Registry (6 Tools)</span>
+        </div>
+
+        <div class="sim-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <span>⚙️ Batch Ingestion Stream Log (<code>eval/batch_ingest.py --mode v2</code>)</span>
+              <span id="batch-status-badge" style="font-size:0.75rem; color:var(--amber);">Ready</span>
+            </div>
+            <div id="batch-console" class="sse-console" style="height:260px;">
+              <div class="sse-line">Click <strong>▶ Run Step-by-Step Batch Pipeline</strong> above to stream each transformation stage and inspect structural skeletons.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>🧰 Auto-Registered Batch Tool Registry (6 Tools · incl. FileInspectTool)</span>
+              <span style="font-size:0.75rem; color:var(--green);">Auto-Registered</span>
+            </div>
+            <div id="batch-treg-cards" class="tool-registry-grid"></div>
+            <div id="batch-summary-cells" class="score-grid"></div>
+          </div>
+        </div>
+
+        <div class="batch-stage-canvas">
+          <div class="panel-title">
+            <span>🔬 Step-by-Step Transformation Skeleton Viewer (Raw 9 Files · normalized_docs/ → A/B → Ontology · Caveats · Tools)</span>
+            <span id="batch-canvas-badge" style="font-size:0.75rem; color:var(--muted);">Waiting for execution</span>
+          </div>
+          <div id="batch-stage-cards" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:0.86rem; color:var(--muted); padding:8px 4px;">
+              Click <strong>▶ Run Step-by-Step Batch Pipeline</strong> to inspect live structural skeletons: Track A <code>JSON+exp</code>, Track B <code>linked_a_nodes</code>, 3-way <code>supersedes</code> edges, OGDA <code>Data Caveats</code>, and Tool bindings.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--serif); font-size:1.25rem; margin: 22px 0 8px;">📂 1-1. Raw Source Corpus (9 Files) + Incomplete Golden Set Inspector</h3>
+        <p class="sec-sub" style="margin-bottom:12px;">Inspect the actual fragmented NeoVolt files mixing finalized <code>v3</code> decks, obsolete <code>v1</code> drafts, provisional spreadsheets, footnotes, and 120-row production CSV/SQLite tables.</p>
+        <div class="sub-tabs" id="raw-tabs">
+          <button type="button" class="sub-tab-btn active" data-tab="pptx">📄 Q1_Report_Final_v3.pptx</button>
+          <button type="button" class="sub-tab-btn" data-tab="pptx_draft">📝 Q1_Report_Draft_v1.pptx</button>
+          <button type="button" class="sub-tab-btn" data-tab="xlsx">📊 Revenue_Temp.xlsx</button>
+          <button type="button" class="sub-tab-btn" data-tab="docx_pdf">🧾 Battery_Cost_Notes.docx/pdf</button>
+          <button type="button" class="sub-tab-btn" data-tab="docx_strategy">🧭 Q2_Strategy_Minutes.docx</button>
+          <button type="button" class="sub-tab-btn" data-tab="xlsx_orders">🌐 Global_Order_Tracker.xlsx</button>
+          <button type="button" class="sub-tab-btn" data-tab="csv_sqlite">🗄️ Production_Lines.csv (120 Rows)</button>
+          <button type="button" class="sub-tab-btn" data-tab="golden_set">🧩 Incomplete_Golden_Set.json</button>
+        </div>
+        <div class="viewer-box" id="raw-viewer-box"></div>
+
+        <h3 id="artifact-explorer-anchor" style="font-family:var(--serif); font-size:1.25rem; margin: 24px 0 8px;">🔎 1-2. Built Artifact Explorer (Ontology Nodes · Edges · Data Caveats · <code>exp</code> · 120-Row DB)</h3>
+        <p class="sec-sub" id="artifact-explorer-sub" style="margin-bottom:12px;">Filter and inspect the actual 77 ontology nodes, 457 edges, 17 OGDA <code>Data Caveats</code>, Track-A <code>exp</code> records, and all 120 production rows.</p>
+        <div class="sub-tabs" id="artifact-tabs">
+          <button type="button" class="sub-tab-btn active" data-atab="nodes">🕸️ Ontology Nodes (<span id="cnt-nodes">77</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="edges">🔗 Edges &amp; supersedes (<span id="cnt-edges">457</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="afacts">📄 Track-A JSON + exp (<span id="cnt-afacts">31</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="caveats">⚠️ Data Caveats (<span id="cnt-caveats">17</span>)</button>
+          <button type="button" class="sub-tab-btn" data-atab="tabular">🗄️ Full 120-Row Production DB</button>
+        </div>
+        <div class="viewer-box" id="artifact-viewer-box"></div>
+      </div>
+
+      <!-- MAIN TAB B: RUNTIME QUERY DEMO -->
+      <div id="runtime-pane" class="tab-pane active">
+        <div class="demo-notice">
+          <div>
+            <strong>ℹ️ Technical Demo Guide:</strong>
+            Section <strong>2-1 Flagship Multi-Hop Scenarios</strong> showcases full multi-section executive reports synthesized from verified ontology + tool evidence.
+            To test the <strong>zero-LLM core engine live</strong> on arbitrary questions (including custom English queries), use Section <strong>2-2 Live Streaming Core Sandbox</strong> below.
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="jump-to-explorer-btn">🕸️ Inspect 77 Nodes · 457 Edges · 17 Caveats →</button>
+        </div>
+
+        <h3 style="font-family:var(--serif); font-size:1.28rem; margin-bottom:10px;">⚡ 2-1. Flagship Multi-Hop Scenarios (with Executive Synthesis)</h3>
+        <div class="sim-controls">
+          <div class="chips-header">
+            <span>① Clicking an example chip fills the query box without auto-running. Click <strong>▶ Run Scenario</strong> to trace execution.</span>
+          </div>
+          <div class="scenario-chips" id="demo-chips">
+            <button type="button" class="chip-btn selected" data-sc="exec_multihop">🔥 3-Hop Enterprise Synthesis: Q1 Financials, Lithium Cost/Yield &amp; Q2 North America Order Risk</button>
+            <button type="button" class="chip-btn" data-sc="conflict_3way">🛡️ 3-Way Version Conflict Audit: v3 Final vs v1 Draft vs Provisional Excel</button>
+            <button type="button" class="chip-btn" data-sc="plant_strategy">🗄️ All-Plant Yield Benchmark (120 Rows) + Ulsan 2 Recovery &amp; CAPEX</button>
+            <button type="button" class="chip-btn" data-sc="hybrid_inspect">🔍 Hybrid Deep Read &amp; Long-Tail Grep: ApexAuto UL9540A Clause + KomatsuTech Delivery</button>
+          </div>
+          <form id="sim-form" class="query-bar">
+            <input id="sim-input" type="text" value="Analyze NeoVolt's 2026 Q1 confirmed financial performance QoQ, cross-check margin decline against lithium cost and plant yield data, and provide 2Q guidance with North America order risk mitigation." />
+            <button type="submit" class="btn btn-primary">▶ Run Scenario</button>
+          </form>
+          <div id="sim-pending-hint" class="pending-hint"></div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <span>🕸️ Derivative Expansion &amp; Ontology Traversal Network</span>
+              <span style="font-size:0.75rem; color:var(--muted);">Click any node to inspect exp JSON</span>
+            </div>
+            <div id="kw-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div class="svg-wrap">
+              <svg id="ontology-svg" class="ont-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <div id="node-inspector" class="node-inspector">Run a scenario and click any node to inspect its exp metadata and source file.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>🧰 Tool Registry Selection &amp; Dynamic Multi-Hop Trace</span>
+              <span id="sim-status-badge" style="font-size:0.75rem; color:var(--green);">Ready</span>
+            </div>
+            <div>
+              <div style="font-size:0.77rem; color:var(--muted); margin-bottom:6px;">Tools selected from the Batch Tool Registry for this query plan (highlighted):</div>
+              <div id="tool-registry-container" class="tool-registry-grid"></div>
+            </div>
+            <div id="hops-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="superseded-container"></div>
+            <div id="scorecard-container" class="score-grid"></div>
+          </div>
+        </div>
+
+        <div class="exec-report-block" id="exec-report-block">
+          <div class="exec-report-header">
+            <div>
+              <span style="font-size:0.75rem; font-family:var(--mono); color:var(--blue); font-weight:700; letter-spacing:0.04em;">SYNTHESIZED EXECUTIVE BRIEFING (GROUNDED MULTI-SOURCE REPORT)</span>
+              <h3 id="exec-report-title" style="font-family:var(--serif); font-size:1.3rem; margin-top:4px;">Executive Intelligence Briefing (Waiting to Run)</h3>
+            </div>
+            <div id="exec-report-meta" style="font-size:0.8rem; color:var(--muted); text-align:right;"></div>
+          </div>
+          <div id="exec-report-body" class="exec-report-body"></div>
+        </div>
+
+        <!-- Live Free-Query Sandbox -->
+        <div id="live-sandbox" style="padding-top:16px; border-top: 1px dashed var(--border);">
+          <h3 style="font-family:var(--serif); font-size:1.28rem; margin-bottom:8px;">⚡ 2-2. Live Streaming Core Engine Sandbox (Free-Query · No-LLM)</h3>
+          <p class="sec-sub" id="live-sandbox-sub" style="margin-bottom:14px;">
+            Without hardcoded prose or LLMs, this executes <strong>EN→KO semantic bridging → derivative expansion → Ontology BFS (77 nodes / 457 edges / 31 A-facts / 17 Data Caveats) → <code>supersedes</code> filtering → 120-row aggregation → <code>FileInspectTool (OGDA)</code> → <code>derive.OPS</code></strong> live inside your browser.
+          </p>
+
+          <div class="sim-controls">
+            <div class="chips-header">
+              <span>① Select a preset or type any custom English query, then click <strong>⚡ Run Live Core Engine</strong>.</span>
+            </div>
+            <div class="scenario-chips" id="live-quick-chips">
+              <button type="button" class="chip-btn selected" data-lq="Analyze 2026 Q1 financial performance, profitability drivers, lithium cost, plant yields, and Q2 ApexAuto order risk">🔥 Multi-Hop: Financials + Lithium/Yield + Q2 ApexAuto Risk</button>
+              <button type="button" class="chip-btn" data-lq="Compare 2026 Q1 yield and defect rates across Cheongju, Ulsan Plant 1, and Ulsan Plant 2">🏭 Tabular Compare: Cheongju vs Ulsan Plant 1 &amp; 2</button>
+              <button type="button" class="chip-btn" data-lq="Show operating profit and net income QoQ changes alongside Q2 target operating margin">📉 Metrics + Guidance: OP &amp; Net Income QoQ vs Q2 Target</button>
+              <button type="button" class="chip-btn" data-lq="Summarize ApexAuto order risk, annual CAPEX budget, and Q2 revenue guidance">🌐 Strategy + Orders: ApexAuto Risk · CAPEX · Q2 Guidance</button>
+              <button type="button" class="chip-btn" data-lq="What are the KomatsuTech equipment delivery date and ApexAuto UL9540A certification clause?">🔎 Long-Tail + Footnote (FileInspectTool): KomatsuTech · UL9540A</button>
+            </div>
+            <form id="live-form" class="query-bar">
+              <input id="live-input" type="text" value="Analyze 2026 Q1 financial performance, profitability drivers, lithium cost, plant yields, and Q2 ApexAuto order risk" />
+              <button type="submit" class="btn btn-emerald">⚡ Run Live Core Engine</button>
+            </form>
+            <div id="live-pending-hint" class="pending-hint"></div>
+          </div>
+
+          <div class="stage-pills" id="live-stages">
+            <span class="stage-pill" data-st="accepted">accepted</span>
+            <span class="stage-pill" data-st="keyword_expand">keyword_expand</span>
+            <span class="stage-pill" data-st="ontology_network">ontology_network (BFS)</span>
+            <span class="stage-pill" data-st="hop_1">hop_1 (APathFact)</span>
+            <span class="stage-pill" data-st="replan">dynamic_replan (Hop 2)</span>
+            <span class="stage-pill" data-st="file_inspect">file_inspect (OGDA)</span>
+            <span class="stage-pill" data-st="cross_check">cross_check &amp; derive.OPS</span>
+            <span class="stage-pill" data-st="done">done</span>
+          </div>
+
+          <div class="sim-grid">
+            <div class="panel">
+              <div class="panel-title">
+                <span>📡 Live SSE Event Stream Log (<code>/chat/stream</code>)</span>
+                <span id="live-timer" style="font-size:0.75rem; color:var(--amber);">Ready</span>
+              </div>
+              <div id="sse-console" class="sse-console">
+                <div class="sse-line">Enter a query and click <strong>⚡ Run Live Core Engine</strong> to stream live exploration and deterministic evidence generation.</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">
+                <span>🕸️ Live Derivative Expansion &amp; Ontology Subgraph</span>
+                <span style="font-size:0.74rem; color:var(--muted);">Click nodes for exp metadata</span>
+              </div>
+              <div id="live-kw-container" style="display:flex; flex-direction:column; gap:8px;">
+                <span style="font-size:0.82rem; color:var(--muted);">Expanded concepts &amp; derived metrics appear here during execution.</span>
+              </div>
+              <div class="svg-wrap">
+                <svg id="live-ontology-svg" class="ont-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+              <div id="live-node-inspector" class="node-inspector">Click any traversed ontology node to inspect its real exp sentence and source document.</div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:4px;">
+            <div class="panel-title">
+              <span>🧪 Live Core Engine Evidence Pack (Zero-LLM Deterministic Calculations · Tabular · FileInspect Excerpts)</span>
+              <span id="live-score-badge" style="font-size:0.75rem; color:var(--green);">Waiting</span>
+            </div>
+            <div id="live-treg-strip" class="tool-registry-grid"></div>
+            <div id="live-superseded"></div>
+            <div id="live-evidence-body" class="exec-report-body" style="min-height:110px;">
+              <span style="color:var(--muted); font-size:0.88rem;">Run the sandbox to output real <code>derive.OPS</code> tables, 120-row <code>TabularQueryTool</code> aggregations, <code>supersedes</code> audit logs, B-path narrative hits, and <code>FileInspectTool</code> source excerpts.</span>
+            </div>
+            <div id="live-scorecard" class="score-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Architecture & Docs -->
+    <section id="architecture">
+      <h2 class="sec-title">3. System Architecture &amp; Engineering Documentation</h2>
+      <p class="sec-sub">Built under strict Zero-Core-Pollution: deterministic v1 core invariants (T1/T3/T4) alongside the v2.1 OGDA Ontology + Hybrid Agentic Engine.</p>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--blue);">Step 1 · Extraction</div>
+          <h3>Format-Agnostic Parsing &amp; Mirrors</h3>
+          <ul>
+            <li>Unified parser across <code>pptx·docx·pdf·xlsx·csv·sqlite</code></li>
+            <li>Quantitative tables/inline metrics → Track A</li>
+            <li>Root causes, risks &amp; minutes → Track B</li>
+            <li>Read-only <code>normalized_docs/</code> markdown mirrors</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--green);">Step 2 · Dual-Track</div>
+          <h3>Track A (JSON+exp) &amp; Track B (RAG)</h3>
+          <ul>
+            <li><strong>Track A</strong>: Normalized numbers + unique <code>exp</code> line</li>
+            <li>Tables &gt;50 rows routed to <code>APathTableMeta</code></li>
+            <li><strong>Track B</strong>: BM25 + 128-dim hash/API vector index</li>
+            <li>Cross-linked via shared <code>source_doc</code> + <code>linked_a_nodes</code></li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--purple);">Step 3 · OGDA Ontology</div>
+          <h3>Lightweight Graph &amp; Data Caveats</h3>
+          <ul>
+            <li><code>exp</code>-driven concept, causal &amp; doc edges</li>
+            <li>3-Way conflict resolution via <code>supersedes</code></li>
+            <li>OGDA-style <code>Data Caveat</code> pitfall tagging</li>
+            <li>Safely absorbs incomplete Golden Sets</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-step" style="color:var(--amber);">Step 4 · Hybrid Escalation</div>
+          <h3>6-Tool Registry &amp; Constrained Inspect</h3>
+          <ul>
+            <li>Fast Path: <code>APathFact</code> · <code>BPathRag</code> · <code>TabularQueryTool</code></li>
+            <li>Deep Path: <code>FileInspectTool</code> (<code>grounded_read</code> / <code>fallback_grep</code>)</li>
+            <li>Excludes pitfall drafts, confined to <code>normalized_docs/</code></li>
+            <li>Zero-LLM math via Python <code>derive.OPS</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="../siga_rag_v2_upgrade_plan.md" class="btn btn-secondary">🛠️ Upgrade Plan v2 → v2.1 (KO .md)</a>
+        <a href="../siga_rag_architecture_spec.md" class="btn btn-secondary">📘 Architecture &amp; Pipeline Spec (KO .md)</a>
+        <a href="https://github.com/gamma9899/ATONRAG" target="_blank" class="btn btn-secondary">💻 GitHub Repository</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      ATON-RAG — Clean-room re-architecture portfolio using 100% synthetic NeoVolt &amp; DemoCorp fixtures ·
+      <a href="https://github.com/gamma9899/ATONRAG" target="_blank">github.com/gamma9899/ATONRAG</a>
+    </div>
+  </footer>
+
+  <script src="../data/neovolt_runtime_bundle.js"></script>
+
+  <script>
+    const BUNDLE = window.ATON_RUNTIME_BUNDLE || {
+      playbook: { concept_expansions: {}, aliases: {}, causal_hints: [] },
+      tool_registry: [],
+      a_facts: [],
+      a_tables: [],
+      b_chunks: [],
+      ontology: { nodes: [], edges: [] },
+      tabular_rows: [],
+      golden_set: [],
+      raw_sources: {},
+      normalized_docs: {},
+      data_caveats: [],
+      superseded_source_docs: [],
+      batch_summary: {}
+    };
+
+    const EN_TOOL_INFO = {
+      OntologyExpandTool: {
+        trigger: "On 2nd-stage ontology graph build",
+        role: "Expand abstract concepts to sub-metrics and traverse N-hop graph"
+      },
+      APathFactTool: {
+        trigger: "On Track-A JSON (key:value+exp) ingest",
+        role: "Retrieve confirmed metrics and filter out superseded drafts"
+      },
+      BPathRagTool: {
+        trigger: "On Track-B IndexDB indexing",
+        role: "Hybrid BM25 + vector search for root causes and strategic context"
+      },
+      TabularQueryTool: {
+        trigger: "On >50-row table_meta detection",
+        role: "Read-only CSV / SQLite filtering and multi-entity period aggregation"
+      },
+      CrossCheckTool: {
+        trigger: "On pipeline validation activation",
+        role: "Cross-check Track-B narratives vs Track-A numbers + derive.OPS math"
+      },
+      FileInspectTool: {
+        trigger: "On normalized_docs/ mirror creation",
+        role: "Ontology-grounded raw inspection (grounded_read) & long-tail grep"
+      }
+    };
+
+    function getToolTrigger(t) { return (EN_TOOL_INFO[t.tool_id] && EN_TOOL_INFO[t.tool_id].trigger) || t.trigger || ""; }
+    function getToolRole(t) { return (EN_TOOL_INFO[t.tool_id] && EN_TOOL_INFO[t.tool_id].role) || t.role || ""; }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function sleepMs(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    (function syncBundleStats() {
+      const bs = BUNDLE.batch_summary || {};
+      const nodesCnt = bs.nodes_count || (BUNDLE.ontology.nodes || []).length || 77;
+      const edgesCnt = bs.edges_count || (BUNDLE.ontology.edges || []).length || 457;
+      const supCnt = bs.supersedes_count || 12;
+      const factsCnt = bs.a_facts_count || (BUNDLE.a_facts || []).length || 31;
+      const tabCnt = bs.tabular_rows_count || (BUNDLE.tabular_rows || []).length || 120;
+      const cavCnt = bs.caveats_count || (BUNDLE.data_caveats || []).length || 17;
+      const normCnt = bs.normalized_docs_count || Object.keys(BUNDLE.normalized_docs || {}).length || 9;
+      const toolCnt = bs.tools_registered || (BUNDLE.tool_registry || []).length || 6;
+
+      document.getElementById("cnt-nodes").textContent = nodesCnt;
+      document.getElementById("cnt-edges").textContent = edgesCnt;
+      document.getElementById("cnt-afacts").textContent = factsCnt;
+      document.getElementById("cnt-caveats").textContent = cavCnt;
+      document.getElementById("hero-btn-ontology").textContent = `🕸️ Explore ${nodesCnt} Nodes · ${edgesCnt} Edges`;
+      document.getElementById("tab-btn-batch").textContent = `🏭 1. Batch Ingestion Demo (A/B · ${edgesCnt} Edges · ${cavCnt} Caveats · ${tabCnt} Rows)`;
+      document.getElementById("jump-to-explorer-btn").textContent = `🕸️ Inspect ${nodesCnt} Nodes · ${edgesCnt} Edges · ${cavCnt} Caveats →`;
+      document.getElementById("artifact-explorer-sub").innerHTML = `Filter and inspect the actual ${nodesCnt} ontology nodes, ${edgesCnt} edges, ${cavCnt} OGDA <code>Data Caveats</code>, ${factsCnt} Track-A <code>exp</code> facts, and all ${tabCnt} production rows.`;
+      document.getElementById("live-sandbox-sub").innerHTML = `Without hardcoded prose or LLMs, this executes <strong>EN→KO semantic bridging → derivative expansion → Ontology BFS (${nodesCnt} nodes / ${edgesCnt} edges / ${factsCnt} A-facts / ${cavCnt} Data Caveats / ${normCnt} <code>normalized_docs</code>) → <code>supersedes</code> filtering → ${tabCnt}-row aggregation → <code>FileInspectTool (OGDA)</code> → <code>derive.OPS</code></strong> live inside your browser.`;
+      document.getElementById("hero-metrics").innerHTML = `
+        <div class="metric-pill"><span class="dot-green"></span>122+ Pytest Passed</div>
+        <div class="metric-pill"><span class="dot-blue"></span>Zero-Core-Pollution · OGDA Hybrid</div>
+        <div class="metric-pill"><span class="dot-purple"></span>${nodesCnt} Nodes · ${edgesCnt} Edges · ${supCnt} Supersedes</div>
+        <div class="metric-pill"><span class="dot-amber"></span>${toolCnt} Batch Tools · ${tabCnt}-Row DB · FileInspectTool</div>
+      `;
+    })();
+
+    // Main Tabs & Hero Jumps
+    function switchMainTab(paneId) {
+      document.querySelectorAll(".main-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-main-tab") === paneId);
+      });
+      document.querySelectorAll(".tab-pane").forEach(p => {
+        p.classList.toggle("active", p.id === paneId);
+      });
+    }
+    document.querySelectorAll(".main-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchMainTab(btn.getAttribute("data-main-tab")));
+    });
+    document.getElementById("hero-btn-runtime").addEventListener("click", () => {
+      switchMainTab("runtime-pane");
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("hero-btn-batch").addEventListener("click", () => {
+      switchMainTab("batch-pane");
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("hero-btn-ontology").addEventListener("click", () => {
+      switchMainTab("batch-pane");
+      renderArtifactTab("nodes");
+      document.getElementById("artifact-explorer-anchor").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("hero-btn-tabular").addEventListener("click", () => {
+      switchMainTab("batch-pane");
+      renderArtifactTab("tabular");
+      document.getElementById("artifact-explorer-anchor").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("jump-to-explorer-btn").addEventListener("click", () => {
+      switchMainTab("batch-pane");
+      renderArtifactTab("nodes");
+      document.getElementById("artifact-explorer-anchor").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Shared SVG Renderer (Google Research Pastel Palette)
+    const NODE_COLORS = {
+      concept: { fill: "#f3e8fd", stroke: "#5e35b1", text: "#311b92" },
+      a_fact: { fill: "#e8f0fe", stroke: "#1a73e8", text: "#174ea6" },
+      superseded: { fill: "#fce8e6", stroke: "#c5221f", text: "#a50e0e" },
+      b_chunk: { fill: "#e6f4ea", stroke: "#137333", text: "#0d652d" },
+      a_table: { fill: "#fef7e0", stroke: "#b06000", text: "#7a4100" }
+    };
+
+    function renderSvgGraph(svgEl, inspectorEl, nodes, edges) {
+      if (!nodes || nodes.length === 0) {
+        svgEl.innerHTML = `<text x="320" y="160" text-anchor="middle" fill="#5f6368" font-size="13">No ontology nodes to display.</text>`;
+        return;
+      }
+      const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+      let svgHtml = `
+        <defs>
+          <marker id="arr-${svgEl.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368" />
+          </marker>
+        </defs>
+      `;
+
+      for (const e of edges) {
+        const s = nodeMap[e.from], t = nodeMap[e.to];
+        if (!s || !t) continue;
+        const mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
+        const dash = e.label === "supersedes" ? 'stroke-dasharray="5,4"' : '';
+        svgHtml += `<line x1="${s.x}" y1="${s.y + 15}" x2="${t.x}" y2="${t.y - 15}" stroke="${e.color}" stroke-width="1.5" ${dash} marker-end="url(#arr-${svgEl.id})" />`;
+        svgHtml += `<rect x="${mx - 36}" y="${my - 8}" width="72" height="15" rx="4" fill="#ffffff" stroke="#e8eaed" stroke-width="0.7" opacity="0.96" />`;
+        svgHtml += `<text x="${mx}" y="${my + 3}" text-anchor="middle" fill="${e.color}" font-size="9" font-family="JetBrains Mono, monospace">${escapeHtml(e.label)}</text>`;
+      }
+
+      const firstFact = nodes.find(n => n.kind === "a_fact") || nodes[0];
+      for (const n of nodes) {
+        const st = NODE_COLORS[n.kind] || NODE_COLORS.concept;
+        const dash = n.kind === "superseded" ? 'stroke-dasharray="4,3"' : '';
+        const sw = n.id === firstFact.id ? "3.0" : "1.6";
+        if (n.kind === "concept") {
+          svgHtml += `
+            <g class="svg-node" data-nid="${escapeHtml(n.id)}">
+              <ellipse cx="${n.x}" cy="${n.y}" rx="74" ry="19" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" />
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="10.2" font-weight="600">${escapeHtml(n.label)}</text>
+            </g>`;
+        } else {
+          svgHtml += `
+            <g class="svg-node" data-nid="${escapeHtml(n.id)}">
+              <rect x="${n.x - 82}" y="${n.y - 17}" width="164" height="34" rx="7" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}" ${dash} />
+              <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${st.text}" font-size="9.8" font-weight="600">${escapeHtml(n.label)}</text>
+            </g>`;
+        }
+      }
+      svgEl.innerHTML = svgHtml;
+      inspectorEl.textContent = JSON.stringify({ node_id: firstFact.id, kind: firstFact.kind, source_doc: firstFact.source, exp: firstFact.exp }, null, 2);
+
+      svgEl.querySelectorAll(".svg-node").forEach(el => {
+        el.addEventListener("click", () => {
+          const n = nodeMap[el.getAttribute("data-nid")];
+          if (!n) return;
+          svgEl.querySelectorAll(".svg-node rect, .svg-node ellipse").forEach(sh => sh.setAttribute("stroke-width", "1.6"));
+          const activeSh = el.querySelector("rect, ellipse");
+          if (activeSh) activeSh.setAttribute("stroke-width", "3.0");
+          inspectorEl.textContent = JSON.stringify({ node_id: n.id, kind: n.kind, label: n.label, source_doc: n.source, exp: n.exp }, null, 2);
+        });
+      });
+    }
+
+    // TAB A: BATCH INGESTION DEMO
+    function renderBatchToolRegistry(activeIds = []) {
+      const tools = BUNDLE.tool_registry || [];
+      document.getElementById("batch-treg-cards").innerHTML = tools.map(t => {
+        const isOn = activeIds.length === 0 || activeIds.includes(t.tool_id);
+        return `
+          <div class="treg-card ${isOn ? "used" : ""}">
+            <div class="treg-name">${escapeHtml(t.tool_id)}</div>
+            <div class="treg-role"><strong>Trigger:</strong> ${escapeHtml(getToolTrigger(t))}</div>
+          </div>`;
+      }).join("");
+    }
+    renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool", "FileInspectTool"]);
+
+    (function renderBatchSummaryCells() {
+      const bs = BUNDLE.batch_summary || {};
+      document.getElementById("batch-summary-cells").innerHTML = `
+        <div class="score-cell"><span style="color:var(--muted);">1st-Stage (A / B)</span><span class="score-val">${bs.a_facts_count || 0} Facts · ${bs.b_chunks_count || 0} Chunks</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">2nd-Stage Ontology</span><span class="score-val">${bs.nodes_count || 0} Nodes · ${bs.edges_count || 0} Edges</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">Caveats · Table DB</span><span class="score-val">${bs.caveats_count || 17} Caveats · 120 Rows</span></div>
+      `;
+    })();
+
+    let activeBatchRun = 0;
+    function appendBatchLog(cls, tag, msg) {
+      const el = document.getElementById("batch-console");
+      const div = document.createElement("div");
+      div.className = `sse-line ${cls}`;
+      div.innerHTML = `<span class="sse-tag">[${escapeHtml(tag)}]</span><span>${escapeHtml(msg)}</span>`;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
+    }
+    function setBatchStage(cur, doneSet) {
+      document.querySelectorAll("#batch-stages .stage-pill").forEach(el => {
+        const s = el.getAttribute("data-bst");
+        el.classList.remove("running", "done");
+        if (doneSet.has(s)) el.classList.add("done");
+        else if (s === cur) el.classList.add("running");
+      });
+    }
+    function appendBatchStageCard(cls, badge, title, bodyHtml) {
+      const box = document.getElementById("batch-stage-cards");
+      const card = document.createElement("div");
+      card.className = `bstage-card ${cls}`;
+      card.innerHTML = `<div class="bstage-head"><span>${title}</span><span class="bstage-badge">${escapeHtml(badge)}</span></div>${bodyHtml}`;
+      box.appendChild(card);
+    }
+
+    document.getElementById("run-batch-btn").addEventListener("click", async () => {
+      const myId = ++activeBatchRun;
+      const done = new Set();
+      const bs = BUNDLE.batch_summary || {};
+      const facts = BUNDLE.a_facts || [];
+      const tables = BUNDLE.a_tables || [];
+      const chunks = BUNDLE.b_chunks || [];
+      const edges = (BUNDLE.ontology && BUNDLE.ontology.edges) || [];
+      const nodeMap = Object.fromEntries(((BUNDLE.ontology && BUNDLE.ontology.nodes) || []).map(n => [n.node_id, n]));
+      const supEdges = edges.filter(e => e.relation === "supersedes");
+
+      document.getElementById("batch-console").innerHTML = "";
+      document.getElementById("batch-stage-cards").innerHTML = "";
+      document.getElementById("batch-status-badge").textContent = "Ingesting...";
+      document.getElementById("batch-canvas-badge").textContent = "Generating skeletons...";
+      renderBatchToolRegistry([]);
+
+      setBatchStage("raw", done);
+      appendBatchLog("ev-ont", "Stage 0: Raw Scan", "Detected 9 fragmented NeoVolt source files (pptx×2, xlsx×2, docx×2, pdf, csv, sqlite) + 4 incomplete golden-set entries");
+      appendBatchStageCard(
+        "",
+        "STAGE 0 · RAW POOL",
+        "0. Fragmented Raw Corpus Scan (9 Source Files + 4 Incomplete Golden Set Entries)",
+        `<div class="bstage-two-col">
+          <div class="bstage-code">[Narrative Report Pool (Mixed Tables + Prose · 5 Files)]
+• 2026_1Q_경영실적_최종본_v3.pptx (Confirmed Q1 Report v3)
+• 2026_1Q_경영실적_초안_v1.pptx (Obsolete Draft v1)
+• 202604_배터리원가_이슈보고서.pdf
+• 202604_배터리원가_분석노트.docx
+• 2026_2Q_경영전략_및_수주전망_회의록.docx (incl. 2 Footnotes)</div>
+          <div class="bstage-code">[Tabular / RDB &amp; Golden Set Pool (4 Files + JSON)]
+• 2026_사업부별_매출집계_임시.xlsx (Provisional · OP Omitted)
+• 2026_글로벌_수주파이프라인_트래커.xlsx (3 Customer Orders)
+• 2026_월별_생산라인_실적.csv / _rdb.sqlite (120 Rows)
+• neovolt_golden_set.json (mixed complete &amp; question-only entries)</div>
+        </div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
+      done.add("raw");
+
+      setBatchStage("route", done);
+      appendBatchLog("ev-kw", "Stage 1: Route & Mirror", `Format-agnostic OOXML/PDF/CSV/SQLite extraction + created ${bs.normalized_docs_count || 9} read-only normalized_docs/ mirrors`);
+      appendBatchStageCard(
+        "",
+        "STAGE 1 · DUAL ROUTER & NORMALIZED MIRROR",
+        `1. Format-Agnostic Parsing · Queue Split &amp; normalized_docs/ Mirrors (${bs.normalized_docs_count || 9} Files)`,
+        `<div class="bstage-code">Example: [2026_1Q_경영실적_최종본_v3.pptx] ──▶ OOXML Parser
+  ├──▶ [Structured Queue (A)]   slide_1 KPI table (Rev 425B / OP 34B) ──▶ keeps source_doc
+  └──▶ [Unstructured Queue (B)] slide_2 executive narrative ─────────────▶ keeps source_doc
+
+[Hybrid Inspection Mirror] normalized_docs/&lt;source_doc&gt;.md (Read-Only · [loc] + line numbers)
+  └──▶ Tables &gt;50 rows store schema + 3-row preview; reports keep 100% of footnotes intact</div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
+      done.add("route");
+
+      setBatchStage("track_ab", done);
+      const sampleFact = facts.find(f => f.status === "confirmed" && String(f.key).includes("영업이익")) || facts[0] || {};
+      const sampleTbl = tables[0] || {};
+      const sampleChunk = chunks.find(c => (c.linked_a_nodes || []).length > 0) || chunks[0] || {};
+      appendBatchLog("ev-ont", "Stage 2A (Track A)", `Created ${bs.a_facts_count} APathFact + ${bs.a_tables_count} APathTableMeta records with contextual exp lines`);
+      appendBatchLog("ev-cc", "Stage 2B (Track B)", `Indexed ${bs.b_chunks_count} BPathChunks (BM25 + 128-dim Vector) and bound linked_a_nodes via source_doc`);
+      appendBatchStageCard(
+        "st-ab",
+        "STAGE 2A / 2B · DUAL-TRACK",
+        `2A/2B. Real 1st-Stage Artifacts (${bs.a_facts_count} A-Facts · ${bs.a_tables_count} Tables · ${bs.b_chunks_count} B-Chunks)`,
+        `<div class="bstage-two-col">
+          <div>
+            <div style="font-size:0.78rem; color:var(--blue-dark); font-weight:700; margin-bottom:5px;">[Track A] APathFact + exp &amp; APathTableMeta</div>
+            <div class="bstage-code">${escapeHtml(JSON.stringify({
+              node_id: sampleFact.node_id,
+              source_doc: sampleFact.source_doc,
+              key: sampleFact.key,
+              value: sampleFact.value,
+              as_of: sampleFact.as_of,
+              status: sampleFact.status,
+              exp: sampleFact.exp
+            }, null, 2))}
+--- Large Table Metadata ---
+node_id: ${escapeHtml(sampleTbl.node_id || "A-TBL-01")} | rows: ${sampleTbl.row_count || 120} | ref: ${escapeHtml(String(sampleTbl.query_ref || "").split("/").slice(-1)[0])}</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; color:var(--green); font-weight:700; margin-bottom:5px;">[Track B] BPathChunk + linked_a_nodes Cross-Link</div>
+            <div class="bstage-code">${escapeHtml(JSON.stringify({
+              chunk_id: sampleChunk.chunk_id,
+              source_doc: sampleChunk.source_doc,
+              loc: sampleChunk.loc,
+              text: String(sampleChunk.text || "").slice(0, 120) + "...",
+              linked_a_nodes: sampleChunk.linked_a_nodes || []
+            }, null, 2))}</div>
+          </div>
+        </div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
+      done.add("track_ab");
+
+      setBatchStage("ontology", done);
+      appendBatchLog("ev-kw", "Stage 3 (Ontology)", `Built exp-driven lightweight graph: ${bs.nodes_count} nodes · ${bs.edges_count} edges · ${bs.supersedes_count} supersedes · ${bs.caveats_count || 0} Data Caveats`);
+      const supLines = supEdges.slice(0, 4).map(e => {
+        const srcN = nodeMap[e.src] || {};
+        const dstN = nodeMap[e.dst] || {};
+        return `• [WINNER ★] ${e.src} (${srcN.label || ""}) ──supersedes──▶ [EXCLUDED ✕] ${e.dst} (${dstN.label || ""})`;
+      }).join("\n");
+      const sampleCav = ((BUNDLE.data_caveats || [])[0] || {}).caveat || "";
+      appendBatchStageCard(
+        "st-ont",
+        "STAGE 3 · ONTOLOGY, SUPERSEDES & CAVEATS",
+        `3. 2nd-Stage Lightweight Ontology (${bs.nodes_count} Nodes · ${bs.edges_count} Edges · ${bs.caveats_count || 0} Data Caveats)`,
+        `<div class="bstage-code">[Live 3-Way Supersedes Edges Resolved in OntologyStore]
+${escapeHtml(supLines || "supersedes edges loaded")}
+
+[OGDA Data Caveat / Pitfall Notes Auto-Tagged]
+• ${escapeHtml(sampleCav)}
+• Discredited drafts (${escapeHtml((BUNDLE.superseded_source_docs || []).join(", "))}) are excluded from FileInspectTool reads</div>`
+      );
+      await sleepMs(320); if (myId !== activeBatchRun) return;
+      done.add("ontology");
+
+      setBatchStage("treg", done);
+      renderBatchToolRegistry(["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool", "FileInspectTool"]);
+      appendBatchLog("ev-hop", "Stage 4 (Tool Registry)", "Registered all 6 specialized tools (incl. TabularQueryTool on 120-row DB & Read-Only FileInspectTool)");
+      appendBatchStageCard(
+        "st-treg",
+        "STAGE 4 · TOOL REGISTRY (6 TOOLS)",
+        "4. Batch Tool Registry Ready — Ontology Fast Path + FileInspect Deep Path Armed",
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--text-secondary);">
+          <div>
+            • Graph (${bs.nodes_count} nodes) → <code>OntologyExpandTool</code> · Facts (${bs.a_facts_count}) → <code>APathFactTool</code> · Chunks (${bs.b_chunks_count}) → <code>BPathRagTool</code><br>
+            • 120-Row DB (<code>${escapeHtml(sampleTbl.node_id || "A-TBL-01")}</code>) → <code>TabularQueryTool</code> · Math → <code>CrossCheckTool</code> · Mirrors (${bs.normalized_docs_count || 9}) → <code>FileInspectTool</code>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="jump-artifacts-inline">🔎 Browse ${bs.nodes_count} Nodes · ${bs.edges_count} Edges · Caveats ↓</button>
+        </div>`
+      );
+      document.getElementById("jump-artifacts-inline").addEventListener("click", () => {
+        document.getElementById("artifact-explorer-anchor").scrollIntoView({ behavior: "smooth" });
+      });
+      done.add("treg");
+      setBatchStage("treg", done);
+      document.getElementById("batch-status-badge").textContent = "Ingest Complete ✓";
+      document.getElementById("batch-canvas-badge").textContent = "All 5 Transformation Stages Rendered ✓";
+    });
+
+    // Raw Source Inspector
+    const EN_RAW_META = {
+      pptx: { kind: "Authoritative Report (PPTX v3)", note: "Final confirmed Q1 revenue (425B KRW), OP (34B), net income (25.5B) table + executive summary." },
+      pptx_draft: { kind: "Obsolete Draft (PPTX v1)", note: "Pre-close draft figures (Rev 418B, OP 37B) — automatically excluded by v3 supersedes edges." },
+      xlsx: { kind: "Provisional Sheet (XLSX)", note: "Department-level temp sheet with missing OP and stale revenue (412B provisional) — 3-way conflict target." },
+      docx_pdf: { kind: "Cost Analysis Notes (DOCX / PDF)", note: "Lithium price surge (+18.0% QoQ) and Ulsan Plant 2 ramp-up yield drop (84.5%)." },
+      docx_strategy: { kind: "Q2 Strategy Minutes (DOCX)", note: "Q2 guidance (460B), target OPM (10.5%), CAPEX (380B) + two bottom footnotes (UL9540A & KomatsuTech)." },
+      xlsx_orders: { kind: "Global Order Pipeline (XLSX)", note: "ApexAuto (1.2T KRW delayed), EuroGrid (450B confirmed), K-Energy (280B under review)." },
+      csv_sqlite: { kind: "Large Production DB (120 Rows)", note: ">50 rows triggers APathTableMeta + Read-Only TabularQueryTool aggregation across 3 plants." },
+      golden_set: { kind: "Incomplete Golden Set (JSON)", note: "Mixed real-world entries: 1 complete, 1 missing paths, 2 question-only." }
+    };
+
+    function renderGridHtml(block) {
+      const headers = block.headers || [];
+      const rows = block.rows || [];
+      return `
+        <table class="raw-table">
+          <thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>${headers.map(h => `<td>${escapeHtml(r[h] !== undefined ? r[h] : "")}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderRawTab(tabKey, plantFilter = "ALL") {
+      document.querySelectorAll("#raw-tabs .sub-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabKey);
+      });
+      const src = (BUNDLE.raw_sources || {})[tabKey];
+      const box = document.getElementById("raw-viewer-box");
+      if (!src) { box.innerHTML = "<p style='color:var(--muted);'>Bundle data not loaded.</p>"; return; }
+      const enMeta = EN_RAW_META[tabKey] || { kind: src.kind, note: src.note };
+
+      if (tabKey === "csv_sqlite") {
+        const allRows = BUNDLE.tabular_rows || [];
+        const plants = Array.from(new Set(allRows.map(r => r.plant)));
+        const filtered = plantFilter === "ALL" ? allRows : allRows.filter(r => r.plant === plantFilter);
+        const shown = filtered.slice(0, 36);
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--amber);">${escapeHtml(enMeta.kind)}</span><br><span style="color:var(--muted); font-size:0.79rem;">${escapeHtml(enMeta.note)}</span></div>
+            <div>
+              <label style="font-size:0.8rem; color:var(--muted); margin-right:6px;">Filter Plant:</label>
+              <select id="raw-plant-filter" class="select-dark">
+                <option value="ALL" ${plantFilter === "ALL" ? "selected" : ""}>All Plants (${allRows.length} rows)</option>
+                ${plants.map(p => `<option value="${escapeHtml(p)}" ${plantFilter === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="scroll-box">
+            <table class="raw-table">
+              <thead><tr><th>month</th><th>plant</th><th>line_id</th><th>output_mwh</th><th>yield_pct</th><th>defect_rate_pct</th></tr></thead>
+              <tbody>${shown.map(r => `<tr><td>${escapeHtml(r.month)}</td><td>${escapeHtml(r.plant)}</td><td>${escapeHtml(r.line_id)}</td><td>${r.output_mwh}</td><td><strong>${r.yield_pct}%</strong></td><td>${r.defect_rate_pct}%</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">Showing top ${shown.length} of ${filtered.length} matching rows</div>
+        `;
+        document.getElementById("raw-plant-filter").addEventListener("change", e => renderRawTab("csv_sqlite", e.target.value));
+        return;
+      }
+
+      if (tabKey === "golden_set") {
+        box.innerHTML = `
+          <div class="meta-bar"><div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--purple);">${escapeHtml(enMeta.kind)}</span><br><span style="color:var(--muted); font-size:0.79rem;">${escapeHtml(enMeta.note)}</span></div></div>
+          <pre class="raw-pre">${escapeHtml(JSON.stringify(src.entries, null, 2))}</pre>
+        `;
+        return;
+      }
+
+      const blocks = src.blocks || [];
+      const contentHtml = blocks.map(b => {
+        if (b.type === "grid") return `<div style="margin-bottom:10px;"><div style="font-size:0.77rem; color:var(--blue-dark); font-weight:600;">[Structured Table → Track A Extraction] (${escapeHtml(b.loc || "")})</div>${renderGridHtml(b)}</div>`;
+        return `<div style="margin-bottom:10px;"><div style="font-size:0.77rem; color:var(--green); font-weight:600;">[Narrative Prose → Track B + Mirror] (${escapeHtml(b.loc || "")})</div><pre class="raw-pre">${escapeHtml(b.text || "")}</pre></div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="meta-bar"><div><strong>${escapeHtml(src.filename)}</strong> · <span style="color:var(--blue-dark);">${escapeHtml(enMeta.kind)}</span><br><span style="color:var(--muted); font-size:0.79rem;">${escapeHtml(enMeta.note)}</span></div></div>
+        <div class="scroll-box">${contentHtml}</div>
+      `;
+    }
+
+    document.querySelectorAll("#raw-tabs .sub-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderRawTab(btn.getAttribute("data-tab")));
+    });
+    renderRawTab("pptx");
+
+    // Full Batch Artifact Explorer
+    function renderArtifactTab(atab, filter1 = "ALL", searchKw = "") {
+      document.querySelectorAll("#artifact-tabs .sub-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-atab") === atab);
+      });
+      const box = document.getElementById("artifact-viewer-box");
+      const nodes = BUNDLE.ontology.nodes || [];
+      const edges = BUNDLE.ontology.edges || [];
+      const qLow = searchKw.trim().toLowerCase();
+
+      if (atab === "nodes") {
+        const kinds = ["ALL", "concept", "a_fact", "a_table", "b_chunk"];
+        const filtered = nodes.filter(n => (filter1 === "ALL" || n.kind === filter1) && (!qLow || JSON.stringify(n).toLowerCase().includes(qLow)));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>OntologyStore Nodes (${filtered.length} / ${nodes.length})</strong> — Click any row to inspect full payload &amp; <code>exp</code> JSON.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="art-kind-filter" class="select-dark">${kinds.map(k => `<option value="${k}" ${filter1 === k ? "selected" : ""}>kind: ${k}</option>`).join("")}</select>
+              <input id="art-search" class="filter-input" placeholder="Search keyword / doc" value="${escapeHtml(searchKw)}" />
+            </div>
+          </div>
+          <div class="scroll-box" style="max-height:260px;">
+            <table class="raw-table">
+              <thead><tr><th>node_id</th><th>kind</th><th>label</th><th>status</th><th>as_of</th><th>source_doc</th></tr></thead>
+              <tbody>
+                ${filtered.map(n => `<tr class="clickable-row" data-art-nid="${escapeHtml(n.node_id)}"><td><code>${escapeHtml(n.node_id)}</code></td><td>${escapeHtml(n.kind)}</td><td><strong>${escapeHtml(n.label)}</strong></td><td>${escapeHtml(n.status)}</td><td>${escapeHtml(n.as_of)}</td><td>${escapeHtml(n.source_doc)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div id="art-node-detail" class="node-inspector" style="margin-top:10px;">Click any node row above to view its full payload, caveat note, and exp string.</div>
+        `;
+        document.getElementById("art-kind-filter").addEventListener("change", e => renderArtifactTab("nodes", e.target.value, document.getElementById("art-search").value));
+        document.getElementById("art-search").addEventListener("input", e => renderArtifactTab("nodes", document.getElementById("art-kind-filter").value, e.target.value));
+        box.querySelectorAll("[data-art-nid]").forEach(tr => {
+          tr.addEventListener("click", () => {
+            const nid = tr.getAttribute("data-art-nid");
+            const found = nodes.find(x => x.node_id === nid);
+            document.getElementById("art-node-detail").textContent = JSON.stringify(found, null, 2);
+          });
+        });
+        return;
+      }
+
+      if (atab === "edges") {
+        const rels = ["ALL", "supersedes", "has_metric", "derived_from", "caused_by", "related_to", "same_source_doc", "golden_hint"];
+        const nodeMap = Object.fromEntries(nodes.map(n => [n.node_id, n]));
+        const filtered = edges.filter(e => (filter1 === "ALL" || e.relation === filter1) && (!qLow || JSON.stringify(e).toLowerCase().includes(qLow)));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>OntologyStore Edges (${filtered.length} / ${edges.length})</strong> — Select <code>supersedes</code> to inspect 3-way conflict exclusions.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="art-rel-filter" class="select-dark">${rels.map(r => `<option value="${r}" ${filter1 === r ? "selected" : ""}>relation: ${r}</option>`).join("")}</select>
+              <input id="art-edge-search" class="filter-input" placeholder="Filter edge" value="${escapeHtml(searchKw)}" />
+            </div>
+          </div>
+          <div class="scroll-box" style="max-height:300px;">
+            <table class="raw-table">
+              <thead><tr><th>src</th><th>relation</th><th>dst</th><th>origin</th><th>weight</th><th>metadata</th></tr></thead>
+              <tbody>
+                ${filtered.slice(0, 120).map(e => {
+                  const sLbl = (nodeMap[e.src] && nodeMap[e.src].label) ? `${e.src} (${nodeMap[e.src].label})` : e.src;
+                  const dLbl = (nodeMap[e.dst] && nodeMap[e.dst].label) ? `${e.dst} (${nodeMap[e.dst].label})` : e.dst;
+                  return `<tr><td>${escapeHtml(sLbl)}</td><td><code>${escapeHtml(e.relation)}</code></td><td>${escapeHtml(dLbl)}</td><td>${escapeHtml(e.origin)}</td><td>${e.weight}</td><td style="font-size:0.74rem; color:var(--muted);">${escapeHtml(JSON.stringify(e.metadata || {}))}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("art-rel-filter").addEventListener("change", e => renderArtifactTab("edges", e.target.value, document.getElementById("art-edge-search").value));
+        document.getElementById("art-edge-search").addEventListener("input", e => renderArtifactTab("edges", document.getElementById("art-rel-filter").value, e.target.value));
+        return;
+      }
+
+      if (atab === "afacts") {
+        const facts = BUNDLE.a_facts || [];
+        const filtered = facts.filter(f => !qLow || JSON.stringify(f).toLowerCase().includes(qLow));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>Track-A Structured Facts + <code>exp</code> Metadata (${filtered.length} / ${facts.length})</strong></div>
+            <input id="art-fact-search" class="filter-input" placeholder="Search metric/status/doc" value="${escapeHtml(searchKw)}" />
+          </div>
+          <div class="scroll-box" style="max-height:320px;">
+            <table class="raw-table">
+              <thead><tr><th>node_id</th><th>key : value</th><th>status</th><th>as_of</th><th>exp (Contextual Explanation)</th></tr></thead>
+              <tbody>
+                ${filtered.map(f => `<tr><td><code>${escapeHtml(f.node_id)}</code></td><td><strong>${escapeHtml(f.key)}</strong>: ${escapeHtml(f.value)}</td><td>${escapeHtml(f.status)}</td><td>${escapeHtml(f.as_of)}</td><td style="font-size:0.78rem;">${escapeHtml(f.exp)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("art-fact-search").addEventListener("input", e => renderArtifactTab("afacts", "ALL", e.target.value));
+        return;
+      }
+
+      if (atab === "caveats") {
+        const caveats = BUNDLE.data_caveats || [];
+        const supDocs = BUNDLE.superseded_source_docs || [];
+        const filtered = caveats.filter(c => (filter1 === "ALL" || c.severity === filter1) && (!qLow || JSON.stringify(c).toLowerCase().includes(qLow)));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>OGDA Data Caveats / Pitfall Notes (${filtered.length} / ${caveats.length})</strong> · Isolated Docs: ${supDocs.map(d => `<code>${escapeHtml(d)}</code>`).join(", ") || "None"}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="art-cav-sev" class="select-dark">
+                <option value="ALL" ${filter1 === "ALL" ? "selected" : ""}>All Severities</option>
+                <option value="pitfall" ${filter1 === "pitfall" ? "selected" : ""}>pitfall (Excluded Draft)</option>
+                <option value="verified" ${filter1 === "verified" ? "selected" : ""}>verified (Confirmed)</option>
+              </select>
+              <input id="art-cav-search" class="filter-input" placeholder="Search doc/metric" value="${escapeHtml(searchKw)}" />
+            </div>
+          </div>
+          <div class="scroll-box" style="max-height:320px;">
+            <table class="raw-table">
+              <thead><tr><th>severity</th><th>node_id</th><th>source_doc</th><th>caveat (OGDA Experience / Pitfall Note)</th></tr></thead>
+              <tbody>
+                ${filtered.map(c => `<tr><td><strong style="color:${c.severity === "pitfall" ? "#c5221f" : "#137333"};">${escapeHtml(c.severity)}</strong></td><td><code>${escapeHtml(c.node_id)}</code></td><td><code>${escapeHtml(c.source_doc)}</code></td><td style="font-size:0.79rem;">${escapeHtml(c.caveat)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("art-cav-sev").addEventListener("change", e => renderArtifactTab("caveats", e.target.value, document.getElementById("art-cav-search").value));
+        document.getElementById("art-cav-search").addEventListener("input", e => renderArtifactTab("caveats", document.getElementById("art-cav-sev").value, e.target.value));
+        return;
+      }
+
+      if (atab === "tabular") {
+        const allRows = BUNDLE.tabular_rows || [];
+        const plants = Array.from(new Set(allRows.map(r => r.plant)));
+        const filtered = allRows.filter(r => (filter1 === "ALL" || r.plant === filter1));
+        box.innerHTML = `
+          <div class="meta-bar">
+            <div><strong>Full 120-Row Production Line DB (${filtered.length} / ${allRows.length} rows)</strong> — Queried Read-Only by <code>TabularQueryTool</code>.</div>
+            <select id="art-plant-filter" class="select-dark">
+              <option value="ALL" ${filter1 === "ALL" ? "selected" : ""}>All Plants (${allRows.length} rows)</option>
+              ${plants.map(p => `<option value="${escapeHtml(p)}" ${filter1 === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="scroll-box" style="max-height:320px;">
+            <table class="raw-table">
+              <thead><tr><th>#</th><th>month</th><th>plant</th><th>line_id</th><th>output_mwh</th><th>yield_pct</th><th>defect_rate_pct</th></tr></thead>
+              <tbody>
+                ${filtered.map((r, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(r.month)}</td><td>${escapeHtml(r.plant)}</td><td>${escapeHtml(r.line_id)}</td><td>${r.output_mwh}</td><td><strong>${r.yield_pct}%</strong></td><td>${r.defect_rate_pct}%</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById("art-plant-filter").addEventListener("change", e => renderArtifactTab("tabular", e.target.value));
+      }
+    }
+
+    document.querySelectorAll("#artifact-tabs .sub-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderArtifactTab(btn.getAttribute("data-atab")));
+    });
+    renderArtifactTab("nodes");
+
+    // TAB B1: FLAGSHIP DEEP SCENARIOS (ENGLISH EXECUTIVE REPORTS)
+    const SCENARIOS = {
+      exec_multihop: {
+        query: "Analyze NeoVolt's 2026 Q1 confirmed financial performance QoQ, cross-check margin decline against lithium cost and plant yield data, and provide 2Q guidance with North America order risk mitigation.",
+        reportTitle: "[NeoVolt] 2026 Q1 Cross-Verified Performance · Margin Root-Cause · 2Q Strategy &amp; Order Risk Report",
+        reportMeta: "6 Sources Cross-Checked (v3 Final · v1 &amp; Temp XLSX Excluded · Cost Notes · 120-Row DB · 2Q Minutes · Orders)  |  3-Hop Agentic",
+        coreKws: ["Financials", "Profitability", "Cost", "Yield", "Guidance", "Risk"],
+        derivedKws: ["Revenue", "Operating Profit", "Net Income", "OPM", "Lithium Cost", "Ulsan 2 Yield", "Cheongju Plant", "Q2 Guidance", "ApexAuto", "CAPEX"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "TabularQueryTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 34, label: "Financials / 2Q Strategy", exp: "Abstract concept: expands into 10 downstream KPIs & causal drivers", source: "playbook/neovolt" },
+          { id: "C1", kind: "concept", x: 110, y: 110, label: "Revenue / Profit", exp: "Concept: derived_from(Financials)", source: "ontology" },
+          { id: "C2", kind: "concept", x: 320, y: 110, label: "Lithium / Plant Yield", exp: "Concept: caused_by(Profitability)", source: "ontology" },
+          { id: "C3", kind: "concept", x: 525, y: 110, label: "Orders / Q2 Guidance", exp: "Concept: derived_from(Guidance, Risk)", source: "ontology" },
+          { id: "A40", kind: "a_fact", x: 95, y: 200, label: "A-v3: Rev 425.0B★", exp: "Confirmed Q1 Revenue 425B / OP 34B / NI 25.5B KRW [v3 Final]", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "A88", kind: "superseded", x: 95, y: 278, label: "v1(418B) & Temp(412B)✕", exp: "3-Way Conflict: v1 Draft(418B) & Temp XLSX(412B) excluded via supersedes", source: "초안_v1.pptx & 매출집계_임시.xlsx" },
+          { id: "B112", kind: "b_chunk", x: 315, y: 200, label: "B-Cost: Lithium +18%", exp: "Carbonate lithium surge (+18.0%) & Ulsan Plant 2 Q1 yield drop (84.5%)", source: "202604_배터리원가_분석노트.docx" },
+          { id: "ATBL", kind: "a_table", x: 315, y: 278, label: "A-TBL-01: 120-Row DB", exp: "Read-only monthly yield & defect aggregation across 3 plants (120 rows)", source: "2026_월별_생산라인_실적.csv" },
+          { id: "STRAT", kind: "a_fact", x: 530, y: 200, label: "Q2 Guidance 460.0B", exp: "Q2 Revenue 460B, Target OPM 10.5%, Ulsan 2 Target Yield 91%, CAPEX 380B", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "ORD", kind: "b_chunk", x: 530, y: 278, label: "Orders: ApexAuto 1.2T Delay", exp: "North America ApexAuto 1.2T KRW delayed / Europe EuroGrid 450B confirmed", source: "2026_글로벌_수주파이프라인_트래커.xlsx" }
+        ],
+        edges: [
+          { from: "C0", to: "C1", label: "derived_from", color: "#5e35b1" },
+          { from: "C0", to: "C2", label: "caused_by", color: "#b06000" },
+          { from: "C0", to: "C3", label: "derived_from", color: "#5e35b1" },
+          { from: "C1", to: "A40", label: "has_metric", color: "#1a73e8" },
+          { from: "A40", to: "A88", label: "supersedes", color: "#c5221f" },
+          { from: "C2", to: "B112", label: "related_to", color: "#137333" },
+          { from: "C2", to: "ATBL", label: "has_metric", color: "#b06000" },
+          { from: "C3", to: "STRAT", label: "has_metric", color: "#1a73e8" },
+          { from: "C3", to: "ORD", label: "related_to", color: "#137333" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — Confirmed Financials & 3-Way Version Conflict Audit", tools: ["OntologyExpandTool", "APathFactTool"], detail: "Selected v3 Final (425B KRW) while excluding v1 Draft (418B) & Temp XLSX (412B) → detected Revenue↑ vs OP↓ divergence." },
+          { cls: "hop-2", title: "Hop 2 (Re-Hop) — Cost Narrative + 120-Row All-Plant Table Drilldown", tools: ["BPathRagTool", "TabularQueryTool"], detail: "Captured Lithium +18.0% surge and aggregated all 3 plants: Ulsan 1 (94.0%), Ulsan 2 (84.5%), Cheongju (93.2%)." },
+          { cls: "hop-2", title: "Hop 3 (Re-Hop) — Q2 Guidance & Global Order Risk Synthesis", tools: ["APathFactTool", "BPathRagTool"], detail: "Integrated Q2 Strategy Minutes (460B target, 91% Ulsan 2 yield, 380B CAPEX) and ApexAuto 1.2T certification delay." },
+          { cls: "hop-cc", title: "Cross-Check & Derive — Deterministic Python Math & Briefing Synthesis", tools: ["CrossCheckTool", "derive.OPS"], detail: "Computed exact QoQ %, OPM (8.0%, -2.1%p), and yield deltas via Python OPS prior to report synthesis." }
+        ],
+        superseded: "※ <code>supersedes</code> 3-Way Exclusions: <code>2026_1Q_경영실적_초안_v1.pptx</code> (418B draft) &amp; <code>2026_사업부별_매출집계_임시.xlsx</code> (412B provisional)",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Executive Summary:</strong> NeoVolt delivered <strong>425.0B KRW (+5.2% QoQ)</strong> in confirmed Q1 2026 revenue, yet operating profit compressed to <strong>34.0B KRW (-17.1% QoQ, OPM 8.0%)</strong> due to a <strong>+18.0%</strong> carbonate lithium price spike and Ulsan Plant 2 ramp-up yield drop (<strong>84.5%, -6.7%p</strong>). Management guides Q2 revenue of <strong>460.0B KRW</strong> and <strong>10.5% OPM</strong> via May line stabilization (91.0% target) and lithium LTA hedging, while monitoring the North America <strong>ApexAuto (1.2T KRW)</strong> certification deferral risk.
+          </div>
+          <h4>1. Confirmed Q1 Financials &amp; Q2 Guidance (Track A + Deterministic <code>derive.OPS</code>)</h4>
+          <table>
+            <tr><th>Metric</th><th>2025 Q4</th><th>2026 Q1 Confirmed</th><th>QoQ Delta</th><th>2026 Q2 Guidance</th><th>Authoritative Source</th></tr>
+            <tr><td>Revenue</td><td>404.0B KRW</td><td><strong>425.0B KRW</strong></td><td style="color:#137333;"><strong>+5.2%</strong> (+21.0B)</td><td>460.0B KRW</td><td><code>경영실적_최종본_v3.pptx</code> / <code>2Q_전략회의록.docx</code></td></tr>
+            <tr><td>Operating Profit</td><td>41.0B KRW</td><td><strong>34.0B KRW</strong></td><td style="color:#c5221f;"><strong>-17.1%</strong> (-7.0B)</td><td>~48.3B (implied)</td><td><code>경영실적_최종본_v3.pptx</code></td></tr>
+            <tr><td>Operating Margin (OPM)</td><td>10.1%</td><td><strong>8.0%</strong></td><td style="color:#c5221f;"><strong>-2.1%p</strong></td><td><strong>10.5%</strong></td><td><code>derive.OPS ratio()</code></td></tr>
+            <tr><td>Net Income</td><td>31.0B KRW</td><td><strong>25.5B KRW</strong></td><td style="color:#c5221f;"><strong>-17.7%</strong> (-5.5B)</td><td>-</td><td><code>경영실적_최종본_v3.pptx</code></td></tr>
+          </table>
+          <h4>2. Root-Cause Cross-Verification (Cost Documents ↔ 120-Row Production DB)</h4>
+          <table>
+            <tr><th>Facility</th><th>2025 Q4 Avg Yield</th><th>2026 Q1 Avg Yield</th><th>Yield QoQ</th><th>Q1 Defect Rate</th><th>Operational Diagnosis</th></tr>
+            <tr><td>Ulsan Plant 1</td><td>94.0%</td><td>94.0%</td><td>0.0%p</td><td>1.5%</td><td>Stable benchmark lines</td></tr>
+            <tr><td><strong>Ulsan Plant 2</strong></td><td>91.2%</td><td style="color:#c5221f;"><strong>84.5%</strong></td><td style="color:#c5221f;"><strong>-6.7%p</strong></td><td style="color:#c5221f;"><strong>5.4%</strong></td><td>EV cell Gen-3 ramp-up drag · May recovery target 91.0%</td></tr>
+            <tr><td>Cheongju Plant</td><td>93.2%</td><td>93.2%</td><td>0.0%p</td><td>1.8%</td><td>Normal steady-state output</td></tr>
+          </table>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--green);">3. Raw Material Hedge &amp; CAPEX Plan (Track B)</strong><br><br>
+              • <strong>Lithium Surge</strong>: Spot carbonate jumped from 12.5 → <strong>14.75 USD/kg (+18.0%)</strong> (<code>배터리원가_분석노트.docx</code>)<br>
+              • <strong>Mitigation</strong>: Q2 long-term supply agreements (LTA) + maintaining <strong>380.0B KRW</strong> annual CAPEX (<code>2Q_전략회의록.docx</code>)
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--amber);">4. Global Order Pipeline Audit</strong><br><br>
+              • <strong>EuroGrid (EU)</strong>: <strong>450.0B KRW</strong> ESS project <strong>Confirmed</strong><br>
+              • <strong>ApexAuto (NA)</strong>: <strong>1.2T KRW</strong> Gen-3 EV contract <strong>Delayed in Negotiation</strong> due to local certification slippage
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Sources Crossed", val: "6 Files (9 Pool)" },
+          { label: "Drafts Excluded", val: "v1 + Temp XLSX" }
+        ]
+      },
+      conflict_3way: {
+        query: "Q1 revenue and business-unit breakdown differ across files. Reconcile the confirmed official numbers and explain which provisional drafts were excluded.",
+        reportTitle: "[NeoVolt] 2026 Q1 3-Way Version Conflict Audit &amp; Revenue Reconciliation Report",
+        reportMeta: "Conflicts Audited: v3 Final (425B) vs v1 Draft (418B) vs Temp Excel (412B)  |  2-Hop Reconciliation",
+        coreKws: ["Revenue", "Confirmed", "EV Cell", "ESS"],
+        derivedKws: ["Operating Profit", "Draft v1", "Provisional", "Authority Ranking"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C1", kind: "concept", x: 320, y: 40, label: "Concept: Revenue (2026Q1)", exp: "3 conflicting records detected in (Revenue, 2026Q1) group", source: "ontology" },
+          { id: "A_V3", kind: "a_fact", x: 150, y: 155, label: "v3 Final: 425.0B ★", exp: "status=confirmed, version=v3 (highest authority)", source: "2026_1Q_경영실적_최종본_v3.pptx" },
+          { id: "A_V1", kind: "superseded", x: 340, y: 255, label: "v1 Draft: 418.0B ✕", exp: "status=provisional — excluded via supersedes", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "A_XLS", kind: "superseded", x: 515, y: 255, label: "Temp XLSX: 412.0B ✕", exp: "status=provisional · partial unit sum EV(272B)+ESS(140B)", source: "2026_사업부별_매출집계_임시.xlsx" },
+          { id: "A_DIV", kind: "a_table", x: 500, y: 145, label: "Temp Unit Sum (Ref)", exp: "EV 272B + ESS 140B = 412B (quarantined reference)", source: "2026_사업부별_매출집계_임시.xlsx" }
+        ],
+        edges: [
+          { from: "C1", to: "A_V3", label: "has_metric", color: "#1a73e8" },
+          { from: "C1", to: "A_DIV", label: "has_metric", color: "#b06000" },
+          { from: "A_V3", to: "A_V1", label: "supersedes", color: "#c5221f" },
+          { from: "A_V3", to: "A_XLS", label: "supersedes", color: "#c5221f" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — Exhaustive Candidate Scan for (Revenue, 2026Q1)", tools: ["OntologyExpandTool", "APathFactTool"], detail: "Found PPTX v3 (425B), PPTX v1 (418B), and XLSX Temp (412B) simultaneously and ranked authority scores." },
+          { cls: "hop-cc", title: "Cross-Check — 3-Way Resolution &amp; Delta Decomposition", tools: ["CrossCheckTool"], detail: "Adopted 425B confirmed figure and separated the 13.0B KRW gap vs unupdated Excel division totals." }
+        ],
+        superseded: "※ Multi-Draft Excluded via <code>supersedes</code>: <code>경영실적_초안_v1.pptx</code> (418B) &amp; <code>사업부별_매출집계_임시.xlsx</code> (412B)",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Reconciliation Verdict:</strong> NeoVolt's official confirmed Q1 2026 revenue is <strong>425.0B KRW</strong> (OP 34.0B, Net Income 25.5B). Both <code>v1 Draft (418.0B)</code> and the stale <code>Temp XLSX (412.0B)</code> were automatically excluded by ontology <code>supersedes</code> edges, while the <strong>+13.0B KRW delta</strong> against the Excel unit sum (EV 272B + ESS 140B) represents unbooked period-end settlements.
+          </div>
+          <h4>1. 3-Way Source Authority Matrix (<code>supersedes</code> &amp; Data Caveats)</h4>
+          <table>
+            <tr><th>Source Document</th><th>Status / Version</th><th>Revenue</th><th>Operating Profit</th><th>Net Income</th><th>Ontology Resolution</th></tr>
+            <tr><td><code>2026_1Q_경영실적_최종본_v3.pptx</code></td><td><strong>confirmed (v3)</strong></td><td><strong>425.0B</strong></td><td><strong>34.0B</strong></td><td><strong>25.5B</strong></td><td style="color:#137333;"><strong>★ Authoritative Truth Adopted</strong></td></tr>
+            <tr><td><code>2026_1Q_경영실적_초안_v1.pptx</code></td><td>provisional (v1)</td><td>418.0B</td><td>37.0B</td><td>N/A</td><td style="color:#c5221f;">✕ Excluded (<code>supersedes</code>: draft)</td></tr>
+            <tr><td><code>2026_사업부별_매출집계_임시.xlsx</code></td><td>provisional (temp)</td><td>412.0B</td><td>Omitted</td><td>Omitted</td><td style="color:#c5221f;">✕ Excluded (<code>supersedes</code>: stale)</td></tr>
+          </table>
+          <h4>2. Variance Decomposition vs Pre-Close Drafts</h4>
+          <table>
+            <tr><th>Comparison Pair</th><th>Stale / Draft</th><th>Confirmed v3</th><th>Variance</th><th>Audit Finding</th></tr>
+            <tr><td>Revenue vs Temp XLSX (EV 272B + ESS 140B)</td><td>412.0B</td><td><strong>425.0B</strong></td><td style="color:#137333;"><strong>+13.0B</strong></td><td>Period-end shipment cutoff omitted in Excel</td></tr>
+            <tr><td>Revenue vs Management Draft v1</td><td>418.0B</td><td><strong>425.0B</strong></td><td style="color:#137333;"><strong>+7.0B</strong></td><td>Final audited revenue settlement booked</td></tr>
+            <tr><td>Operating Profit vs Management Draft v1</td><td>37.0B</td><td><strong>34.0B</strong></td><td style="color:#c5221f;"><strong>-3.0B</strong></td><td>Lithium cost &amp; Ulsan 2 yield scrap loss recognized</td></tr>
+          </table>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--blue-dark);">3. A↔B Hallucination Gate &amp; <code>exp</code> Uniqueness</strong><br><br>
+              • Even though Track-B semantic search touched draft text, <code>linked_a_nodes</code> cross-checking enforced <code>confirmed v3</code> priority, resulting in zero draft leakage.<br>
+              • Each <code>exp</code> line explicitly stamps confirmation state and period to resolve identical <code>(key, as_of)</code> clashes.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--amber);">4. Data Governance Recommendations</strong><br><br>
+              • Tag departmental <code>Temp XLSX</code> breakdowns as <em>provisional sub-ledger only</em> after quarterly close.<br>
+              • Persist <code>Data Caveat</code> pitfall trails automatically so chatbots ignore stale drafts without requiring manual file cleanup.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "3-Way Resolved", val: "1 Final / 2 Out" },
+          { label: "Anchor Rate", val: "100.0%" }
+        ]
+      },
+      plant_strategy: {
+        query: "Compare Q1 yield and defect trends across Ulsan Plant 1, Ulsan Plant 2, and Cheongju Plant using the 120-row production DB, alongside Ulsan 2 recovery targets and annual CAPEX.",
+        reportTitle: "[NeoVolt] Multi-Plant Yield Benchmark (120-Row DB) · Ulsan 2 Recovery &amp; CAPEX Strategy",
+        reportMeta: "Sources: 120-Row Production DB (CSV/SQLite) + Cost Notes + 2Q Strategy Minutes  |  Multi-Entity Tabular + Ontology",
+        coreKws: ["Ulsan 1", "Ulsan 2", "Cheongju", "Yield", "CAPEX"],
+        derivedKws: ["Ulsan 2 Yield", "Defect Rate", "Production Lines", "Target Yield", "Annual CAPEX"],
+        usedTools: ["OntologyExpandTool", "TabularQueryTool", "BPathRagTool", "APathFactTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 38, label: "Plant Yield / CAPEX", exp: "Cross-plant KPIs tied to Q2 recovery targets", source: "ontology" },
+          { id: "ATBL", kind: "a_table", x: 165, y: 155, label: "A-TBL-01: 120-Row DB", exp: "Ulsan 1 (36 rows), Ulsan 2 (36), Cheongju (48)", source: "2026_월별_생산라인_실적.csv" },
+          { id: "B_U2", kind: "b_chunk", x: 470, y: 155, label: "B: Ulsan 2 Recovery Plan", exp: "May tuning for 91.0% target yield + Lithium LTA hedge", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "A_CAPEX", kind: "a_fact", x: 320, y: 265, label: "Annual CAPEX: 380.0B", exp: "Q1 92B spent; 380B full-year budget & 91.0% yield goal", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" }
+        ],
+        edges: [
+          { from: "C0", to: "ATBL", label: "has_metric", color: "#b06000" },
+          { from: "C0", to: "B_U2", label: "related_to", color: "#137333" },
+          { from: "C0", to: "A_CAPEX", label: "has_metric", color: "#1a73e8" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 — Multi-Plant Aggregation on 120-Row DB", tools: ["OntologyExpandTool", "TabularQueryTool"], detail: "Aggregated all 120 rows via breakdown_by_filter across Ulsan 1, Ulsan 2, and Cheongju." },
+          { cls: "hop-2", title: "Hop 2 (Re-Hop) — Ulsan 2 Target Yield &amp; CAPEX Alignment", tools: ["BPathRagTool", "APathFactTool", "CrossCheckTool"], detail: "Merged 2Q target yield (91.0%) and 380B CAPEX allocation from Q2 Strategy Minutes." }
+        ],
+        superseded: "",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Operational Assessment:</strong> Full 120-row production analysis confirms <strong>Ulsan Plant 1 (94.0%)</strong> and <strong>Cheongju (93.2%)</strong> are operating steadily, whereas <strong>Ulsan Plant 2</strong> dropped to <strong>84.5% (-6.7%p)</strong> with a <strong>5.4% defect rate</strong> in Q1. May stabilization targets <strong>91.0% yield</strong> in Q2 alongside disciplined <strong>380.0B KRW annual CAPEX</strong> execution.
+          </div>
+          <h4>1. All-Plant Yield &amp; Defect Benchmark (<code>TabularQueryTool</code> Multi-Entity Read-Only Query)</h4>
+          <table>
+            <tr><th>Plant (Rows Aggregated)</th><th>2025 Q4 Yield</th><th>2026 Q1 Yield</th><th>QoQ Change</th><th>Q1 Defect Rate</th><th>Q2 Target / Note</th></tr>
+            <tr><td>Ulsan Plant 1 (36 rows)</td><td>94.0%</td><td>94.0%</td><td>0.0%p</td><td>1.5%</td><td>Maintain benchmark rate</td></tr>
+            <tr><td><strong>Ulsan Plant 2 (36 rows)</strong></td><td>91.2%</td><td style="color:#c5221f;"><strong>84.5%</strong></td><td style="color:#c5221f;"><strong>-6.7%p</strong></td><td style="color:#c5221f;"><strong>5.4%</strong></td><td style="color:#137333;"><strong>91.0% (+6.5%p recovery focus)</strong></td></tr>
+            <tr><td>Cheongju Plant (48 rows)</td><td>93.2%</td><td>93.2%</td><td>0.0%p</td><td>1.8%</td><td>Maintain ESS/small cell output</td></tr>
+          </table>
+          <h4>2. Dual Cost &amp; Yield Pressure Diagnosis</h4>
+          <table>
+            <tr><th>Cost Pressure Vector</th><th>Verified Delta</th><th>Financial Impact</th><th>Source</th></tr>
+            <tr><td>Ulsan Plant 2 Gen-3 ramp-up yield</td><td>91.2% → <strong>84.5% (-6.7%p)</strong></td><td>Higher unit scrap &amp; fixed-cost absorption drag</td><td><code>생산라인_실적.csv</code> · <code>원가노트.docx</code></td></tr>
+            <tr><td>Carbonate lithium spot cost</td><td>12.5 → <strong>14.75 USD/kg (+18.0%)</strong></td><td>Primary driver of -2.1%p OPM erosion</td><td><code>배터리원가_분석노트.docx</code> / <code>.pdf</code></td></tr>
+          </table>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--green);">3. Ulsan Plant 2 Q2 Recovery Roadmap</strong><br><br>
+              • Complete nozzle module calibration in May to lift yield from <strong>84.5% → 91.0% (+6.5%p)</strong>.<br>
+              • Combined with lithium LTA hedging, targets Q2 operating margin expansion back to <strong>10.5%</strong>.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--blue-dark);">4. Annual CAPEX (380.0B KRW) Deployment</strong><br><br>
+              • <strong>Progress</strong>: <strong>92.0B KRW (24.2%)</strong> spent in Q1 out of 380.0B annual plan (288.0B remaining).<br>
+              • Prioritizes Ulsan 2 stabilization tooling and Gen-3 capacity for North America / EU contracts.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Tabular Analyzed", val: "120 / 120 Rows" },
+          { label: "Hops Executed", val: "2 Hops" }
+        ]
+      },
+      hybrid_inspect: {
+        query: "Check the ApexAuto UL9540A certification delay footnote clause and verify the KomatsuTech equipment delivery date required for Ulsan Plant 2 May stabilization.",
+        reportTitle: "[NeoVolt] Constrained Hybrid Inspection (FileInspectTool) · Contractual Clause &amp; Vendor Delivery Report",
+        reportMeta: "2-Tier Escalation (Ontology Fast Path + FileInspectTool Deep Path: grounded_read &amp; fallback_grep)  |  OGDA Verified",
+        coreKws: ["ApexAuto", "UL9540A", "Clause", "KomatsuTech", "Delivery"],
+        derivedKws: ["Order Risk", "Q2 Minutes", "Ulsan 2 Yield", "normalized_docs"],
+        usedTools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool", "FileInspectTool", "CrossCheckTool"],
+        nodes: [
+          { id: "C0", kind: "concept", x: 320, y: 36, label: "OGDA Hybrid File Inspection", exp: "Constrained document read + unmodeled long-tail fallback", source: "agentic/planner" },
+          { id: "STRAT", kind: "a_fact", x: 145, y: 145, label: "A: ApexAuto · Ulsan 2", exp: "Verified allowed_source_doc selected via Ontology + Track B", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "ORD", kind: "superseded", x: 505, y: 145, label: "v1 Draft / Temp XLSX (Blocked)", exp: "Pitfall drafts blocked from FileInspectTool reads", source: "2026_1Q_경영실적_초안_v1.pptx" },
+          { id: "FN1", kind: "b_chunk", x: 145, y: 255, label: "[Footnote 1] UL9540A Jun 15", exp: "grounded_read: 15% Q3->Q4 auto-deferral & penalty waiver after June 15", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" },
+          { id: "FN2", kind: "a_table", x: 505, y: 255, label: "[Footnote 2] KomatsuTech May 10", exp: "fallback_grep: coating nozzle module delivery confirmed for May 10", source: "2026_2Q_경영전략_및_수주전망_회의록.docx" }
+        ],
+        edges: [
+          { from: "C0", to: "STRAT", label: "grounded_doc", color: "#1a73e8" },
+          { from: "C0", to: "ORD", label: "excluded_pitfall", color: "#c5221f" },
+          { from: "STRAT", to: "FN1", label: "grounded_read", color: "#137333" },
+          { from: "STRAT", to: "FN2", label: "fallback_grep", color: "#b06000" }
+        ],
+        hops: [
+          { cls: "", title: "Hop 1 (Fast Path) — Verify Allowed Docs &amp; Isolate Pitfall Drafts", tools: ["OntologyExpandTool", "APathFactTool", "BPathRagTool"], detail: "Identified 2Q Strategy Minutes as authoritative while blocking obsolete v1/Temp drafts." },
+          { cls: "hop-2", title: "Hop 2 (Deep Path · grounded_read) — Recover Footnote Contractual Clause", tools: ["FileInspectTool"], detail: "Extracted [Footnote 1] verbatim: UL9540A June 15 deadline, 15% Q3→Q4 deferral, and penalty waiver." },
+          { cls: "hop-2", title: "Hop 3 (Deep Path · fallback_grep) — Capture Unmodeled Vendor 'KomatsuTech'", tools: ["FileInspectTool"], detail: "Matched long-tail entity outside ontology dictionary in [Footnote 2]: May 10 delivery confirmed." }
+        ],
+        superseded: "※ OGDA Isolation: Pitfall drafts (<code>초안_v1.pptx</code>, <code>임시.xlsx</code>) were automatically excluded from file inspection.",
+        reportHtml: `
+          <div class="exec-summary-callout">
+            <strong>Hybrid Inspection Findings:</strong> Reading the ontology-verified <code>normalized_docs/</code> mirror via <code>FileInspectTool</code> recovered two mission-critical footnotes: ① Under <strong>ApexAuto's Gen-3 contract</strong>, if <strong>UL9540A</strong> thermal-runaway certification slips past <strong>June 15, 2026</strong>, <strong>15%</strong> of initial Q3 volume automatically defers to Q4 with <strong>penalties waived</strong>; ② Ulsan Plant 2 stabilization requires <strong>KomatsuTech's</strong> coating nozzle module replacement, confirmed for delivery on <strong>May 10</strong>.
+          </div>
+          <h4>1. Verified Source Excerpts &amp; Audit Modes (<code>FileInspectTool</code>)</h4>
+          <table>
+            <tr><th>Audit Mode</th><th>Verified Source</th><th>Loc / Lines</th><th>Verified Terms &amp; Condition</th></tr>
+            <tr><td><code>grounded_read</code></td><td><code>2Q_경영전략_회의록.docx</code></td><td><code>section_1 (L8-L12)</code></td><td>UL9540A certification deadline <strong>June 15, 2026</strong>; 15% Q3→Q4 auto-deferral &amp; penalty waiver</td></tr>
+            <tr><td><code>fallback_grep</code></td><td><code>2Q_경영전략_회의록.docx</code></td><td><code>section_1 (L9-L13)</code></td><td><strong>KomatsuTech</strong> coating nozzle module confirmed for <strong>May 10 delivery</strong></td></tr>
+          </table>
+          <h4>2. Why OGDA + Constrained File Inspection Beats Pure RAG or Unconstrained Grep</h4>
+          <div class="report-two-col">
+            <div class="report-subcard">
+              <strong style="color:var(--green);">3. Zero Chunking Loss (<code>grounded_read</code>)</strong><br><br>
+              • Contractual clauses at the bottom of strategy minutes are skipped by KPI table extraction, but recovered with exact line citations when deep-read signals appear.
+            </div>
+            <div class="report-subcard">
+              <strong style="color:var(--amber);">4. Bounded Long-Tail Recall (<code>fallback_grep</code>)</strong><br><br>
+              • Unmodeled entities (<code>KomatsuTech</code>) bypass dictionary bottlenecks safely because pitfall drafts remain excluded prior to scanning.
+            </div>
+          </div>
+        `,
+        scorecard: [
+          { label: "Quality Gate", val: "PASS" },
+          { label: "Audit Mode", val: "Grounded + Grep" },
+          { label: "Pitfall Docs Blocked", val: "2 Excluded" }
+        ]
+      }
+    };
+
+    let activeScenarioRun = 0;
+    function renderScenarioReadyState() {
+      document.getElementById("sim-status-badge").textContent = "Ready to Execute";
+      document.getElementById("sim-status-badge").style.color = "var(--amber)";
+      document.getElementById("kw-container").innerHTML = `<span style="font-size:0.82rem; color:var(--muted);">Pick a preset chip above or type a query, then click <strong>▶ Run Scenario</strong> to start traversal.</span>`;
+      document.getElementById("ontology-svg").innerHTML = "";
+      document.getElementById("node-inspector").textContent = "Run a scenario and click any node to view its exp metadata and source.";
+      document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => `
+        <div class="treg-card">
+          <div class="treg-name">${escapeHtml(t.tool_id)}</div>
+          <div class="treg-role">${escapeHtml(getToolRole(t))}</div>
+        </div>`).join("");
+      document.getElementById("hops-container").innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:6px 2px;">Idle. Click <strong>▶ Run Scenario</strong> to trace dynamic tool orchestration.</div>`;
+      document.getElementById("superseded-container").innerHTML = "";
+      document.getElementById("scorecard-container").innerHTML = "";
+      document.getElementById("exec-report-title").textContent = "Executive Intelligence Briefing (Waiting to Run)";
+      document.getElementById("exec-report-meta").textContent = "Click ▶ Run Scenario above to synthesize the grounded report.";
+      document.getElementById("exec-report-body").innerHTML = `<span style="color:var(--muted); font-size:0.87rem;">After keyword expansion, ontology BFS, and multi-hop cross-checking, the 4-section executive briefing will render here.</span>`;
+    }
+
+    async function renderScenario(key, customQuery = null) {
+      const myRun = ++activeScenarioRun;
+      const sc = SCENARIOS[key];
+      const badge = document.getElementById("sim-status-badge");
+      const reportBlock = document.getElementById("exec-report-block");
+      reportBlock.classList.remove("exec-flash");
+
+      document.getElementById("sim-input").value = customQuery !== null ? customQuery : sc.query;
+      document.getElementById("sim-pending-hint").textContent = "";
+
+      badge.textContent = "Running (1/4): Expanding Concepts...";
+      badge.style.color = "var(--amber)";
+      document.getElementById("ontology-svg").innerHTML = "";
+      document.getElementById("hops-container").innerHTML = `<div style="font-size:0.82rem; color:var(--amber);">Stage 1: Expanding query concepts &amp; derivatives...</div>`;
+      document.getElementById("superseded-container").innerHTML = "";
+      document.getElementById("scorecard-container").innerHTML = "";
+      document.getElementById("exec-report-body").innerHTML = `<span style="color:var(--amber); font-size:0.87rem;">Gathering multi-hop grounded evidence before synthesizing report...</span>`;
+
+      document.getElementById("kw-container").innerHTML = `
+        <div class="kw-row"><span style="color:var(--muted);">Core Concepts:</span> ${sc.coreKws.map(k => `<span class="kw-badge kw-core">${escapeHtml(k)}</span>`).join("")}</div>
+        <div class="kw-row"><span style="color:var(--muted);">Derived Terms:</span> ${sc.derivedKws.map(k => `<span class="kw-badge kw-derived">${escapeHtml(k)}</span>`).join("")}</div>
+      `;
+      document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => {
+        const isUsed = t.tool_id === "OntologyExpandTool";
+        return `<div class="treg-card ${isUsed ? "used" : ""}"><div class="treg-name">${isUsed ? "★ " : ""}${escapeHtml(t.tool_id)}</div><div class="treg-role">${escapeHtml(getToolRole(t))}</div></div>`;
+      }).join("");
+      await sleepMs(160); if (myRun !== activeScenarioRun) return;
+
+      badge.textContent = "Running (2/4): Traversing Ontology...";
+      renderSvgGraph(document.getElementById("ontology-svg"), document.getElementById("node-inspector"), sc.nodes, sc.edges);
+      await sleepMs(180); if (myRun !== activeScenarioRun) return;
+
+      badge.textContent = "Running (3/4): Multi-Hop & Cross-Check...";
+      document.getElementById("tool-registry-container").innerHTML = (BUNDLE.tool_registry || []).map(t => {
+        const isUsed = sc.usedTools.includes(t.tool_id);
+        return `<div class="treg-card ${isUsed ? "used" : ""}"><div class="treg-name">${isUsed ? "★ " : ""}${escapeHtml(t.tool_id)}</div><div class="treg-role">${escapeHtml(getToolRole(t))}</div></div>`;
+      }).join("");
+      document.getElementById("hops-container").innerHTML = sc.hops.map(h => `
+        <div class="hop-card ${h.cls}">
+          <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(h.title)}</div>
+          <div style="margin-bottom:4px;">${h.tools.map(t => `<span class="tool-tag">${escapeHtml(t)}</span>`).join("")}</div>
+          <div style="color:var(--text-secondary); font-size:0.81rem;">${escapeHtml(h.detail)}</div>
+        </div>
+      `).join("");
+      document.getElementById("superseded-container").innerHTML = sc.superseded ? `<div class="superseded-banner">${sc.superseded}</div>` : "";
+      document.getElementById("scorecard-container").innerHTML = sc.scorecard.map(c => `
+        <div class="score-cell"><span style="color:var(--muted);">${escapeHtml(c.label)}</span><span class="score-val">${escapeHtml(c.val)}</span></div>
+      `).join("");
+      await sleepMs(180); if (myRun !== activeScenarioRun) return;
+
+      badge.textContent = "✓ Complete · Quality PASS";
+      badge.style.color = "var(--green)";
+      document.getElementById("exec-report-title").textContent = sc.reportTitle;
+      document.getElementById("exec-report-meta").textContent = sc.reportMeta;
+      document.getElementById("exec-report-body").innerHTML = sc.reportHtml;
+      reportBlock.classList.add("exec-flash");
+      setTimeout(() => reportBlock.classList.remove("exec-flash"), 900);
+    }
+
+    document.querySelectorAll("#demo-chips .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const scKey = btn.getAttribute("data-sc");
+        document.querySelectorAll("#demo-chips .chip-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        document.getElementById("sim-input").value = SCENARIOS[scKey].query;
+        document.getElementById("sim-pending-hint").textContent = "Preset loaded into input bar. Click [▶ Run Scenario] on the right to execute.";
+      });
+    });
+
+    document.getElementById("sim-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const rawQ = document.getElementById("sim-input").value.trim();
+      const q = (rawQ || SCENARIOS.exec_multihop.query).toLowerCase();
+      if ((q.includes("ul9540a") || q.includes("komatsu") || q.includes("footnote") || q.includes("clause") || q.includes("delivery") || q.includes("각주") || q.includes("코마츠")) && !q.includes("financial")) {
+        renderScenario("hybrid_inspect", rawQ || null);
+      } else if ((q.includes("conflict") || q.includes("draft") || q.includes("reconcile") || q.includes("excel") || q.includes("충돌")) && !q.includes("lithium")) {
+        renderScenario("conflict_3way", rawQ || null);
+      } else if ((q.includes("ulsan") || q.includes("cheongju") || q.includes("capex") || q.includes("120-row")) && !q.includes("financial")) {
+        renderScenario("plant_strategy", rawQ || null);
+      } else {
+        renderScenario("exec_multihop", rawQ || null);
+      }
+    });
+
+    renderScenarioReadyState();
+
+    // TAB B2: LIVE CLIENT-SIDE STREAMING ENGINE WITH EN->KO SEMANTIC BRIDGE
+    const EN_KO_BRIDGE = [
+      [/financial|performance|results|earnings/i, "재무성과 매출액 영업이익"],
+      [/revenue|sales|top line/i, "매출액"],
+      [/operating profit|ebit|\bop\b/i, "영업이익"],
+      [/net income|net profit/i, "당기순이익"],
+      [/profitability|margin|opm/i, "수익성 영업이익률 원가"],
+      [/lithium|raw material|cost driver/i, "리튬 단가 원가"],
+      [/yield|efficiency/i, "수율"],
+      [/defect|scrap/i, "불량률"],
+      [/ulsan\s*(?:plant\s*)?1|ulsan1/i, "울산1공장"],
+      [/ulsan\s*(?:plant\s*)?2|ulsan2/i, "울산2공장"],
+      [/cheongju/i, "청주공장"],
+      [/plant|factory|line/i, "공장 생산라인"],
+      [/guidance|outlook|target/i, "매출 가이던스 목표 영업이익률 2Q"],
+      [/capex|investment/i, "연간 CAPEX"],
+      [/order|pipeline|risk|delay/i, "수주 리스크 ApexAuto EuroGrid"],
+      [/komatsutech|komatsu/i, "코마츠테크"],
+      [/ul9540a|certification/i, "UL9540A 인증"],
+      [/footnote|clause|condition|waiver|deferral/i, "각주 단서조항 조건"],
+      [/delivery|nozzle|equipment|stabilization/i, "납기 장비 수율"],
+      [/q1|first quarter/i, "2026Q1"],
+      [/q2|second quarter/i, "2026Q2"]
+    ];
+
+    function bridgeEnQuery(query) {
+      const additions = [];
+      for (const [rePat, koStr] of EN_KO_BRIDGE) {
+        if (rePat.test(query)) additions.push(koStr);
+      }
+      return additions.length > 0 ? `${query} ${additions.join(" ")}` : query;
+    }
+
+    const JOSA = ["에서는", "에서도", "으로", "에서", "까지", "부터", "에게", "은", "는", "이", "가", "을", "를", "의", "에", "로", "과", "와", "도", "만"];
+    function tokenizeKo(text) {
+      if (!text) return [];
+      const raw = (text.toLowerCase().match(/[a-z0-9\uac00-\ud7af]+/g) || []).filter(t => t.length > 1 || t.charCodeAt(0) >= 0xac00);
+      const out = [];
+      for (const t of raw) {
+        out.push(t);
+        for (const suf of JOSA) {
+          if (t.endsWith(suf) && t.length > suf.length) {
+            const stem = t.slice(0, -suf.length);
+            if (stem && !out.includes(stem)) out.push(stem);
+            break;
+          }
+        }
+      }
+      return out;
+    }
+
+    function expandKeywordsReal(query) {
+      const bridged = bridgeEnQuery(query);
+      const qLow = bridged.toLowerCase();
+      const qTokens = new Set(tokenizeKo(bridged));
+      const expansions = (BUNDLE.playbook && BUNDLE.playbook.concept_expansions) || {};
+      const aliases = (BUNDLE.playbook && BUNDLE.playbook.aliases) || {};
+      const nodes = BUNDLE.ontology.nodes || [];
+      const edges = BUNDLE.ontology.edges || [];
+      const conceptNodes = nodes.filter(n => n.kind === "concept");
+      const nodeById = Object.fromEntries(nodes.map(n => [n.node_id, n]));
+
+      const core = [];
+      for (const cn of conceptNodes) {
+        const lbl = cn.label;
+        const lblTok = tokenizeKo(lbl);
+        if (qLow.includes(lbl.toLowerCase()) || (lblTok.length > 0 && lblTok.every(t => qTokens.has(t)))) {
+          if (!core.includes(lbl)) core.push(lbl);
+        }
+      }
+      for (const parent of Object.keys(expansions)) {
+        const pTok = tokenizeKo(parent);
+        if (qLow.includes(parent.toLowerCase()) || (pTok.length > 0 && pTok.every(t => qTokens.has(t)))) {
+          if (!core.includes(parent)) core.push(parent);
+        }
+      }
+      for (const [canon, alList] of Object.entries(aliases)) {
+        for (const al of (alList || [])) {
+          if (qLow.includes(String(al).toLowerCase())) {
+            if (!core.includes(canon)) core.push(canon);
+          }
+        }
+      }
+      if (core.length === 0) {
+        tokenizeKo(bridged).slice(0, 5).forEach(t => { if (!core.includes(t)) core.push(t); });
+      }
+
+      const derived = [];
+      const addDer = term => {
+        const clean = String(term || "").trim();
+        if (clean && !core.includes(clean) && !derived.includes(clean) && derived.length < 14) derived.push(clean);
+      };
+
+      for (const ck of core) {
+        (expansions[ck] || []).forEach(ch => addDer(ch));
+        const ckTok = new Set(tokenizeKo(ck));
+        for (const [parent, children] of Object.entries(expansions)) {
+          if (tokenizeKo(parent).some(t => ckTok.has(t))) {
+            (children || []).forEach(ch => addDer(ch));
+          }
+        }
+      }
+
+      const seedConceptIds = new Set(conceptNodes.filter(c => core.includes(c.label)).map(c => c.node_id));
+      for (const e of edges) {
+        if ((e.relation === "derived_from" || e.relation === "caused_by")) {
+          if (seedConceptIds.has(e.src) && nodeById[e.dst]) addDer(nodeById[e.dst].label);
+          if (seedConceptIds.has(e.dst) && nodeById[e.src]) addDer(nodeById[e.src].label);
+        }
+      }
+
+      if (derived.length === 0) {
+        const coreToks = new Set(core.flatMap(tokenizeKo));
+        for (const [parent, children] of Object.entries(expansions)) {
+          const allSide = [parent, ...(children || [])];
+          if (allSide.some(x => tokenizeKo(x).some(t => coreToks.has(t)))) {
+            allSide.forEach(x => addDer(x));
+          }
+        }
+      }
+      if (derived.length === 0) {
+        for (const [parent, children] of Object.entries(expansions)) {
+          if (tokenizeKo(parent).some(t => qTokens.has(t)) || (children || []).some(c => tokenizeKo(c).some(t => qTokens.has(t)))) {
+            addDer(parent);
+            (children || []).forEach(c => addDer(c));
+          }
+        }
+      }
+      return { core, derived, bridged };
+    }
+
+    function runOntologyBfsReal(allTerms, query) {
+      const bridged = bridgeEnQuery(query);
+      const nodes = BUNDLE.ontology.nodes || [];
+      const edges = BUNDLE.ontology.edges || [];
+      const nodeById = Object.fromEntries(nodes.map(n => [n.node_id, n]));
+      const termTok = new Set(allTerms.flatMap(tokenizeKo));
+
+      const seeds = [];
+      for (const n of nodes) {
+        const hay = `${n.label} ${n.exp}`.toLowerCase();
+        const hTok = tokenizeKo(hay);
+        if (allTerms.some(t => t.length >= 2 && hay.includes(t.toLowerCase())) || hTok.some(t => termTok.has(t))) {
+          seeds.push(n.node_id);
+        }
+      }
+
+      const visited = new Set(seeds);
+      let frontier = [...seeds];
+      for (let hop = 0; hop < 2; hop++) {
+        const nextF = [];
+        for (const uid of frontier) {
+          for (const e of edges) {
+            const nbr = e.src === uid ? e.dst : (e.dst === uid ? e.src : null);
+            if (nbr && !visited.has(nbr)) {
+              visited.add(nbr);
+              nextF.push(nbr);
+            }
+          }
+        }
+        frontier = nextF;
+      }
+
+      const supDsts = new Set(edges.filter(e => e.relation === "supersedes").map(e => e.dst));
+      const activeFacts = [], supersededFacts = [], aTables = [], bNodes = [], concepts = [];
+      const qTokSet = new Set(tokenizeKo(`${bridged} ${allTerms.join(" ")}`));
+
+      for (const nid of visited) {
+        const n = nodeById[nid];
+        if (!n) continue;
+        if (n.kind === "a_fact") {
+          const pl = n.payload || {};
+          const scoreTxt = `${n.label} ${n.exp}`.toLowerCase();
+          const relScore = tokenizeKo(scoreTxt).filter(t => qTokSet.has(t)).length + (pl.status === "confirmed" ? 1 : 0);
+          const rec = Object.assign({ _relScore: relScore }, pl, { node_id: n.node_id, label: n.label, exp: n.exp, source_doc: n.source_doc, loc: n.loc, status: n.status, as_of: n.as_of });
+          if (supDsts.has(n.node_id)) supersededFacts.push(rec);
+          else activeFacts.push(rec);
+        } else if (n.kind === "a_table") aTables.push(n.payload || n);
+        else if (n.kind === "b_chunk") bNodes.push(n);
+        else if (n.kind === "concept") concepts.push(n);
+      }
+
+      activeFacts.sort((a, b) => (b._relScore - a._relScore));
+      const subEdges = edges.filter(e => visited.has(e.src) && visited.has(e.dst));
+      return { visitedCount: visited.size, edgeCount: subEdges.length, concepts, activeFacts, supersededFacts, aTables, bNodes, subEdges };
+    }
+
+    function buildDynamicSvgNodes(ontRes, coreKws, bChunks) {
+      const svgNodes = [];
+      const svgEdges = [];
+      svgNodes.push({ id: "ROOT", kind: "concept", x: 320, y: 34, label: `Query: ${coreKws.slice(0, 2).join(" · ") || "Exploration"}`, exp: `BFS Traversed: ${ontRes.visitedCount} nodes / ${ontRes.edgeCount} edges`, source: "query" });
+
+      const pickConcepts = ontRes.concepts.slice(0, 3);
+      const cxPositions = pickConcepts.length === 1 ? [320] : (pickConcepts.length === 2 ? [190, 450] : [125, 320, 515]);
+      pickConcepts.forEach((c, idx) => {
+        svgNodes.push({ id: c.node_id, kind: "concept", x: cxPositions[idx], y: 112, label: c.label, exp: c.exp, source: "OntologyStore" });
+        svgEdges.push({ from: "ROOT", to: c.node_id, label: "derived_from", color: "#5e35b1" });
+      });
+
+      const factSlots = ontRes.activeFacts.slice(0, 2);
+      const supSlot = ontRes.supersededFacts[0] || null;
+      const bSlot = bChunks[0] || ontRes.bNodes[0] || null;
+      const tSlot = ontRes.aTables[0] || null;
+
+      if (factSlots[0]) {
+        const f0 = factSlots[0];
+        svgNodes.push({ id: f0.node_id, kind: "a_fact", x: 110, y: 202, label: `${f0.key}: ${f0.value}`, exp: f0.exp, source: f0.source_doc });
+        if (pickConcepts[0]) svgEdges.push({ from: pickConcepts[0].node_id, to: f0.node_id, label: "has_metric", color: "#1a73e8" });
+      }
+      if (supSlot) {
+        svgNodes.push({ id: supSlot.node_id, kind: "superseded", x: 110, y: 278, label: `[Excluded] ${supSlot.key}: ${supSlot.value}`, exp: supSlot.exp, source: supSlot.source_doc });
+        if (factSlots[0]) svgEdges.push({ from: factSlots[0].node_id, to: supSlot.node_id, label: "supersedes", color: "#c5221f" });
+      }
+      if (factSlots[1]) {
+        const f1 = factSlots[1];
+        svgNodes.push({ id: f1.node_id, kind: "a_fact", x: 320, y: 202, label: `${f1.key}: ${f1.value}`, exp: f1.exp, source: f1.source_doc });
+        const parentC = pickConcepts[1] || pickConcepts[0];
+        if (parentC) svgEdges.push({ from: parentC.node_id, to: f1.node_id, label: "has_metric", color: "#1a73e8" });
+      }
+      if (bSlot) {
+        svgNodes.push({ id: bSlot.chunk_id || bSlot.node_id, kind: "b_chunk", x: 520, y: 202, label: `B: ${String(bSlot.source_doc || "").slice(0, 14)}`, exp: bSlot.text || bSlot.exp, source: bSlot.source_doc });
+        const parentC = pickConcepts[pickConcepts.length - 1];
+        if (parentC) svgEdges.push({ from: parentC.node_id, to: bSlot.chunk_id || bSlot.node_id, label: "related_to", color: "#137333" });
+      }
+      if (tSlot) {
+        svgNodes.push({ id: tSlot.node_id, kind: "a_table", x: 425, y: 278, label: `TBL: 120-Row DB`, exp: tSlot.exp, source: tSlot.source_doc });
+        const parentC = pickConcepts[pickConcepts.length - 1];
+        if (parentC) svgEdges.push({ from: parentC.node_id, to: tSlot.node_id, label: "has_metric", color: "#b06000" });
+      }
+      return { svgNodes, svgEdges };
+    }
+
+    function runBPathSearchReal(searchQuery) {
+      const qTok = new Set(tokenizeKo(bridgeEnQuery(searchQuery)));
+      const scored = (BUNDLE.b_chunks || []).map(ch => {
+        const cTok = tokenizeKo(ch.text);
+        let hits = 0;
+        for (const t of qTok) if (cTok.includes(t)) hits += 1;
+        return Object.assign({ score: hits }, ch);
+      }).filter(x => x.score > 0);
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 4);
+    }
+
+    function runTabularQueryReal(query, bChunks) {
+      const bridged = bridgeEnQuery(query);
+      const rows = BUNDLE.tabular_rows || [];
+      if (rows.length === 0) return null;
+      const plants = Array.from(new Set(rows.map(r => r.plant)));
+      const matchedPlants = plants.filter(p => bridged.includes(p) || bridged.includes(p.replace("공장", "")));
+      const bText = bChunks.map(c => c.text).join(" ");
+      const fallbackPlant = matchedPlants.length === 0 ? plants.find(p => bText.includes(p)) : null;
+      const targetPlants = matchedPlants.length > 0 ? matchedPlants : (fallbackPlant ? [fallbackPlant] : plants);
+
+      return targetPlants.map(pl => {
+        const pRows = rows.filter(r => r.plant === pl);
+        const buckets = {};
+        for (const r of pRows) {
+          const m = /^(\d{4})-(\d{2})$/.exec(r.month);
+          const qKey = m ? `${m[1]}Q${Math.floor((parseInt(m[2], 10) - 1) / 3) + 1}` : r.month;
+          if (!buckets[qKey]) buckets[qKey] = [];
+          buckets[qKey].push(r);
+        }
+        const groups = {};
+        for (const gk of Object.keys(buckets).sort()) {
+          const arr = buckets[gk];
+          groups[gk] = {
+            count: arr.length,
+            avg_yield_pct: Number((arr.reduce((s, x) => s + x.yield_pct, 0) / arr.length).toFixed(1)),
+            avg_defect_rate_pct: Number((arr.reduce((s, x) => s + x.defect_rate_pct, 0) / arr.length).toFixed(1)),
+            avg_output_mwh: Number((arr.reduce((s, x) => s + x.output_mwh, 0) / arr.length).toFixed(1))
+          };
+        }
+        return { plant: pl, matchedRows: pRows.length, totalRows: rows.length, groups };
+      });
+    }
+
+    function runDeriveOpsReal(activeFacts) {
+      const derived = [], seen = new Set(), byKey = {};
+      for (const f of activeFacts) {
+        const k = f.key || "";
+        const kAsOf = `${k}|${f.as_of || ""}`;
+        if (!k || seen.has(kAsOf)) continue;
+        if (typeof f.numeric_value === "number") {
+          seen.add(kAsOf);
+          byKey[k] = f;
+          if (typeof f.prev_numeric_value === "number" && f.prev_numeric_value !== 0) {
+            derived.push({
+              key: k, as_of: f.as_of || "", prev_as_of: f.prev_as_of || "Prev",
+              current: f.numeric_value, previous: f.prev_numeric_value, unit: f.unit || "",
+              qoq_pct: Number((((f.numeric_value - f.prev_numeric_value) / f.prev_numeric_value) * 100).toFixed(1)),
+              qoq_delta: Number((f.numeric_value - f.prev_numeric_value).toFixed(2)),
+              source_doc: f.source_doc, loc: f.loc
+            });
+          }
+        }
+      }
+      if (byKey["매출액"] && byKey["영업이익"]) {
+        const r = byKey["매출액"], op = byKey["영업이익"];
+        if (r.numeric_value && op.numeric_value !== undefined) {
+          const curM = (op.numeric_value / r.numeric_value) * 100;
+          const prevM = (r.prev_numeric_value && op.prev_numeric_value !== undefined) ? (op.prev_numeric_value / r.prev_numeric_value) * 100 : null;
+          derived.push({
+            key: "영업이익률 (OPM)", as_of: op.as_of || "", prev_as_of: op.prev_as_of || "Prev",
+            current: Number(curM.toFixed(1)), previous: prevM !== null ? Number(prevM.toFixed(1)) : null,
+            unit: "%", qoq_pct: null, qoq_delta: prevM !== null ? Number((curM - prevM).toFixed(1)) : null,
+            source_doc: op.source_doc, loc: op.loc
+          });
+        }
+      }
+      return derived;
+    }
+
+    const FI_STOPWORDS = new Set(["what", "when", "where", "how", "about", "the", "and", "for", "with", "are", "date", "show", "check", "알려줘", "어떻게", "뭐야", "있는지", "있어", "관련", "대해", "대한", "비교", "정리", "요약", "언제야", "언제", "얼마", "얼마야", "무엇", "어디", "경우", "장비", "일정", "내용", "확인", "결과"]);
+    const FI_DEEP_RE = /각주|단서|조항|조건|예외|기한|페널티|납기|전제|인증|세부|계약|리스크|clause|footnote|condition|deadline|waiver|deferral|delivery|certification/i;
+
+    function tokenizeStemsKo(text) {
+      if (!text) return [];
+      const raw = (text.toLowerCase().match(/[a-z0-9\uac00-\ud7af]+/g) || []).filter(t => t.length > 1 || t.charCodeAt(0) >= 0xac00);
+      const out = [];
+      for (const t of raw) {
+        let stem = t;
+        for (const suf of JOSA) {
+          if (t.endsWith(suf) && t.length > suf.length + 1) {
+            stem = t.slice(0, -suf.length);
+            break;
+          }
+        }
+        if (stem && !out.includes(stem)) out.push(stem);
+      }
+      return out;
+    }
+
+    function runFileInspectReal(query, ontRes, bChunks, preDerivedTerms) {
+      const bridged = bridgeEnQuery(query);
+      const normDocs = BUNDLE.normalized_docs || {};
+      const supDocs = new Set(BUNDLE.superseded_source_docs || []);
+      const qStems = tokenizeStemsKo(bridged).filter(t => t.length >= 2 && !FI_STOPWORDS.has(t));
+      const allDocs = Object.keys(normDocs);
+      if (allDocs.length === 0) return null;
+
+      const verifiedDocs = [];
+      const seenDoc = new Set();
+      for (const item of [...(ontRes.activeFacts || []), ...(bChunks || [])]) {
+        const sd = String(item.source_doc || "").trim();
+        if (sd && !supDocs.has(sd) && !seenDoc.has(sd)) {
+          seenDoc.add(sd);
+          verifiedDocs.push(sd);
+        }
+      }
+
+      const evBlob = [
+        ...(ontRes.activeFacts || []).map(f => `${f.key} ${f.value} ${f.exp}`),
+        ...(bChunks || []).map(c => c.text)
+      ].join(" ").toLowerCase();
+      const missingToks = qStems.filter(t => !evBlob.includes(t.toLowerCase()));
+
+      const wantsDeep = FI_DEEP_RE.test(query) || FI_DEEP_RE.test(bridged);
+      const needsFallback = (ontRes.activeFacts.length === 0 && bChunks.length === 0) || missingToks.length > 0;
+      if (!wantsDeep && !needsFallback) return null;
+
+      const scanDocList = (docList, modeLabel, searchTerms) => {
+        const hits = [];
+        const inspected = [];
+        for (const docName of docList) {
+          const entry = normDocs[docName];
+          if (!entry || entry.is_superseded || supDocs.has(docName)) continue;
+          inspected.push(docName);
+          const lines = entry.lines || [];
+          let curLoc = "body";
+          const scored = [];
+          lines.forEach((ln, idx) => {
+            const st = String(ln || "").trim();
+            if (st.startsWith("[loc:") && st.endsWith("]")) {
+              curLoc = st.slice(5, -1).trim() || "body";
+              return;
+            }
+            if (!st || st.startsWith("# Source Document:") || st.startsWith("tags:")) return;
+            const low = st.toLowerCase();
+            const matched = searchTerms.filter(t => low.includes(t.toLowerCase()));
+            if (matched.length > 0) {
+              const sc = matched.length + matched.filter(t => t.length >= 4).length * 0.4;
+              scored.push({ idx, sc, loc: curLoc, matched });
+            }
+          });
+          scored.sort((a, b) => b.sc - a.sc);
+          const covered = new Set();
+          for (const item of scored) {
+            if (covered.has(item.idx)) continue;
+            const start = Math.max(0, item.idx - 2);
+            const end = Math.min(lines.length - 1, item.idx + 2);
+            for (let k = start; k <= end; k++) covered.add(k);
+            const excerpt = lines.slice(start, end + 1).filter(x => String(x).trim()).join("\n");
+            hits.push({
+              source_doc: docName,
+              loc: item.loc,
+              line_start: start + 1,
+              line_end: end + 1,
+              score: Number(item.sc.toFixed(2)),
+              matched_terms: Array.from(new Set(item.matched)),
+              excerpt
+            });
+          }
+        }
+        hits.sort((a, b) => b.score - a.score);
+        return { mode: modeLabel, inspected, excluded: Array.from(supDocs), hits: hits.slice(0, 5) };
+      };
+
+      const groundedTerms = Array.from(new Set([...qStems, ...(preDerivedTerms || [])]));
+      if (wantsDeep && verifiedDocs.length > 0) {
+        const res = scanDocList(verifiedDocs, "grounded_read", groundedTerms);
+        if (res.hits.length > 0) return res;
+      }
+      const fallbackTerms = Array.from(new Set([...(missingToks.length ? missingToks : qStems), ...(preDerivedTerms || [])]));
+      return scanDocList(allDocs.filter(d => !supDocs.has(d)), "fallback_grep", fallbackTerms);
+    }
+
+    let activeLiveRunId = 0;
+    function setLiveStage(cur, doneSet) {
+      document.querySelectorAll("#live-stages .stage-pill").forEach(el => {
+        const st = el.getAttribute("data-st");
+        el.classList.remove("running", "done");
+        if (doneSet.has(st)) el.classList.add("done");
+        else if (st === cur) el.classList.add("running");
+      });
+    }
+    function appendSseLog(cls, tag, msg) {
+      const el = document.getElementById("sse-console");
+      const div = document.createElement("div");
+      div.className = `sse-line ${cls}`;
+      div.innerHTML = `<span class="sse-tag">[${escapeHtml(tag)}]</span><span>${escapeHtml(msg)}</span>`;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
+    }
+    function renderLiveToolStrip(usedTools) {
+      document.getElementById("live-treg-strip").innerHTML = (BUNDLE.tool_registry || []).map(t => {
+        const isOn = usedTools.includes(t.tool_id);
+        return `<div class="treg-card ${isOn ? "used" : ""}"><div class="treg-name">${isOn ? "★ " : ""}${escapeHtml(t.tool_id)}</div><div class="treg-role">${escapeHtml(getToolRole(t))}</div></div>`;
+      }).join("");
+    }
+    renderLiveToolStrip([]);
+
+    async function runLiveStreamingEngine(query) {
+      const myRun = ++activeLiveRunId;
+      const tStart = performance.now();
+      const done = new Set();
+      const usedTools = [];
+
+      document.getElementById("live-pending-hint").textContent = "";
+      document.getElementById("sse-console").innerHTML = "";
+      document.getElementById("live-ontology-svg").innerHTML = "";
+      document.getElementById("live-node-inspector").textContent = "Running Ontology BFS... clickable nodes will appear shortly.";
+      document.getElementById("live-superseded").innerHTML = "";
+      document.getElementById("live-scorecard").innerHTML = "";
+      document.getElementById("live-evidence-body").innerHTML = "<span style='color:var(--muted);'>Executing deterministic core engine...</span>";
+      document.getElementById("live-timer").textContent = "Streaming...";
+      document.getElementById("live-score-badge").textContent = "Running";
+      renderLiveToolStrip([]);
+
+      setLiveStage("accepted", done);
+      const { core, derived, bridged } = expandKeywordsReal(query);
+      const qToks = tokenizeKo(bridged);
+      appendSseLog("ev-ont", "event: accepted", `Query tokenized (+ EN→KO concept bridge): [${qToks.slice(0, 10).join(", ")}]`);
+      await sleepMs(180); if (myRun !== activeLiveRunId) return;
+      done.add("accepted");
+
+      setLiveStage("keyword_expand", done);
+      document.getElementById("live-kw-container").innerHTML = `
+        <div class="kw-row"><span style="color:var(--muted);">Core Concepts:</span> ${core.map(k => `<span class="kw-badge kw-core">${escapeHtml(k)}</span>`).join("")}</div>
+        <div class="kw-row"><span style="color:var(--muted);">Derived Metrics:</span> ${derived.map(k => `<span class="kw-badge kw-derived">${escapeHtml(k)}</span>`).join("")}</div>
+      `;
+      appendSseLog("ev-kw", "event: keyword_expand", `core=[${core.join(", ")}] → derived(${derived.length})=[${derived.join(", ")}]`);
+      await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      done.add("keyword_expand");
+
+      setLiveStage("ontology_network", done);
+      const ontRes = runOntologyBfsReal([...core, ...derived], query);
+      usedTools.push("OntologyExpandTool");
+      renderLiveToolStrip(usedTools);
+      const preGraph = buildDynamicSvgNodes(ontRes, core, []);
+      renderSvgGraph(document.getElementById("live-ontology-svg"), document.getElementById("live-node-inspector"), preGraph.svgNodes, preGraph.svgEdges);
+      const totalNodes = (BUNDLE.batch_summary && BUNDLE.batch_summary.nodes_count) || (BUNDLE.ontology.nodes || []).length || 77;
+      const totalEdges = (BUNDLE.batch_summary && BUNDLE.batch_summary.edges_count) || (BUNDLE.ontology.edges || []).length || 457;
+      appendSseLog("ev-ont", "event: ontology_network", `OntologyStore(${totalNodes} nodes/${totalEdges} edges) 2-Hop BFS: visited=${ontRes.visitedCount}, edges=${ontRes.edgeCount}, activeFacts=${ontRes.activeFacts.length}, supersededExcluded=${ontRes.supersededFacts.length}`);
+      await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      done.add("ontology_network");
+
+      setLiveStage("hop_1", done);
+      usedTools.push("APathFactTool");
+      renderLiveToolStrip(usedTools);
+      appendSseLog("ev-hop", "event: hop_start (Hop 1)", "Scheduled Tools: [OntologyExpandTool, APathFactTool]");
+      const preDerived = runDeriveOpsReal(ontRes.activeFacts);
+      appendSseLog("ev-hop", "event: hop_result (Hop 1)", `Top confirmed facts: ${ontRes.activeFacts.slice(0, 4).map(f => `${f.key}=${f.value}`).join(", ") || "none"}`);
+      await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      done.add("hop_1");
+
+      const divergent = preDerived.some(d => (d.qoq_pct || 0) > 0) && preDerived.some(d => (d.qoq_pct || 0) < 0);
+      const hasTabular = ontRes.aTables.length > 0 || /yield|defect|plant|ulsan|cheongju|수율|불량|공장/i.test(query);
+      const needsCausal = divergent || /why|cause|driver|risk|order|guidance|compare|trend|capex|apexauto|원인|리스크|수주|가이던스|비교/i.test(query);
+      let bChunks = runBPathSearchReal([...core, ...derived, query].join(" "));
+      let tabResults = null;
+
+      if (needsCausal || hasTabular) {
+        setLiveStage("replan", done);
+        const reason = divergent ? "Metric divergence detected (Rev↑ vs OP↓)" : (hasTabular ? "Large table_meta (120 rows) matched" : "Causal/strategy multi-hop query detected");
+        usedTools.push("BPathRagTool");
+        if (hasTabular) usedTools.push("TabularQueryTool");
+        renderLiveToolStrip(usedTools);
+        appendSseLog("ev-hop", "event: replan (Hop 2 added)", `${reason} → Dynamically added [BPathRagTool${hasTabular ? ", TabularQueryTool" : ""}]`);
+        await sleepMs(220); if (myRun !== activeLiveRunId) return;
+
+        if (hasTabular) tabResults = runTabularQueryReal(query, bChunks);
+        const dynGraph = buildDynamicSvgNodes(ontRes, core, bChunks);
+        renderSvgGraph(document.getElementById("live-ontology-svg"), document.getElementById("live-node-inspector"), dynGraph.svgNodes, dynGraph.svgEdges);
+        appendSseLog("ev-hop", "event: hop_result (Hop 2)", `Retrieved ${bChunks.length} B-chunks & updated graph${tabResults ? ` · 120-row DB [${tabResults.map(t => `${t.plant}:${t.matchedRows} rows`).join(", ")}]` : ""}`);
+        await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      } else {
+        const dynGraph = buildDynamicSvgNodes(ontRes, core, bChunks);
+        renderSvgGraph(document.getElementById("live-ontology-svg"), document.getElementById("live-node-inspector"), dynGraph.svgNodes, dynGraph.svgEdges);
+      }
+      done.add("replan");
+
+      let fileInspectRes = null;
+      const fiCandidate = runFileInspectReal(query, ontRes, bChunks, []);
+      if (fiCandidate && (fiCandidate.hits.length > 0 || fiCandidate.mode === "fallback_grep")) {
+        fileInspectRes = fiCandidate;
+        setLiveStage("file_inspect", done);
+        usedTools.push("FileInspectTool");
+        renderLiveToolStrip(usedTools);
+        appendSseLog("ev-hop", `event: file_inspect (${fiCandidate.mode})`, `Inspected verified docs=[${fiCandidate.inspected.slice(0, 3).join(", ")}] · Pitfalls excluded=[${fiCandidate.excluded.join(", ")}] · hits=${fiCandidate.hits.length}`);
+        await sleepMs(220); if (myRun !== activeLiveRunId) return;
+      }
+      done.add("file_inspect");
+
+      setLiveStage("cross_check", done);
+      usedTools.push("CrossCheckTool");
+      renderLiveToolStrip(usedTools);
+      const finalDerived = runDeriveOpsReal(ontRes.activeFacts);
+      appendSseLog("ev-cc", "event: cross_check", `CrossCheckTool + derive.OPS computed ${finalDerived.length} deterministic metrics (0 LLM calls)`);
+      await sleepMs(180); if (myRun !== activeLiveRunId) return;
+      done.add("cross_check");
+
+      if (ontRes.supersededFacts.length > 0) {
+        document.getElementById("live-superseded").innerHTML = `<div class="superseded-banner">※ Live <code>supersedes</code> Audit (${ontRes.supersededFacts.length} excluded): ${ontRes.supersededFacts.slice(0, 4).map(s => `<code>${escapeHtml(s.source_doc)}</code> (${escapeHtml(s.key)}=${escapeHtml(s.value)})`).join(", ")}</div>`;
+      }
+
+      let evHtml = "";
+      if (finalDerived.length > 0) {
+        evHtml += `<h4>1. Deterministic <code>derive.OPS</code> Metrics (Confirmed Track-A Facts)</h4><table><tr><th>Metric</th><th>Previous</th><th>Current</th><th>Delta</th><th>Source Doc</th></tr>`;
+        for (const dm of finalDerived) {
+          const deltaS = dm.qoq_pct !== null ? `${dm.qoq_pct > 0 ? "+" : ""}${dm.qoq_pct}%` : (dm.qoq_delta !== null ? `${dm.qoq_delta > 0 ? "+" : ""}${dm.qoq_delta}%p` : "-");
+          evHtml += `<tr><td>${escapeHtml(dm.key)}</td><td>${dm.previous}${escapeHtml(dm.unit)} (${escapeHtml(dm.prev_as_of)})</td><td><strong>${dm.current}${escapeHtml(dm.unit)}</strong></td><td><strong>${deltaS}</strong></td><td><code>${escapeHtml(dm.source_doc)}</code></td></tr>`;
+        }
+        evHtml += `</table>`;
+      } else if (ontRes.activeFacts.length > 0) {
+        evHtml += `<h4>1. Confirmed / Active Track-A Facts (Top ${Math.min(8, ontRes.activeFacts.length)})</h4><table><tr><th>key</th><th>value</th><th>status</th><th>as_of</th><th>source_doc</th></tr>`;
+        ontRes.activeFacts.slice(0, 8).forEach(f => {
+          evHtml += `<tr><td><strong>${escapeHtml(f.key)}</strong></td><td>${escapeHtml(f.value)}</td><td>${escapeHtml(f.status)}</td><td>${escapeHtml(f.as_of)}</td><td><code>${escapeHtml(f.source_doc)}</code></td></tr>`;
+        });
+        evHtml += `</table>`;
+      }
+
+      if (tabResults && tabResults.length > 0) {
+        evHtml += `<h4>2. <code>TabularQueryTool</code> 120-Row Production DB Live Aggregation</h4><table><tr><th>Plant</th><th>2025 Q4 Yield</th><th>2026 Q1 Yield</th><th>2026 Q1 Defect Rate</th><th>Rows Filtered</th></tr>`;
+        for (const tr of tabResults) {
+          const g25 = tr.groups["2025Q4"] || {}, g26 = tr.groups["2026Q1"] || {};
+          evHtml += `<tr><td><strong>${escapeHtml(tr.plant)}</strong></td><td>${g25.avg_yield_pct !== undefined ? g25.avg_yield_pct + "%" : "-"}</td><td><strong>${g26.avg_yield_pct !== undefined ? g26.avg_yield_pct + "%" : "-"}</strong></td><td>${g26.avg_defect_rate_pct !== undefined ? g26.avg_defect_rate_pct + "%" : "-"}</td><td>${tr.matchedRows} / ${tr.totalRows}</td></tr>`;
+        }
+        evHtml += `</table>`;
+      }
+
+      if (bChunks.length > 0) {
+        evHtml += `<h4>3. Matched Track-B Narrative Chunks (Top ${bChunks.length} Verbatim Citations)</h4><ul style="padding-left:18px;">`;
+        bChunks.forEach(ch => {
+          evHtml += `<li style="font-size:0.84rem; margin-bottom:4px; color:var(--text-secondary);">${escapeHtml(ch.text)} (<code>${escapeHtml(ch.source_doc)}</code>)</li>`;
+        });
+        evHtml += `</ul>`;
+      }
+
+      if (fileInspectRes && fileInspectRes.hits.length > 0) {
+        evHtml += `<h4>4. <code>FileInspectTool</code> Normalized Mirror Excerpts (<span style="color:var(--amber);">audit_mode: ${escapeHtml(fileInspectRes.mode)}</span> · ${fileInspectRes.excluded.length} Pitfall Docs Blocked)</h4>`;
+        evHtml += `<table><tr><th>source_doc</th><th>Loc / Lines</th><th>Matched Terms</th><th>Normalized Mirror Excerpt (Chunking-Loss Recovery)</th></tr>`;
+        for (const h of fileInspectRes.hits) {
+          evHtml += `<tr><td><code>${escapeHtml(h.source_doc)}</code></td><td><code>${escapeHtml(h.loc)}</code><br>L${h.line_start}-L${h.line_end}</td><td>${h.matched_terms.map(t => `<code>${escapeHtml(t)}</code>`).join(" ")}</td><td style="font-size:0.81rem; color:var(--text); white-space:pre-wrap;">${escapeHtml(h.excerpt)}</td></tr>`;
+        }
+        evHtml += `</table>`;
+      }
+
+      document.getElementById("live-evidence-body").innerHTML = evHtml || "<p>No matching grounded evidence found.</p>";
+
+      done.add("done");
+      setLiveStage("done", done);
+      const elapsed = Math.round(performance.now() - tStart);
+      document.getElementById("live-timer").textContent = `Done (${elapsed}ms)`;
+      document.getElementById("live-score-badge").textContent = "Quality PASS (Core Evidence Only)";
+      appendSseLog("ev-cc", "event: done", `Stream complete (${elapsed}ms) · BFS=${ontRes.visitedCount} nodes, Active=${ontRes.activeFacts.length}, Excluded=${ontRes.supersededFacts.length}`);
+      document.getElementById("live-scorecard").innerHTML = `
+        <div class="score-cell"><span style="color:var(--muted);">Quality Gate</span><span class="score-val">PASS</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">BFS Subgraph</span><span class="score-val">${ontRes.visitedCount} Nodes / ${ontRes.edgeCount} Edges</span></div>
+        <div class="score-cell"><span style="color:var(--muted);">Superseded Blocked</span><span class="score-val">${ontRes.supersededFacts.length} Excluded</span></div>
+      `;
+    }
+
+    document.querySelectorAll("#live-quick-chips .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#live-quick-chips .chip-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        document.getElementById("live-input").value = btn.getAttribute("data-lq");
+        document.getElementById("live-pending-hint").textContent = "Preset loaded into input bar. Click [⚡ Run Live Core Engine] on the right to execute.";
+      });
+    });
+
+    document.getElementById("live-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = document.getElementById("live-input").value.trim() || "Compare Cheongju Plant and Ulsan Plant 2 yields in Q1 2026";
+      runLiveStreamingEngine(q);
+    });
+  </script>
+</body>
+</html>

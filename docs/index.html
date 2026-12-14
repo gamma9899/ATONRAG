@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ATON-RAG | Agentic Tool-Orchestrated Ontology Network RAG</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ATON-RAG | Dual-Track Ontology & Hybrid FileInspect Agentic RAG" />
+  <meta property="og:description" content="형식 무관 Dual-Track(JSON+exp / RAG) · OGDA 경량 온톨로지 · Data Caveats · 6종 Tool Registry(FileInspectTool) 동적 멀티홉 엔터프라이즈 RAG 아키텍처" />
+  <meta property="og:url" content="https://gamma9899.github.io/ATONRAG/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -75,6 +79,14 @@
     .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.87rem; font-weight: 500; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px; font-family: var(--mono); font-size: 0.74rem;
+    }
+    .lang-item { padding: 2px 8px; border-radius: 4px; color: var(--muted); font-weight: 600; }
+    a.lang-item:hover { color: var(--blue-dark); background: rgba(255, 255, 255, 0.7); text-decoration: none; }
+    .lang-item.active { background: var(--bg-card); color: var(--blue-dark); box-shadow: var(--shadow-xs); }
 
     /* Hero */
     .hero {
@@ -421,6 +433,10 @@
         <a href="#workspace">배치 / 실시간 기술 데모</a>
         <a href="#architecture">아키텍처</a>
         <a href="https://github.com/gamma9899/ATONRAG" target="_blank">GitHub</a>
+        <span class="lang-switch" aria-label="Language switcher">
+          <span class="lang-item active">KO</span>
+          <a class="lang-item" href="./en/">EN</a>
+        </span>
       </div>
     </div>
   </nav>
