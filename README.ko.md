@@ -114,7 +114,23 @@ ATONRAG/
 
 ## 🚀 빠른 시작 (Quick Start)
 
-### 1. 환경 구축 및 의존성 설치
+### 🤖 방법 A: 에이전틱 설치 (Antigravity · Claude Code · Cursor · Codex)
+
+아래 프롬프트를 AI 코딩 에이전트에 그대로 복사해 붙여넣으면 저장소 클론, 의존성 설치, NeoVolt 가상 코퍼스 생성, 122개 테스트 검증, 배치 소화 및 로컬 웹 서버 기동까지 자동으로 수행합니다.
+
+```text
+https://github.com/gamma9899/ATONRAG.git 레포지토리를 클론해서 로컬에 ATON-RAG를 설치·검증해줘:
+1. `uv sync` 실행 및 `cp .env.example .env` 생성
+2. `uv run python eval/fixtures/neovolt/generate_neovolt_fixtures.py`로 NeoVolt 9종 가상 코퍼스 생성
+3. `uv run python -m pytest tests/ -v` 실행하여 전체 122개 테스트 통과(`122 passed`) 확인
+4. Dual-Track + 온톨로지 + Data Caveats v2 배치 소화 실행:
+   `uv run python eval/batch_ingest.py --agent-id neovolt --mode v2 --manifest eval/fixtures/neovolt/neovolt_manifest.json --golden-set eval/fixtures/neovolt/neovolt_golden_set.json --pipeline playbooks/neovolt.pipeline.yaml`
+5. `uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000`으로 로컬 웹 앱 실행 후 접속 경로(`http://localhost:8000`)와 `.env` API 키 설정 방법 안내해줘.
+```
+
+### 💻 방법 B: 일반 CLI 수동 설치
+
+#### 1. 환경 구축 및 의존성 설치
 
 ```bash
 git clone https://github.com/gamma9899/ATONRAG.git
@@ -123,7 +139,9 @@ uv sync
 cp .env.example .env
 ```
 
-### 2. 가상 코퍼스 생성 및 전체 테스트 실행 (122개 테스트 100% 통과)
+> **선택형 고성능 PDF / OCR 파서**: 기본 설치는 경량화를 위해 내장 Office XML 파서 + `pypdf`(`parse_harness`)만 포함합니다. 스캔 PDF나 고난도 레이아웃 OCR이 필요할 때는 `uv pip install docling`만 추가 설치하면 `parse_harness/parse_client.py`가 자동으로 IBM Docling을 우선 연동합니다.
+
+#### 2. 가상 코퍼스 생성 및 전체 테스트 실행 (122개 테스트 100% 통과)
 
 ```bash
 # NeoVolt 9종 가상 코퍼스(pptx×2, xlsx×2, pdf, docx×2[각주 포함], 120행 csv/sqlite RDB, 불완전 골든셋) 생성
@@ -137,7 +155,7 @@ uv run python -m pytest tests/ -v
 ======================= 122 passed =======================
 ```
 
-### 3. Dual-Track + 온톨로지 배치 소화 CLI 실행
+#### 3. Dual-Track + 온톨로지 배치 소화 CLI 실행
 
 ```bash
 uv run python eval/batch_ingest.py \
@@ -148,7 +166,7 @@ uv run python eval/batch_ingest.py \
   --pipeline playbooks/neovolt.pipeline.yaml
 ```
 
-### 4. 대화형 웹 앱 실행 (온톨로지 네트워크 & 멀티홉 실시간 추적)
+#### 4. 대화형 웹 앱 실행 (온톨로지 네트워크 & 멀티홉 실시간 추적)
 
 ```bash
 uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000 --reload

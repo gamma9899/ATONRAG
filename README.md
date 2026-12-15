@@ -113,7 +113,23 @@ ATONRAG/
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### 🤖 Option A: Agentic Install (Antigravity · Claude Code · Cursor · Codex)
+
+Paste the prompt below into your AI coding agent to clone, set up dependencies, generate the synthetic NeoVolt corpus, verify all 122 tests, run the batch ingest pipeline, and boot the local web UI automatically:
+
+```text
+Clone https://github.com/gamma9899/ATONRAG.git and set up ATON-RAG locally:
+1. Run `uv sync` and `cp .env.example .env`
+2. Generate the 9-file synthetic NeoVolt corpus via `uv run python eval/fixtures/neovolt/generate_neovolt_fixtures.py`
+3. Verify the installation with `uv run python -m pytest tests/ -v` (confirm `122 passed`)
+4. Run the Dual-Track + Ontology + Data Caveats v2 batch ingest:
+   `uv run python eval/batch_ingest.py --agent-id neovolt --mode v2 --manifest eval/fixtures/neovolt/neovolt_manifest.json --golden-set eval/fixtures/neovolt/neovolt_golden_set.json --pipeline playbooks/neovolt.pipeline.yaml`
+5. Start the FastAPI + SSE server (`uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000`) and report how to access `http://localhost:8000` (with optional `.env` LLM key setup).
+```
+
+### 💻 Option B: Manual CLI Install
+
+#### 1. Install Dependencies
 
 ```bash
 git clone https://github.com/gamma9899/ATONRAG.git
@@ -122,7 +138,9 @@ uv sync
 cp .env.example .env
 ```
 
-### 2. Generate Synthetic Corpus & Run All 122 Tests
+> **Optional High-Fidelity PDF / OCR Parser**: Default installation stays lightweight using stdlib Office XML + `pypdf` (`parse_harness`). If you need layout-aware OCR on scanned PDFs, install `docling` (`uv pip install docling`); `parse_harness/parse_client.py` automatically detects and enables it first.
+
+#### 2. Generate Synthetic Corpus & Run All 122 Tests
 
 ```bash
 # Generate all 9 fragmented NeoVolt fixtures + incomplete golden set
@@ -136,7 +154,7 @@ uv run python -m pytest tests/ -v
 ======================= 122 passed =======================
 ```
 
-### 3. Run Dual-Track + Ontology Batch Ingest CLI
+#### 3. Run Dual-Track + Ontology Batch Ingest CLI
 
 ```bash
 uv run python eval/batch_ingest.py \
@@ -147,7 +165,7 @@ uv run python eval/batch_ingest.py \
   --pipeline playbooks/neovolt.pipeline.yaml
 ```
 
-### 4. Launch Local FastAPI + SSE Web App
+#### 4. Launch Local FastAPI + SSE Web App
 
 ```bash
 uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000 --reload
