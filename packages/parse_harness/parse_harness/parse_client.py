@@ -56,11 +56,12 @@ def parse_pdf_to_dir(
     pages = stats.get("pages", 0)
     size_bytes = stats.get("size_bytes", 0)
 
-    if split_if_large and should_split_pdf(pages, size_bytes, max_pages=max_pages, max_mb=max_mb):
+    split_applied = bool(split_if_large and should_split_pdf(pages, size_bytes, max_pages=max_pages, max_mb=max_mb))
+    if split_applied:
         logger.info("PDF %s exceeds threshold (pages=%d, size=%d bytes); splitting...", pdf.name, pages, size_bytes)
-        blocks = _parse_split_pdf(pdf, out, pages)
+        blocks, backend = _parse_split_pdf_with_backend(pdf, out, pages)
     else:
-        blocks = _parse_single_pdf(pdf)
+        blocks, backend = _parse_single_pdf_with_backend(pdf)
 
     # Write merged artifacts
     jsonl_path = out / "chunks.jsonl"
@@ -83,7 +84,8 @@ def parse_pdf_to_dir(
         "n_blocks": len(blocks),
         "n_grid": n_grid,
         "n_text": n_text,
-        "split_applied": split_if_large and should_split_pdf(pages, size_bytes, max_pages=max_pages, max_mb=max_mb),
+        "split_applied": split_applied,
+        "parser_backend": backend,
     }
     (out / "job.json").write_text(json.dumps(job_info, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -91,32 +93,121 @@ def parse_pdf_to_dir(
 
 
 def _parse_single_pdf(pdf_path: Path) -> list[dict[str, Any]]:
-    """Parse single PDF, trying docling first, falling back to structured pypdf."""
+    """Parse single PDF using 3-tier pluggable backend (docling -> ocr_lite -> pypdf)."""
+    blocks, _ = _parse_single_pdf_with_backend(pdf_path)
+    return blocks
+
+
+def _parse_single_pdf_with_backend(pdf_path: Path) -> tuple[list[dict[str, Any]], str]:
+    """Parse single PDF cleanly: Docling -> Lightweight ocr-lite (pdfplumber+RapidOCR) -> pypdf."""
     try:
         from docling.document_converter import DocumentConverter
+
         converter = DocumentConverter()
         conv_result = converter.convert(str(pdf_path))
-        doc = conv_result.document
-        return _docling_doc_to_blocks(doc)
+        return _docling_doc_to_blocks(conv_result.document), "docling"
     except Exception as e:
-        logger.debug("Docling parser unavailable or failed (%s); using built-in extractor", e)
-        return _fallback_pdf_to_blocks(pdf_path)
+        logger.debug("Docling parser unavailable or failed (%s); trying ocr-lite", e)
+
+    try:
+        return _ocr_lite_pdf_to_blocks(pdf_path), "ocr_lite"
+    except Exception as e:
+        logger.debug("ocr-lite parser unavailable or failed (%s); using pypdf fallback", e)
+
+    return _fallback_pdf_to_blocks(pdf_path), "pypdf_fallback"
 
 
 def _parse_split_pdf(pdf_path: Path, output_dir: Path, total_pages: int) -> list[dict[str, Any]]:
     """Slice PDF, parse each chunk, and merge results (§3.2 Step 5)."""
+    blocks, _ = _parse_split_pdf_with_backend(pdf_path, output_dir, total_pages)
+    return blocks
+
+
+def _parse_split_pdf_with_backend(
+    pdf_path: Path, output_dir: Path, total_pages: int
+) -> tuple[list[dict[str, Any]], str]:
+    """Slice PDF, parse each chunk with pluggable backend, and merge results."""
     ranges = build_split_ranges(total_pages)
     chunk_records: list[list[dict[str, Any]]] = []
+    used_backend = "pypdf_fallback"
     tmp_slices_dir = output_dir / ".slices"
     tmp_slices_dir.mkdir(parents=True, exist_ok=True)
 
     for i, (start_page, end_page) in enumerate(ranges):
         slice_file = tmp_slices_dir / f"chunk_{i:02d}_{start_page}_{end_page}.pdf"
         slice_pdf(pdf_path, start_page, end_page, slice_file)
-        chunk_blocks = _parse_single_pdf(slice_file)
+        chunk_blocks, used_backend = _parse_single_pdf_with_backend(slice_file)
         chunk_records.append(chunk_blocks)
 
-    return merge_split_chunks(chunk_records, ranges)
+    return merge_split_chunks(chunk_records, ranges), used_backend
+
+
+def _run_rapidocr_on_page(pdf_path: Path, page_idx: int) -> list[str]:
+    """Render a scanned PDF page and run CPU RapidOCR when digital text is absent."""
+    import pypdfium2 as pdfium
+    from rapidocr_onnxruntime import RapidOCR
+
+    doc = pdfium.PdfDocument(str(pdf_path))
+    try:
+        page = doc[page_idx]
+        bitmap = page.render(scale=2.0)
+        pil_img = bitmap.to_pil()
+    finally:
+        doc.close()
+
+    engine = RapidOCR()
+    ocr_res, _ = engine(pil_img)
+    if not ocr_res:
+        return []
+    return [str(row[1]).strip() for row in ocr_res if len(row) >= 2 and str(row[1]).strip()]
+
+
+def _ocr_lite_pdf_to_blocks(pdf_path: Path, min_digital_chars: int = 20) -> list[dict[str, Any]]:
+    """Lightweight PDF parser: pdfplumber for digital tables/text + conditional RapidOCR on scanned pages."""
+    import pdfplumber
+
+    blocks: list[dict[str, Any]] = []
+    block_seq = 0
+
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        for page_idx, page in enumerate(pdf.pages):
+            tables = page.extract_tables() or []
+            for raw_tbl in tables:
+                cleaned = [[str(c).strip() if c is not None else "" for c in row] for row in raw_tbl if row]
+                if len(cleaned) >= 2 and any(any(cell for cell in r) for r in cleaned):
+                    headers = cleaned[0]
+                    rows = [
+                        {h: (r[i] if i < len(r) else "") for i, h in enumerate(headers)}
+                        for r in cleaned[1:]
+                    ]
+                    blocks.append({
+                        "id": f"block_{block_seq}",
+                        "type": "grid",
+                        "headers": headers,
+                        "rows": rows,
+                        "page": page_idx,
+                    })
+                    block_seq += 1
+
+            raw_text = (page.extract_text() or "").strip()
+            if len(raw_text) < min_digital_chars:
+                try:
+                    ocr_lines = _run_rapidocr_on_page(pdf_path, page_idx)
+                    if ocr_lines:
+                        raw_text = "\n".join(ocr_lines)
+                except Exception as e:
+                    logger.debug("Conditional RapidOCR skipped on page %d (%s)", page_idx, e)
+
+            for line in (ln.strip() for ln in raw_text.splitlines() if ln.strip()):
+                blocks.append({
+                    "id": f"block_{block_seq}",
+                    "type": "text",
+                    "text": line,
+                    "page": page_idx,
+                })
+                block_seq += 1
+
+    return blocks
 
 
 def _docling_doc_to_blocks(doc: Any) -> list[dict[str, Any]]:

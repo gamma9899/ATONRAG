@@ -139,7 +139,9 @@ uv sync
 cp .env.example .env
 ```
 
-> **선택형 고성능 PDF / OCR 파서**: 기본 설치는 경량화를 위해 내장 Office XML 파서 + `pypdf`(`parse_harness`)만 포함합니다. 스캔 PDF나 고난도 레이아웃 OCR이 필요할 때는 `uv pip install docling`만 추가 설치하면 `parse_harness/parse_client.py`가 자동으로 IBM Docling을 우선 연동합니다.
+> **선택형 경량 OCR / 레이아웃 파서**: 기본 `uv sync`는 무거운 PyTorch 없이 내장 Office XML + `pypdf`만으로 동작합니다.
+> - **경량 CPU 스캔 PDF OCR (추천 · ONNX ~100MB, 상용 안전 라이선스)**: `uv sync --extra ocr-lite` (`pdfplumber` + `rapidocr-onnxruntime` + `pypdfium2`) — 텍스트 레이어가 없는 스캔 페이지에서만 조건부 RapidOCR 실행.
+> - **고난도 레이아웃 + OCR (PyTorch)**: `uv sync --extra docling` — `parse_harness/parse_client.py`가 `docling` → `ocr-lite` → `pypdf` 순으로 자동 연동합니다.
 
 #### 2. 가상 코퍼스 생성 및 전체 테스트 실행 (122개 테스트 100% 통과)
 

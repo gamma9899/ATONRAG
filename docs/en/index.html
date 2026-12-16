@@ -819,7 +819,7 @@
     <section id="install" class="section">
       <div class="sec-kicker">Section 4 · Installation</div>
       <h2 class="sec-title">🚀 Quick Start &amp; Local Setup (Agentic · Manual CLI)</h2>
-      <p class="sec-sub">Let your AI coding agent set everything up via <strong>Agentic Install</strong>, or run the lightweight CLI steps directly. Default parsing uses stdlib Office XML + <code>pypdf</code> (zero bloat); install optional <code>docling</code> if OCR on scanned PDFs is required.</p>
+      <p class="sec-sub">Let your AI coding agent set everything up via <strong>Agentic Install</strong>, or run the lightweight CLI steps directly. Default parsing uses stdlib Office XML + <code>pypdf</code>; add lightweight CPU scanned-PDF OCR anytime via <code>uv sync --extra ocr-lite</code> (RapidOCR ONNX ~100MB).</p>
       <div class="install-grid">
         <div class="install-card agentic">
           <div class="install-head">
@@ -840,7 +840,7 @@
             <h3>💻 Option B · Manual CLI Install</h3>
             <button type="button" class="copy-btn" onclick="copyInstallBlock(this, 'manual-install-code')">📋 Copy CLI</button>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-secondary);">Run directly with Python 3.11+ &amp; <code>uv</code>. (Optional high-fidelity PDF OCR parser: <code>uv pip install docling</code>)</div>
+          <div style="font-size:0.82rem; color:var(--text-secondary);">Run directly with Python 3.11+ &amp; <code>uv</code>. (Optional CPU OCR: <code>uv sync --extra ocr-lite</code>)</div>
           <pre id="manual-install-code" class="install-code">git clone https://github.com/gamma9899/ATONRAG.git && cd ATONRAG
 uv sync && cp .env.example .env
 

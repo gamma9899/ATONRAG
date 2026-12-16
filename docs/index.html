@@ -830,7 +830,7 @@
     <section id="install" class="section">
       <div class="sec-kicker">Section 4 · Installation</div>
       <h2 class="sec-title">🚀 빠른 설치 및 로컬 실행 (에이전틱 · 수동 CLI)</h2>
-      <p class="sec-sub">AI 코딩 에이전트에 한 번에 맡기는 <strong>에이전틱 설치</strong> 또는 일반 터미널 CLI로 직접 실행할 수 있습니다. 기본 설치는 <code>pypdf</code> + 내장 Office XML 파서로 초경량 구성이며, 스캔 PDF OCR이 필요한 경우 <code>docling</code>을 선택 추가합니다.</p>
+      <p class="sec-sub">AI 코딩 에이전트에 한 번에 맡기는 <strong>에이전틱 설치</strong> 또는 일반 터미널 CLI로 직접 실행할 수 있습니다. 기본 설치는 <code>pypdf</code> + 내장 Office XML로 초경량이며, 스캔 PDF OCR만 가볍게 추가할 경우 <code>uv sync --extra ocr-lite</code>(CPU RapidOCR ONNX ~100MB)를 사용합니다.</p>
       <div class="install-grid">
         <div class="install-card agentic">
           <div class="install-head">
@@ -851,7 +851,7 @@
             <h3>💻 방법 B · 일반 CLI 수동 설치</h3>
             <button type="button" class="copy-btn" onclick="copyInstallBlock(this, 'manual-install-code')">📋 명령어 복사</button>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-secondary);">Python 3.11+ &amp; <code>uv</code> 환경에서 터미널로 직접 실행합니다. (선택형 OCR/레이아웃 파서: <code>uv pip install docling</code>)</div>
+          <div style="font-size:0.82rem; color:var(--text-secondary);">Python 3.11+ &amp; <code>uv</code> 환경에서 터미널로 실행 (선택형 CPU 스캔 OCR: <code>uv sync --extra ocr-lite</code>)</div>
           <pre id="manual-install-code" class="install-code">git clone https://github.com/gamma9899/ATONRAG.git && cd ATONRAG
 uv sync && cp .env.example .env
 

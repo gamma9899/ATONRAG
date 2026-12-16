@@ -138,7 +138,9 @@ uv sync
 cp .env.example .env
 ```
 
-> **Optional High-Fidelity PDF / OCR Parser**: Default installation stays lightweight using stdlib Office XML + `pypdf` (`parse_harness`). If you need layout-aware OCR on scanned PDFs, install `docling` (`uv pip install docling`); `parse_harness/parse_client.py` automatically detects and enables it first.
+> **Optional CPU-Fast OCR / Layout Parsers**: Default `uv sync` stays ultra-lightweight using stdlib Office XML + `pypdf` (`parse_harness`).
+> - **Lightweight CPU Scanned-PDF OCR (~100MB ONNX, Apache 2.0/MIT)**: `uv sync --extra ocr-lite` (`pdfplumber` + `rapidocr-onnxruntime` + `pypdfium2`) — triggers RapidOCR only on scanned pages without text layers.
+> - **Full Layout + OCR (PyTorch)**: `uv sync --extra docling` — `parse_harness/parse_client.py` auto-detects `docling` → `ocr-lite` → `pypdf`.
 
 #### 2. Generate Synthetic Corpus & Run All 122 Tests
 
