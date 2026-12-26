@@ -14,15 +14,28 @@
     <!-- Header -->
     <header class="header">
       <div class="header-brand">
-        <div class="brand-badge">ATON-RAG</div>
+        <div class="brand-badge">ATON-RAG v3.1</div>
         <h1>Agentic Tool-Orchestrated Ontology Network</h1>
       </div>
       <div class="header-controls">
-        <label for="agent-select">에이전트 선택:</label>
+        <label for="agent-select">에이전트:</label>
         <select id="agent-select" class="select-input">
-          <option value="neovolt">NeoVolt Ontology + Agentic Analyst (v2)</option>
+          <option value="neovolt">NeoVolt Ontology + Agentic Analyst (v3.1)</option>
+          <option value="v31_showcase">v3.1 Showcase (Policy Clause KG · Multi-Table Join)</option>
           <option value="demo_corp">DemoCorp Financial Analyst (v1)</option>
         </select>
+        <input
+          type="text"
+          id="acl-groups-input"
+          class="acl-input"
+          placeholder="ACL 그룹 (예: finance,exec)"
+          title="입력 시 Authorization: Bearer group:... 헤더로 전달"
+        />
+        <label class="pii-toggle" title="출력 및 트레이스에 한국형 PII 마스킹 적용">
+          <input type="checkbox" id="mask-pii-toggle" />
+          <span>PII 마스킹</span>
+        </label>
+        <button type="button" id="new-session-btn" class="ghost-btn" title="멀티턴 세션 초기화">새 세션</button>
         <div class="status-indicator">
           <span class="status-dot"></span>
           <span id="backend-status">Ready</span>
@@ -36,12 +49,14 @@
       <section class="chat-section">
         <div id="messages-container" class="messages-container">
           <div class="welcome-card">
-            <h2>ATON-RAG 온톨로지 + 에이전틱 인텔리전스</h2>
-            <p>형식 무관 Dual-Track(A 경로 JSON+exp / B 경로 RAG)과 검색 중심 경량 온톨로지, 동적 멀티홉 추론을 결합했습니다.</p>
+            <h2>ATON-RAG v3.1 온톨로지 + 에이전틱 인텔리전스</h2>
+            <p>형식 무관 Dual-Track(A 경로 JSON+exp / B 경로 RAG / 정성 조항 Clause KG), 동적 멀티홉 · <code>sub_queries</code> Map-Reduce, 원문 줄번호 점프, 트레이스 피드백 및 HITL 승인 큐를 지원합니다.</p>
             <div id="quick-prompts" class="quick-prompts">
-              <span class="prompt-chip" data-prompt="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?">NeoVolt v2 복합(Multi-Hop) 질의</span>
-              <span class="prompt-chip" data-prompt="네오볼트 2026년 1분기 확정 매출액은?">NeoVolt v2 확정 매출액 조회</span>
-              <span class="prompt-chip" data-prompt="2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)">DemoCorp v1 전체 실적 요약</span>
+              <span class="prompt-chip" data-agent="neovolt" data-prompt="2026년 1분기 재무성과가 전분기 대비 어떻게 변했고, 특히 수익성 변화의 핵심 원인이 뭐야?">NeoVolt 복합(Multi-Hop) 질의</span>
+              <span class="prompt-chip" data-agent="neovolt" data-prompt="2026년 1분기 매출액을 알려줘. 그리고 청주공장 수율 평균을 알려줘.">복합 분해(sub_queries Map-Reduce)</span>
+              <span class="prompt-chip" data-agent="neovolt" data-prompt="ApexAuto 계약의 UL9540A 인증 지연 페널티 면제 단서조항 각주 원문을 확인해줘">각주 정밀 판독(grounded_read)</span>
+              <span class="prompt-chip" data-agent="v31_showcase" data-prompt="보안사고 발생 시 SOC 보고 기한과 예외 규정은?">보안규정 Clause KG (v3.1)</span>
+              <span class="prompt-chip" data-agent="demo_corp" data-prompt="2099Q9 전체 실적을 요약해줘 (공식 자료 반영 후)">DemoCorp v1 요약</span>
             </div>
           </div>
         </div>
@@ -71,7 +86,7 @@
               type="text"
               id="query-input"
               class="query-input"
-              placeholder="분석할 질문을 입력하세요 (예: 2099Q9 전체 실적을 요약해줘)..."
+              placeholder="분석할 질문을 입력하세요 (예: 2026년 1분기 확정 매출액과 수익성 변화 원인은?)..."
               autocomplete="off"
             />
             <button type="submit" id="send-button" class="send-button">
@@ -85,30 +100,39 @@
         </form>
       </section>
 
-      <!-- Sidebar: Scorecard, V2 Ontology Network & Multi-Hop Inspector -->
+      <!-- Sidebar: QueryFrame/RRF, SVG Ontology KG, Workflow DAG, Scorecard & HITL Governance Inspector -->
       <aside class="audit-sidebar">
         <div class="sidebar-card">
-          <h3>파생어 전개 (Keyword Expansion)</h3>
+          <h3>QueryFrame &amp; 3-Signal RRF</h3>
           <div id="expansion-content" class="expansion-content">
-            <p class="empty-hint">질의 시 핵심 키워드와 온톨로지 파생어가 표시됩니다.</p>
+            <p class="empty-hint">질의 의도 · 파생 개념 · sub_queries · RRF 클러스터 매칭 점수가 표시됩니다.</p>
           </div>
         </div>
         <div class="sidebar-card">
-          <h3>온톨로지 탐색 네트워크 (v2)</h3>
+          <h3>온톨로지 탐색 네트워크 (SVG KG)</h3>
           <div id="ontology-content" class="ontology-content">
-            <p class="empty-hint">탐색된 Concept · A경로(확정/잠정) · B경로 네트워크가 표시됩니다.</p>
+            <p class="empty-hint">탐색된 Concept · A경로 · Clause · B경로 서브그래프가 시각화됩니다.</p>
           </div>
         </div>
         <div class="sidebar-card">
-          <h3>멀티홉 실행 타임라인</h3>
+          <h3>에이전틱 워크플로우 DAG</h3>
           <div id="hops-content" class="hops-content">
-            <p class="empty-hint">동적 툴 노드 Hop 실행 이력이 표시됩니다.</p>
+            <p class="empty-hint">QueryFrame → Hop / Map-Reduce 분기 → CrossCheck &amp; Fidelity 흐름이 표시됩니다.</p>
           </div>
         </div>
         <div class="sidebar-card">
           <h3>품질 검증 스코어카드 (§19.5)</h3>
           <div id="scorecard-content" class="scorecard-content">
             <p class="empty-hint">분석 쿼리가 실행되면 검증 결과와 셀 확정률이 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <h3>HITL 거버넌스 승인 큐</h3>
+            <button type="button" id="governance-refresh-btn" class="mini-btn">새로고침</button>
+          </div>
+          <div id="governance-content" class="governance-content">
+            <p class="empty-hint">승인 대기 중인 하네스 패치 또는 유도 엣지가 표시됩니다.</p>
           </div>
         </div>
         <div class="sidebar-card">
@@ -119,6 +143,18 @@
         </div>
       </aside>
     </main>
+  </div>
+
+  <!-- Source Line-Jump Citation Modal -->
+  <div id="source-modal" class="source-modal hidden" role="dialog" aria-modal="true" aria-labelledby="source-modal-title">
+    <div class="source-modal-card">
+      <div class="source-modal-head">
+        <h3 id="source-modal-title">원문 출처 확인</h3>
+        <button type="button" id="source-modal-close" class="mini-btn">닫기</button>
+      </div>
+      <div id="source-modal-meta" class="source-modal-meta"></div>
+      <div id="source-modal-body" class="source-modal-body"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>

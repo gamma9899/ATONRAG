@@ -1,0 +1,21 @@
+{
+  "agent_id": "join_showcase",
+  "files": [
+    {
+      "local_path": "plant_production.csv",
+      "rel_path": "plant_production.csv",
+      "tags": [
+        "tabular",
+        "production"
+      ]
+    },
+    {
+      "local_path": "plant_capacity.csv",
+      "rel_path": "plant_capacity.csv",
+      "tags": [
+        "tabular",
+        "capacity"
+      ]
+    }
+  ]
+}

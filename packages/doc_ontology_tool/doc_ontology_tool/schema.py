@@ -4,17 +4,28 @@ from __future__ import annotations
 
 from typing import Any, Literal, TypedDict
 
-NodeKind = Literal["concept", "a_fact", "a_table", "b_chunk"]
+NodeKind = Literal["concept", "a_fact", "a_table", "b_chunk", "clause"]
 EdgeRelation = Literal[
     "has_metric",
     "derived_from",
     "caused_by",
+    "part_of",
     "related_to",
     "same_source_doc",
     "supersedes",
     "golden_hint",
+    "defines_rule",
+    "has_exception",
+    "applies_to",
 ]
-EdgeOrigin = Literal["exp", "golden_set", "structural", "playbook"]
+EdgeOrigin = Literal["exp", "golden_set", "structural", "playbook", "induced"]
+
+
+class FactDimensions(TypedDict):
+    entity_scope: str
+    metric_concept: str
+    measure_type: Literal["actual", "target", "guidance", "estimate", "budget"]
+    as_of: str
 
 
 class OntologyNode(TypedDict, total=False):

@@ -479,47 +479,47 @@ def generate_neovolt_fixtures(out_dir: Path | str = "eval/fixtures/neovolt") -> 
         "files": [
             {
                 "rel_path": "reports/2026_1Q_경영실적_최종본_v3.pptx",
-                "local_path": str(pptx_path.resolve()),
+                "local_path": pptx_path.name,
                 "tags": ["authoritative_report", "pptx"],
             },
             {
                 "rel_path": "tables/2026_사업부별_매출집계_임시.xlsx",
-                "local_path": str(xlsx_path.resolve()),
+                "local_path": xlsx_path.name,
                 "tags": ["provisional_sheet", "xlsx"],
             },
             {
                 "rel_path": "reports/202604_배터리원가_이슈보고서.pdf",
-                "local_path": str(pdf_path.resolve()),
+                "local_path": pdf_path.name,
                 "tags": ["cost_issue_report", "pdf"],
             },
             {
                 "rel_path": "reports/202604_배터리원가_분석노트.docx",
-                "local_path": str(docx_path.resolve()),
+                "local_path": docx_path.name,
                 "tags": ["cost_issue_note", "docx"],
             },
             {
                 "rel_path": "tables/2026_월별_생산라인_실적.csv",
-                "local_path": str(csv_path.resolve()),
+                "local_path": csv_path.name,
                 "tags": ["production_table", "csv"],
             },
             {
                 "rel_path": "rdb/2026_생산실적_rdb.sqlite",
-                "local_path": str(sqlite_path.resolve()),
+                "local_path": sqlite_path.name,
                 "tags": ["production_rdb", "sqlite"],
             },
             {
                 "rel_path": "drafts/2026_1Q_경영실적_초안_v1.pptx",
-                "local_path": str(pptx_draft_path.resolve()),
+                "local_path": pptx_draft_path.name,
                 "tags": ["draft_report", "pptx"],
             },
             {
                 "rel_path": "strategy/2026_2Q_경영전략_및_수주전망_회의록.docx",
-                "local_path": str(docx_strategy_path.resolve()),
+                "local_path": docx_strategy_path.name,
                 "tags": ["strategy_note", "docx"],
             },
             {
                 "rel_path": "sales/2026_글로벌_수주파이프라인_트래커.xlsx",
-                "local_path": str(xlsx_orders_path.resolve()),
+                "local_path": xlsx_orders_path.name,
                 "tags": ["order_tracker", "xlsx"],
             },
         ],

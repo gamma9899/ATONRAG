@@ -1,0 +1,13 @@
+agent_id: v31_showcase
+entity: "V31Showcase"
+description: "Synthetic showcase tenant for qualitative policy clause KG, multi-table auto-join, and ACL/PII controls."
+default_year: "2026"
+aliases:
+  보안사고: ["보안 사고", "침해사고", "security incident"]
+  원격근무: ["재택근무", "telework", "remote work"]
+  출하량: ["생산량", "output_mwh"]
+concept_expansions:
+  보안사고: ["SOC", "보안관제센터", "보고 의무", "예외"]
+  원격근무: ["MFA", "VPN", "접속 통제", "예외"]
+  설비 결합: ["plant_production", "plant_capacity", "cap_mwh", "output_mwh"]
+causal_hints: []

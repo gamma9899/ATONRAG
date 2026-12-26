@@ -1,183 +1,189 @@
-**[🇺🇸 English](README.md)** | [🇰🇷 한국어 (Korean)](README.ko.md)
+# ATON-RAG v3.1 — Agentic Tool-Orchestrated Ontology Network RAG
+
+> **Enterprise Unstructured-to-KG Bridge**: Turns mixed reports, tables, footnotes, policy documents, and conflicting drafts into a verified AI-Ready Knowledge Graph (`A-Path` · `B-Path` · `Clause KG` · `C-Path`) and answers complex queries through **`QueryFrame` · 3-Signal RRF Clustering · `sub_queries` Map-Reduce · Deterministic Auto-Join · Source Line-Jump Citations · Harness² L1 + HITL Governance**.
+
+[![Live Demo (EN)](https://img.shields.io/badge/Live%20Demo-English-1a73e8?style=flat-square)](https://gamma9899.github.io/ATONRAG/en/)
+[![Live Demo (KO)](https://img.shields.io/badge/Live%20Demo-한국어-137333?style=flat-square)](https://gamma9899.github.io/ATONRAG/)
+[![Version](https://img.shields.io/badge/Version-ATON--RAG%20v3.1-5e35b1?style=flat-square)](./docs/aton_rag_v3_architecture_spec.md)
+[![Benchmark](https://img.shields.io/badge/neovolt__v3__24-6%2F6%20Gates%20PASS-137333?style=flat-square)](#empirical-benchmark-neovolt_v3_24)
+
+*Read this in [한국어 (README.ko.md)](./README.ko.md).*
+
+> **Positioning**: Rather than competing with warehouse-native semantic layers (Databricks Unity Ontology, NVIDIA Auto Ontology), ATON-RAG acts as the **complementary bridge for unstructured files outside the database** — parsing footnotes, policy exceptions, conflicting drafts, and legacy spreadsheets with deterministic reconciliation against RDB tables.
+>
+> **Safety & Privacy**: 100% synthetic data only (**NeoVolt Battery** 9 core files + **v3.1 Showcase** pack). No proprietary company code, data, or presentation binaries are committed to this repository.
 
 ---
 
-# ATON-RAG (Agentic Tool-Orchestrated Ontology Network RAG)
+## Live FastAPI UI Showcase (Real Captures, 1440×900 HiDPI)
 
-> **Format-Agnostic Dual-Track Ingestion + `exp` & OGDA Data-Caveat Lightweight Ontology + 6-Tool Batch Registry (with Hybrid `FileInspectTool` 2-Tier Escalation)**  
-> *Built on Zero-Core-Pollution invariants, A↔B hallucination cross-verification, deterministic Python math (`derive.OPS`), and ontology-grounded file inspection (`grounded_read` / `fallback_grep`).*
+Captured directly from the live `apps/siga_chat` FastAPI server in headless Chrome — no mockups or synthetic wireframes:
 
-🌐 **Live Interactive Portfolio Demo (Google Research Light Theme)**:  
-- 🇺🇸 **English Demo**: [https://gamma9899.github.io/ATONRAG/en/](https://gamma9899.github.io/ATONRAG/en/)  
-- 🇰🇷 **Korean Demo**: [https://gamma9899.github.io/ATONRAG/](https://gamma9899.github.io/ATONRAG/)  
-📦 **GitHub Repository**: [https://github.com/gamma9899/ATONRAG](https://github.com/gamma9899/ATONRAG)
+![ATON-RAG v3.1 Multi-Hop QueryFrame, 3-Signal RRF & SVG Knowledge Graph](./docs/assets/ui_01_multihop_kg_workflow.png)
+*Multi-hop financial diagnosis with real 3-Signal RRF scores (`A / B / D`), interactive SVG KG subgraph, `TabularQueryTool`, and `grounded_read` provenance.*
+
+| Source Line-Jump Modal (Footnote Audit) | Qualitative Policy Clause KG + PII Masking |
+| :---: | :---: |
+| ![Source Line-Jump Modal](./docs/assets/ui_03_source_linejump_modal.png) | ![Policy Clause KG with PII Masking](./docs/assets/ui_04_policy_clause_kg.png) |
+| *Direct jump into `2026_2Q_경영전략_및_수주전망_회의록.docx` L7–L10 highlighting `[각주 1]` UL9540A & `[각주 2]` KomatsuTech.* | *Zero-number policy cold-start (`CL:4`) with Korean PII masking (`[REDACTED_PHONE]`, `[REDACTED_EMAIL]`, `[REDACTED_CARD]`, `[REDACTED_RRN]`).* |
+
+All 5 live UI captures (including `sub_queries` Map-Reduce DAG and HITL Governance approval queue) are viewable in the **[GitHub Pages Gallery](https://gamma9899.github.io/ATONRAG/en/#workspace)**.
 
 ---
 
-## 📌 Overview
+## Architecture Overview
 
-Enterprise teams rarely store their latest ground-truth numbers in clean SQL warehouses. Authoritative metrics live inside PPTX/PDF/DOCX report tables, outdated provisional numbers linger in Excel drafts, contractual footnotes get stripped by fixed-size vector chunking, and evaluation golden sets are often incomplete or missing source paths.
-
-**ATON-RAG** is a clean-room enterprise **Agentic RAG** framework designed to solve fragmented organizational data without the prohibitive maintenance cost of heavy OWL ontologies or the latency/token explosion of pure filesystem grep agents. Every pipeline is verified end-to-end using 100% synthetic virtual enterprise corpora (**`NeoVolt`** v2.1 and **`DemoCorp`** v1).
-
-### 🔄 2-Stage Batch Ingestion & Auto-Registered Tool Registry
+### 1. 6-Stage Universal Batch Pipeline (Before → AI-Ready)
 
 ```mermaid
 flowchart LR
-    SRC["Raw Document Pool (9 Files)\nReports (pptx, docx, pdf)\nTables (xlsx, csv, SQLite RDB)"] --> ROUTE["(1) Format-Agnostic Router\n+ Read-Only normalized_docs/ Mirror"]
-    ROUTE -->|"Structured (tables, inline metrics, schemas)"| A["(2A) Track A: JSON + exp\n(>50 rows -> APathTableMeta)"]
-    ROUTE -->|"Unstructured (root causes, context)"| B["(2B) Track B: Hybrid RAG\n(BM25 + Vector + source_doc link)"]
-    A --> ONT["(3) 2nd Augmentation: Lightweight Ontology\nexp-driven Edges · 3-Way supersedes · Data Caveats"]
-    B --> ONT
-    A --> TREG["Batch Tool Registry (6 Tools)\nTabularQuery · FileInspectTool · etc."]
-    B --> TREG
+  S0["Stage 0: 8 Universal Formats\nCP949 CSV · JSON/L · HWPX · EML\nSafe ZIP · PPTX Chart XML · XLS"] --> S1["Stage 1: Parse Harness\nPARSER_VERSION=4 · 3-Tier OCR\n(docling -> ocr-lite -> pypdf)"]
+  S1 --> S2["Stage 2: 3-Track Split\nA-Path JSON+exp · B-Path SQLite\nClause KG · C-Path Line Mirror"]
+  S2 --> S3["Stage 3: 4-Axis Ontology\n75 Nodes · 323 Edges · supersedes=5\npart_of=8 · caveat=11"]
+  S3 --> S4["Stage 4: Quality Gate\n0 Garbage · 0 Draft Leak\ngraph_collapse=false · L1 Audit"]
+  S4 --> S5["Stage 5: Auto Tool Registry\n6 Tools + Preflight 6/6"]
 ```
 
-### 🧠 Runtime Query Orchestration (2-Tier Hybrid Escalation)
+### 2. Real-Time Hybrid Agentic Workflow
+
+```mermaid
+flowchart TD
+  Q["User Query + ACL/PII Context"] --> QF["QueryFrame Parser\nIntents · Time Scopes · Derived Concepts"]
+  QF --> RRF["3-Signal RRF Key Matcher\nAlias + BM25 + Dense Vector"]
+  RRF --> ISO["supersedes Quarantine\n& B-Path SQL Isolation"]
+  ISO --> PLAN["Dynamic Planner\nMulti-Hop · sub_queries Map-Reduce\nDeterministic Auto-Join"]
+  PLAN --> TOOLS["Tool Execution (Zero-LLM)\nOntologyExpand · APathFact · BPathRag\nTabularQuery · FileInspect · CrossCheck"]
+  TOOLS --> GATE["Python Math + Locked Table\nFidelity Guard · Abstention Gate\nKorean PII Redaction"]
+  GATE --> ANS["Verified Answer + Line-Jump Citations\n+ TraceStore (Tokens / Cost / Spans)"]
+```
+
+### 3. Tier 2 Harness² L1 Re-Ingest & HITL Governance Loop
 
 ```mermaid
 flowchart LR
-    Q["Complex Multi-Hop Query"] --> EXP["Keyword & Derivative Expansion\n(OntologyExpandTool)"]
-    EXP --> H1["Hop 1 (Fast Path)\nAPathFactTool: Confirmed Metrics · Pitfall Filter"]
-    H1 -->|"Metric divergence / cause / comparison"| H2["Hop 2 (Re-Hop)\nBPathRagTool + TabularQueryTool (Multi-Entity)"]
-    H1 -->|"Footnotes / clauses / unmodeled long-tail"| FI["Deep Path (OGDA Constrained Access)\nFileInspectTool (grounded_read / fallback_grep)"]
-    H2 --> FI
-    FI --> CC["Cross-Check & Derive Node\n(A↔B Gate + derive.OPS Deterministic Math)"]
-    CC --> ANS["Executive Report & Audit Trail\n(Metrics · Causes · Excerpts · Exclusions)"]
+  FB["User Feedback / Trace Miss\n(/feedback · TraceStore)"] --> IMP["RecursiveImprovementAgent\nMulti-Hypothesis Patch Proposal"]
+  IMP --> REP["ContrastiveReplayTool\nIsolated Temp L1 Re-Ingest\n& L1/L3/L4 Diff"]
+  REP --> GOV["GovernanceStore Queue\nstatus: pending_approval"]
+  GOV -->|"POST /governance/proposals/{id}/approve"| PROM["Promote Candidate\nH0 -> H1 (Audit Logged)"]
+  GOV -->|"POST .../reject"| REJ["Reject & Preserve H0"]
 ```
 
 ---
 
-## 💡 Key Engineering Features
+## Empirical Benchmark (`neovolt_v3_24`)
 
-### 1. 🛡️ Zero-Core-Pollution Architecture
-- Core packages under `packages/` contain **zero hardcoded company names, plant names, or domain figures**.
-- Domain lexicons, concept hierarchies, causal hints, and golden sets are injected solely through `playbooks/` and `eval/fixtures/`, strictly enforced by `tests/test_v2_invariants.py`.
+All metrics below are **uninflated** real measurements exported by [`eval/export_pages_bundle.py`](./eval/export_pages_bundle.py) into `docs/data/neovolt_runtime_bundle.json`. Placeholder `1.0` defaults were removed (`None` is reported whenever `measured_count == 0`).
 
-### 2. 🔀 Format-Agnostic Dual-Track Processing & `exp` Metadata (`doc_normalize_tool`)
-- Routes by **element nature** rather than file extension: structured tables and inline metrics go to **Track A (`JSON + exp`)**, while narrative causes and risks go to **Track B (`BM25 + 128-dim Hash/API Vector RAG`)**, linked via shared `source_doc`.
-- Every Track-A fact carries a single-line **`exp`** explanation encoding entity, period, confirmation status, and comparison context to prevent silent period/status collisions.
-- Large tables exceeding 50 rows (`csv` / `sqlite` / `parquet`) are stored as schema metadata (`APathTableMeta`) and queried Read-Only at runtime by `TabularQueryTool`.
+### 6/6 Release Gates (`gates_pass: true`)
 
-### 3. 🕸️ Search-Oriented Lightweight Ontology & OGDA Data Caveats (`doc_ontology_tool`)
-- **2nd Augmentation**: Automatically generates `has_metric`, `derived_from`, `caused_by`, `same_source_doc`, and 3-way conflict `supersedes` edges driven primarily by `exp` (**77 nodes · 457 edges · 12 `supersedes`** on the NeoVolt benchmark). Incomplete Golden Sets (even question-only entries) are safely ingested as optional `golden_hint` weights.
-- **OGDA Data Caveat / Pitfall Notes** *(inspired by [OGDA, arXiv:2611.12114](https://arxiv.org/abs/2611.12114))*: Automatically tags excluded loser nodes (`⚠️ [Pitfall]`) and authoritative winner nodes (`ℹ️ [Verified]`) in `payload["caveat"]` and compiles `superseded_source_docs` so downstream tools never re-read discredited drafts.
-- **Batch Tool Registry (6 Tools)**: Registers `OntologyExpandTool`, `APathFactTool`, `BPathRagTool`, `TabularQueryTool`, `CrossCheckTool`, and `FileInspectTool` directly at ingest time.
+| Gate Metric | Target | Measured (24/24) | Status |
+| :--- | :---: | :---: | :---: |
+| `superseded_contamination_rate` | `== 0.0` | **`0.0`** | PASS |
+| `forbidden_leak_rate` | `== 0.0` | **`0.0`** | PASS |
+| `numeric_exactness` | `>= 0.95` | **`1.0`** | PASS |
+| `abstention_f1` | `>= 0.90` | **`1.0`** | PASS |
+| `primary_hit_rate` | `>= 0.85` | **`1.0`** | PASS |
+| `tool_selection_f1` | `>= 0.80` | **`0.9106`** | PASS |
 
-### 4. 🤖 Dynamic Multi-Hop Workflow & Multi-Entity Deterministic Math (`doc_insight_agent`)
-- `DynamicWorkflowPlanner` evaluates intermediate Hop 1 metrics (e.g., revenue rising +5.2% while operating profit drops -17.1%) and dynamically schedules Re-Hops across narrative chunks and large tables.
-- `TabularQueryTool` supports both single-entity filtering and simultaneous **multi-entity comparison** (`breakdown_by_filter`) across 120 production rows.
-- All arithmetic (`qoq_pct`, `ratio`, `mean`, `diff`) runs deterministically inside Python's `derive.OPS` registry — **zero LLM arithmetic** (`T3` invariant).
+### L1 Ingest & KG/Vector Integrity (`gate_pass: true`)
 
-### 5. 🔍 Ontology-Grounded Hybrid File Inspection (`FileInspectTool`)
-- During batch ingest, read-only normalized markdown mirrors (`<out_dir>/normalized_docs/<source_doc>.md`) preserve `[loc]` markers, line numbers, and contractual footnotes without dumping >50-row tables.
-- **`grounded_read` (Tier 2 Primary)**: Reads **only** ontology-verified non-superseded documents to recover chunking-lost footnotes/clauses (e.g., `UL9540A` June 15 deferral & penalty-waiver clause).
-- **`fallback_grep` (Tier 2 Long-Tail)**: When unmodeled proper nouns (e.g., `KomatsuTech` equipment delivery date or unindexed addendum specs) miss A/B indexes, scans remaining normalized mirrors while automatically excluding `Data Caveat` pitfall drafts — enforced by strict path-traversal and symlink-escape sandboxing (`_safe_resolve`).
+| Audit Metric | NeoVolt Value | Note |
+| :--- | :---: | :--- |
+| `total_nodes` / `total_edges` | **`75` / `323`** | `supersedes=5`, `part_of=8`, `clauses=1`, `caveats=11` |
+| `garbage_fact_count` / `garbage_concept_count` | **`0` / `0`** | `rejected_candidates_count=13` |
+| `b_path_draft_leak_count` / `false_supersedes_count` | **`0` / `0`** | SQL-level draft isolation verified |
+| `source_numeric_recall` | **`0.9565`** | Measured against raw source corpus |
+| `source_section_coverage` | **`1.0`** | Every source section represented |
+| `vector_self_retrieval_recall` | **`1.0`** | Dense self-retrieval sanity check |
+| `embedding_collapse_rate` | **`0.0959`** | Real `LocalHashEmbedder` collision rate |
+| `chunk_boundary_integrity` | **`1.0`** | Zero mid-token/header truncation |
+| `graph_collapse` | **`false`** | `max_node_degree_ratio=0.347` |
+| Automatic Preflight Probes | **`6/6 (1.0)`** | Enabled by default in `batch_ingest.py` |
+
+### v3.1 Showcase Highlights (`v31_showcase` tenant)
+- **8 Universal Formats**: CP949 CSV, JSON, JSONL, HWPX, EML, path-traversal-guarded ZIP (`../evil.txt` blocked), stdlib OOXML PPTX (`chart*.xml` + alt-text generated ephemerally in `tmp_dir`), and legacy TSV `.xls`.
+- **Policy Cold-Start Clause KG**: Zero-number security policy (`정보보안_사고대응_및_원격근무_규정.md`) builds **3 clauses · 11 nodes · 27 edges** and answers with `fallback_used=false`.
+- **Deterministic Auto-Join**: Joins distinct schemas (`plant_production.csv` 60r × `plant_capacity.csv` 60r → `matched_rows=720`) while skipping identical CSV/SQLite mirrors.
+- **Enterprise Security**: Korean PII masking (`phone`, `email`, `card`, `kr_rrn`) and manifest-backed ACL enforcement (`finance_exec → 200`, `guest → 403`).
+- **Harness² HITL Demo**: `H0 → H1 pending_approval → approved` with isolated L1 re-ingest replay (`reingested=true`).
 
 ---
 
-## 🏗️ Repository Layout
+## FastAPI Backend Endpoints (`apps/siga_chat/backend/server.py`)
+
+| Method & Endpoint | Purpose |
+| :--- | :--- |
+| `GET /health` | Liveness probe |
+| `GET /agents` | Registered tenants (`neovolt`, `v31_showcase`, `demo_corp`) |
+| `POST /chat` | Synchronous Q&A returning `query_frame`, `matched_clusters`, `active_clauses`, `sub_query_count`, `abstained`, `fidelity_report` |
+| `POST /chat/stream` | SSE streaming pipeline (`status`, `query_frame`, `keyword_expand`, `ontology_network`, `hop_result`, `token`, `done`) |
+| `GET /ontology/graph` | Ontology graph nodes, edges, and summary counts per `agent_id` |
+| `GET /corpus/source/{source_doc}` | Line-numbered normalized document viewer with manifest ACL `403` guard |
+| `POST /feedback` | Record user rating/error flags onto `TraceStore` traces |
+| `GET /traces/*` | Inspect stored run traces, spans, tokens, cost, and PII redaction counts |
+| `GET /governance/proposals` · `POST /governance/proposals/{id}/{approve\|reject}` | HITL governance queue for Harness² candidate promotion |
+
+---
+
+## Repository Layout
 
 ```text
 ATONRAG/
-├── apps/siga_chat/              # FastAPI backend + SSE ontology/multi-hop trace UI
-├── docs/
-│   ├── en/index.html                      # English Interactive Demo (GitHub Pages /en/)
-│   ├── index.html                         # Korean Interactive Demo (GitHub Pages /)
-│   ├── data/neovolt_runtime_bundle.*      # Exported real NeoVolt batch artifacts
-│   ├── siga_rag_v2_upgrade_plan.md        # Detailed Upgrade Plan (v2 -> v2.1, Korean)
-│   └── siga_rag_architecture_spec.md      # Core Architecture Spec (v1 + v2.1, Korean)
+├── packages/
+│   ├── shared_doc_kit/          # Shared hashing & safe path helpers
+│   ├── doc_normalize_tool/      # PARSER_VERSION=4 universal ingest & Dual-Track router
+│   ├── doc_index_tool/          # SQLite BM25 + pluggable VectorBackend (Linear/HNSW/External)
+│   ├── doc_ontology_tool/       # 4-axis KG, Clause KG, 3-Signal RRF matcher, quality_gate
+│   └── doc_insight_agent/       # v1 invariants (untouched) + agentic/ + harness/ + telemetry/
+├── apps/siga_chat/
+│   ├── agents_registry.py       # demo_corp (v1), neovolt (v3.1), v31_showcase (v3.1)
+│   ├── backend/                 # FastAPI server, LangGraph wiring, security.py (ACL/PII/cost)
+│   └── frontend/                # Live UI (QueryFrame/RRF, SVG KG, DAG, Modal, HITL queue)
 ├── eval/
-│   ├── batch_ingest.py                    # v1 & v2 Dual-Track + Ontology + normalized_docs CLI
-│   ├── export_pages_bundle.py             # Static GitHub Pages runtime bundle exporter
-│   └── fixtures/neovolt/                  # 9 fragmented NeoVolt files (with footnotes, 120-row DB)
-├── packages/                              # Zero-Core-Pollution core packages
-│   ├── doc_insight_agent/                 # v1 6-stage engine + v2/v2.1 `agentic/` orchestrator
-│   ├── doc_ontology_tool/                 # OntologyStore, Data-Caveat builder, keyword expander
-│   ├── doc_normalize_tool/                # Format-agnostic parsers & `dual_track.py`
-│   ├── doc_index_tool/                    # SQLite BM25 + LocalHash/API vector hybrid search
-│   ├── doc_read_tool/                     # Byte-offset context viewer & token budget manager
-│   ├── parse_harness/                     # Split-merge parser harness for large PDFs
-│   └── shared_doc_kit/                    # Path safety & hashing utilities
-├── playbooks/
-│   ├── neovolt.md & neovolt.pipeline.yaml # NeoVolt v2/v2.1 domain config
-│   └── demo_corp.md & demo_corp.pipeline.yaml # DemoCorp v1 reference tenant
-├── tests/                                 # Full 122-test suite (v1 105 + v2/v2.1 17)
-├── README.md                              # English README
-├── README.ko.md                           # Korean README
-├── pyproject.toml
-└── uv.lock
+│   ├── fixtures/neovolt/        # 9 immutable core synthetic enterprise files
+│   ├── fixtures/v31_showcase/   # v3.1 policy, multi-table join, exec memo & Pack A generator
+│   ├── metrics/                 # Uninflated L1~L4 evaluation modules
+│   ├── export_pages_bundle.py   # Exports docs/data/neovolt_runtime_bundle.{json,js}
+│   └── run_recursive_improve.py # CLI for Harness² L1 replay & HITL proposals
+├── playbooks/                   # Declarative YAML/MD specs (demo_corp, neovolt, v31_showcase)
+├── docs/
+│   ├── index.html               # Korean GitHub Pages v3.1
+│   ├── en/index.html            # English GitHub Pages v3.1
+│   ├── js/aton_pages_v31.js     # Shared modular Pages engine (10 scenarios, 12 presets)
+│   ├── assets/ui_01~05.png      # Real FastAPI HiDPI captures
+│   ├── data/                    # Generated runtime bundle
+│   └── aton_rag_v3_architecture_spec.md  # Master v3.1 specification (Sections 1–7)
+└── tests/                       # Comprehensive v1 + P0–P4 + Pages showcase test suites
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 🤖 Option A: Agentic Install (Antigravity · Claude Code · Cursor · Codex)
-
-Paste the prompt below into your AI coding agent to clone, set up dependencies, generate the synthetic NeoVolt corpus, verify all 122 tests, run the batch ingest pipeline, and boot the local web UI automatically:
-
-```text
-Clone https://github.com/gamma9899/ATONRAG.git and set up ATON-RAG locally:
-1. Run `uv sync` and `cp .env.example .env`
-2. Generate the 9-file synthetic NeoVolt corpus via `uv run python eval/fixtures/neovolt/generate_neovolt_fixtures.py`
-3. Verify the installation with `uv run python -m pytest tests/ -v` (confirm `122 passed`)
-4. Run the Dual-Track + Ontology + Data Caveats v2 batch ingest:
-   `uv run python eval/batch_ingest.py --agent-id neovolt --mode v2 --manifest eval/fixtures/neovolt/neovolt_manifest.json --golden-set eval/fixtures/neovolt/neovolt_golden_set.json --pipeline playbooks/neovolt.pipeline.yaml`
-5. Start the FastAPI + SSE server (`uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000`) and report how to access `http://localhost:8000` (with optional `.env` LLM key setup).
-```
-
-### 💻 Option B: Manual CLI Install
-
-#### 1. Install Dependencies
+All workflows run deterministically out-of-the-box (`use_llm=false`) without external API keys.
 
 ```bash
-git clone https://github.com/gamma9899/ATONRAG.git
-cd ATONRAG
-uv sync
-cp .env.example .env
-```
+# 1. Install dependencies (optional ocr-lite for lightweight PDF/image OCR)
+uv sync --extra ocr-lite
 
-> **Optional CPU-Fast OCR / Layout Parsers**: Default `uv sync` stays ultra-lightweight using stdlib Office XML + `pypdf` (`parse_harness`).
-> - **Lightweight CPU Scanned-PDF OCR (~100MB ONNX, Apache 2.0/MIT)**: `uv sync --extra ocr-lite` (`pdfplumber` + `rapidocr-onnxruntime` + `pypdfium2`) — triggers RapidOCR only on scanned pages without text layers.
-> - **Full Layout + OCR (PyTorch)**: `uv sync --extra docling` — `parse_harness/parse_client.py` auto-detects `docling` → `ocr-lite` → `pypdf`.
+# 2. Run the full test suite (all v1 invariants + P0–P4 + v3.1 showcase)
+uv run python -m pytest tests/ -ra
 
-#### 2. Generate Synthetic Corpus & Run All 122 Tests
+# 3. Regenerate the GitHub Pages runtime bundle from live Python pipelines
+uv run python eval/export_pages_bundle.py
 
-```bash
-# Generate all 9 fragmented NeoVolt fixtures + incomplete golden set
-uv run python eval/fixtures/neovolt/generate_neovolt_fixtures.py
-
-# Run full deterministic test suite (including Zero-Core-Pollution & hybrid FileInspectTool tests)
-uv run python -m pytest tests/ -v
-```
-
-```text
-======================= 122 passed =======================
-```
-
-#### 3. Run Dual-Track + Ontology Batch Ingest CLI
-
-```bash
-uv run python eval/batch_ingest.py \
+# 4. Run Harness² recursive improvement with mandatory HITL approval
+uv run python eval/run_recursive_improve.py \
   --agent-id neovolt \
-  --mode v2 \
-  --manifest eval/fixtures/neovolt/neovolt_manifest.json \
-  --golden-set eval/fixtures/neovolt/neovolt_golden_set.json \
-  --pipeline playbooks/neovolt.pipeline.yaml
+  --max-iterations 2 \
+  --require-human-approval
+
+# 5. Launch the live FastAPI UI server (http://127.0.0.1:8000)
+uv run uvicorn apps.siga_chat.backend.server:app --port 8000
 ```
 
-#### 4. Launch Local FastAPI + SSE Web App
-
-```bash
-uv run uvicorn apps.siga_chat.backend.server:app --host 0.0.0.0 --port 8000 --reload
-```
-
-Open `http://localhost:8000`, switch to **NeoVolt (v2)**, and inspect live keyword expansion, ontology subgraphs, `Data Caveat` exclusions, `FileInspectTool` excerpts, and quality scorecards.
-
----
-
-## 📖 Documentation
-
-- [ATON-RAG v2 → v2.1 Upgrade Plan (Korean)](docs/siga_rag_v2_upgrade_plan.md)
-- [Core Architecture & Data Pipeline Specification (Korean)](docs/siga_rag_architecture_spec.md)
+## Documentation Links
+- **Master Spec**: [`docs/aton_rag_v3_architecture_spec.md`](./docs/aton_rag_v3_architecture_spec.md)
+- **Archived v1 Spec**: [`docs/siga_rag_architecture_spec.md`](./docs/siga_rag_architecture_spec.md)
+- **Archived v2 Plan**: [`docs/siga_rag_v2_upgrade_plan.md`](./docs/siga_rag_v2_upgrade_plan.md)
+- **Live Pages**: [English](https://gamma9899.github.io/ATONRAG/en/) · [한국어](https://gamma9899.github.io/ATONRAG/)

@@ -1,5 +1,8 @@
 # ATON-RAG v2 → v2.1 업그레이드 상세 개발 플랜 (구 SIGA-RAG 계승)
 
+> [!IMPORTANT]
+> **Archive Notice**: 본 문서는 v2.1 업그레이드 기록으로 보존됩니다. 최신 **ATON-RAG v3.1** 통합 설계·실측 벤치마크·UI 스펙은 [`docs/aton_rag_v3_architecture_spec.md`](./aton_rag_v3_architecture_spec.md)를 참조하세요.
+
 > **목적**: 현행 v1 코어(슬롯·파이프라인 중심 6노드 고정 그래프)의 강점인 **Zero-Core-Pollution 원칙, 결정론적 연산(`derive.py`), 불변식 테스트(T1/T3/T4)**를 100% 보존하면서, **형식 무관 Dual-Track 1차 가공(A 경로 `JSON+exp` / B 경로 `RAG`) + `normalized_docs/` 미러 → `exp` · OGDA Data Caveats 기반 경량 온톨로지 증강(2차 가공) → 파생어 전개 · 6종 Tool Registry(`FileInspectTool` 포함) 동적 멀티홉 에이전틱 워크플로우**로 업그레이드하기 위한 단계별 실행 설계서입니다.  
 > **대상 가상 도메인**: 100% Clean-room 합성 기업 **`네오볼트(NeoVolt)`** (v1 `DemoCorp` 공존)
 

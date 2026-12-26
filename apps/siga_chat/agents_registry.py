@@ -77,6 +77,20 @@ _REGISTRY: dict[str, AgentInfo] = {
         has_corpus=True,
         engine_version="v2",
     ),
+    "v31_showcase": AgentInfo(
+        agent_id="v31_showcase",
+        label="v3.1 Showcase (Policy Clause KG · Multi-Table Join · ACL/PII)",
+        welcome=(
+            "안녕하세요! ATON-RAG v3.1 쇼케이스 에이전트입니다. "
+            "비수치 보안규정(clause KG), 다중 테이블 자동 조인(plant_production ⋈ plant_capacity), "
+            "ACL/PII 마스킹을 실시간으로 테스트할 수 있습니다."
+        ),
+        playbook_path=REPO_ROOT / "playbooks" / "v31_showcase.md",
+        pipeline_path=REPO_ROOT / "playbooks" / "v31_showcase.pipeline.yaml",
+        manifest_path=REPO_ROOT / "eval" / "fixtures" / "v31_showcase" / "v31_showcase_manifest.json",
+        has_corpus=True,
+        engine_version="v2",
+    ),
 }
 
 

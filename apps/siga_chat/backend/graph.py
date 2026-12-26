@@ -15,10 +15,13 @@ Stages:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+import queue
+import threading
 from pathlib import Path
-from typing import Any, Generator
+from typing import Any, AsyncGenerator, Generator
 
 from doc_insight_agent.config import Budget, Config
 from doc_insight_agent.derive import compute_derived
@@ -109,12 +112,29 @@ def prepare_node(state: SIGAGraphState) -> SIGAGraphState:
         cache_dir = Path(".cache") / "normalize"
         parsed_base = Path(".cache") / "parsed"
 
+        manifest_base = Path(manifest_path).resolve().parent
         for entry in files:
             loc = entry.get("local_path", "")
-            if not loc:
-                continue
-            f_path = Path(loc)
-            if not f_path.exists():
+            rel = entry.get("rel_path", "")
+            f_path: Path | None = None
+            candidates: list[Path] = []
+            if loc:
+                lp = Path(loc)
+                candidates.append(lp)
+                if not lp.is_absolute():
+                    candidates.append(manifest_base / lp)
+                candidates.append(manifest_base / lp.name)
+            if rel:
+                rp = Path(rel)
+                candidates.append(rp)
+                if not rp.is_absolute():
+                    candidates.append(manifest_base / rp)
+                candidates.append(manifest_base / rp.name)
+            for cand in candidates:
+                if cand.exists() and cand.is_file():
+                    f_path = cand
+                    break
+            if f_path is None:
                 continue
 
             tags = entry.get("tags", [])
@@ -354,12 +374,27 @@ def ensure_v2_agent_stores(
     return store, index_db, playbook_cfg, playbook_text
 
 
+def open_agent_trace_store(
+    agent_id: str,
+    cache_root: str | Path = ".cache/v2",
+) -> Any:
+    """Open the persistent TraceStore SQLite DB for a v2 agent."""
+    from doc_insight_agent.telemetry.trace_store import TraceStore
+
+    db_path = Path(cache_root) / agent_id / "traces.sqlite"
+    return TraceStore(db_path)
+
+
 def _run_v2_into_state(
     state: SIGAGraphState,
     *,
     on_event: Any = None,
 ) -> SIGAGraphState:
     from doc_insight_agent.agentic.executor import run_agentic_workflow
+    from doc_insight_agent.harness.registry import HarnessRegistry
+    from doc_insight_agent.telemetry.trace_store import TraceStore
+
+    from apps.siga_chat.backend.session_store import SessionStore
 
     query = str(state.get("query", "")).strip()
     if not query:
@@ -387,8 +422,18 @@ def _run_v2_into_state(
             pass
 
     store, index_db, playbook_cfg, playbook_text = ensure_v2_agent_stores(agent)
-    norm_docs_dir = Path(store.db_path).parent / "normalized_docs"
+    base_dir = Path(store.db_path).parent
+    norm_docs_dir = base_dir / "normalized_docs"
+    session_id = str(state.get("session_id") or "")
+    user_groups = state.get("user_groups")
+
+    trace_store = TraceStore(base_dir / "traces.sqlite")
+    session_store = SessionStore(base_dir / "sessions.sqlite")
+    registry = HarnessRegistry(base_dir / "harness.sqlite")
     try:
+        latest_ingest = trace_store.get_latest_ingest_run(agent_id)
+        session_context = session_store.get_session_context(session_id) if session_id else None
+        active_harness = registry.get_active()
         res = run_agentic_workflow(
             query,
             store,
@@ -400,8 +445,33 @@ def _run_v2_into_state(
             llm_client=llm_client,
             on_event=on_event,
             normalized_docs_dir=norm_docs_dir,
+            trace_store=trace_store,
+            agent_id=agent_id,
+            session_id=session_id,
+            ingest_run_id=(latest_ingest or {}).get("ingest_run_id", ""),
+            harness_version=active_harness["version"],
+            harness_spec=active_harness["spec"],
+            user_groups=user_groups,
+            session_context=session_context,
+            mask_pii_output=bool(state.get("mask_pii", False)),
         )
+        if session_id:
+            excluded_docs = sorted(
+                {str(sf.get("source_doc", "")) for sf in (res.get("superseded_facts") or []) if sf.get("source_doc")}
+            )
+            session_store.append_turn(
+                session_id,
+                agent_id=agent_id,
+                query=query,
+                query_frame=res.get("query_frame"),
+                trace_id=str(res.get("trace_id") or ""),
+                excluded_drafts=excluded_docs,
+                answer_summary=str(res.get("final_answer") or "")[:300],
+            )
     finally:
+        registry.close()
+        session_store.close()
+        trace_store.close()
         store.close()
         index_db.close()
 
@@ -411,20 +481,34 @@ def _run_v2_into_state(
     state["checks"] = res["checks"]
     state["warnings"] = res["warnings"]
     state["stop_reason"] = res["stop_reason"]
+    state["abstained"] = bool(res.get("abstained", False))
     state["hops"] = res["hops"]
+    state["query_frame"] = res.get("query_frame", {})
     state["query_keywords"] = res["query_keywords"]
     state["derived_keywords"] = res["derived_keywords"]
+    state["matched_clusters"] = res.get("matched_clusters", [])
+    state["active_clauses"] = res.get("active_clauses", [])
+    state["sub_query_count"] = int(res.get("sub_query_count", 0) or 0)
+    state["candidate_decisions"] = res.get("candidate_decisions", [])
+    state["fidelity_report"] = res.get("fidelity_report", {})
     state["network_trace"] = res["network_trace"]
     state["superseded_facts"] = res["superseded_facts"]
     state["derived_metrics"] = res["derived_metrics"]
     state["tabular_results"] = res["tabular_results"]
     state["file_inspect_results"] = res.get("file_inspect_results", [])
     state["data_caveats"] = res.get("data_caveats", [])
+    state["trace_id"] = res.get("trace_id", "")
+    state["total_latency_ms"] = res.get("total_latency_ms", 0.0)
+    state["prompt_tokens"] = int(res.get("prompt_tokens", 0) or 0)
+    state["completion_tokens"] = int(res.get("completion_tokens", 0) or 0)
+    state["cost_usd"] = float(res.get("cost_usd", 0.0) or 0.0)
+    state["pii_masked_count"] = int(res.get("pii_masked_count", 0) or 0)
+    state["session_id"] = session_id
     return state
 
 
 class SIGAGraph:
-    """Deterministic LangGraph runner for the 6-stage core loop (v1) + v2 Agentic router."""
+    """Deterministic LangGraph runner for the 6-stage core loop (v1) + v2/v3 Agentic router."""
 
     STAGES = ["prepare", "plan", "extract", "derive", "synthesize", "check"]
 
@@ -454,25 +538,54 @@ class SIGAGraph:
     def stream(
         self, initial_state: dict[str, Any]
     ) -> Generator[tuple[str, dict[str, Any]], None, None]:
-        """Stream execution stage-by-stage for SSE (§6.4 + v2 events)."""
+        """True real-time threaded SSE stream generator (§6.4 + v2/v3 events)."""
         state = SIGAGraphState(initial_state)
 
         if _is_v2_request(state):
-            captured: list[tuple[str, dict[str, Any]]] = []
             yield ("accepted", state)
             yield ("prepare", state)
             yield ("plan", state)
-            state = _run_v2_into_state(state, on_event=lambda ev, data: captured.append((ev, data)))
-            if state.get("stop_early"):
-                yield ("done", state)
+
+            ev_q: queue.Queue[tuple[str, Any]] = queue.Queue()
+            sentinel = object()
+
+            def _worker() -> None:
+                try:
+                    res_state = _run_v2_into_state(
+                        state,
+                        on_event=lambda ev, data: ev_q.put(("v2_event", {"event": ev, "data": data})),
+                    )
+                    ev_q.put(("result", res_state))
+                except Exception as exc:
+                    ev_q.put(("error", exc))
+                finally:
+                    ev_q.put(("sentinel", sentinel))
+
+            thread = threading.Thread(target=_worker, daemon=True)
+            thread.start()
+            final_state = state
+            try:
+                while True:
+                    kind, payload = ev_q.get()
+                    if kind == "sentinel":
+                        break
+                    if kind == "error":
+                        raise payload
+                    if kind == "v2_event":
+                        yield ("v2_event", payload)
+                    elif kind == "result":
+                        final_state = payload
+            finally:
+                thread.join(timeout=5.0)
+
+            if final_state.get("stop_early"):
+                yield ("done", final_state)
                 return
-            for ev_name, ev_data in captured:
-                yield ("v2_event", {"event": ev_name, "data": ev_data})
-            yield ("extract", state)
-            yield ("derive", state)
-            yield ("synthesize", state)
-            yield ("check", state)
-            yield ("done", state)
+            yield ("extract", final_state)
+            yield ("derive", final_state)
+            yield ("synthesize", final_state)
+            yield ("check", final_state)
+            yield ("done", final_state)
             return
 
         # Stage 0: accepted
@@ -492,3 +605,63 @@ class SIGAGraph:
             # Emit next stage label as required by §6.4 Rule 4
             next_stage = self.STAGES[i + 1] if i + 1 < len(self.STAGES) else "done"
             yield (next_stage, state)
+
+    async def astream(
+        self, initial_state: dict[str, Any]
+    ) -> AsyncGenerator[tuple[str, dict[str, Any]], None]:
+        """True asynchronous SSE stream using asyncio.Queue + worker thread (zero event-loop blocking)."""
+        state = SIGAGraphState(initial_state)
+
+        if _is_v2_request(state):
+            yield ("accepted", state)
+            yield ("prepare", state)
+            yield ("plan", state)
+
+            loop = asyncio.get_running_loop()
+            aq: asyncio.Queue[tuple[str, Any]] = asyncio.Queue()
+
+            def _put(item: tuple[str, Any]) -> None:
+                loop.call_soon_threadsafe(aq.put_nowait, item)
+
+            def _worker() -> None:
+                try:
+                    res_state = _run_v2_into_state(
+                        state,
+                        on_event=lambda ev, data: _put(("v2_event", {"event": ev, "data": data})),
+                    )
+                    _put(("result", res_state))
+                except Exception as exc:
+                    _put(("error", exc))
+                finally:
+                    _put(("sentinel", None))
+
+            thread = threading.Thread(target=_worker, daemon=True)
+            thread.start()
+            final_state = state
+            try:
+                while True:
+                    kind, payload = await aq.get()
+                    if kind == "sentinel":
+                        break
+                    if kind == "error":
+                        raise payload
+                    if kind == "v2_event":
+                        yield ("v2_event", payload)
+                    elif kind == "result":
+                        final_state = payload
+            finally:
+                thread.join(timeout=5.0)
+
+            if final_state.get("stop_early"):
+                yield ("done", final_state)
+                return
+            yield ("extract", final_state)
+            yield ("derive", final_state)
+            yield ("synthesize", final_state)
+            yield ("check", final_state)
+            yield ("done", final_state)
+            return
+
+        for item in self.stream(initial_state):
+            yield item
+            await asyncio.sleep(0)

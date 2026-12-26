@@ -198,14 +198,35 @@ def _ocr_lite_pdf_to_blocks(pdf_path: Path, min_digital_chars: int = 20) -> list
                 except Exception as e:
                     logger.debug("Conditional RapidOCR skipped on page %d (%s)", page_idx, e)
 
-            for line in (ln.strip() for ln in raw_text.splitlines() if ln.strip()):
-                blocks.append({
-                    "id": f"block_{block_seq}",
-                    "type": "text",
-                    "text": line,
-                    "page": page_idx,
-                })
-                block_seq += 1
+            para_buf: list[str] = []
+
+            def _flush_para(page_num: int = page_idx) -> None:
+                nonlocal block_seq
+                if not para_buf:
+                    return
+                merged = " ".join(para_buf).strip()
+                if merged:
+                    blocks.append({
+                        "id": f"block_{block_seq}",
+                        "type": "text",
+                        "text": merged,
+                        "page": page_num,
+                    })
+                    block_seq += 1
+                para_buf.clear()
+
+            for raw_ln in raw_text.splitlines():
+                line = raw_ln.strip()
+                if not line:
+                    _flush_para()
+                    continue
+                if re.match(r"^(?:\[각주|※|\[note|footnote)", line, flags=re.IGNORECASE):
+                    _flush_para()
+                    para_buf.append(line)
+                    _flush_para()
+                    continue
+                para_buf.append(line)
+            _flush_para()
 
     return blocks
 

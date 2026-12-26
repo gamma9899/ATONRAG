@@ -1,4 +1,7 @@
 # ATON-RAG 코어 아키텍처 및 데이터 파이프라인 상세 명세서
+> [!IMPORTANT]
+> **Archive Notice**: 본 문서는 v1/v2.1 시점 기록으로 보존됩니다. 최신 **ATON-RAG v3.1** 통합 설계·실측 벤치마크·UI 스펙은 [`docs/aton_rag_v3_architecture_spec.md`](./aton_rag_v3_architecture_spec.md)를 참조하세요.
+
 > **부제: v1 SIGA-RAG (Structured Insight Gated Augmentation) 코어 + v2.1 OGDA 경량 온톨로지 · 에이전틱 하이브리드 확장**  
 > *대형/소형 LLM의 수치 환각(Hallucination)을 원천 차단하고, 청킹 손실·파편화된 기업 문서까지 정밀 탐색하는 엔터프라이즈 문서 인텔리전스 에이전트 시스템*
 

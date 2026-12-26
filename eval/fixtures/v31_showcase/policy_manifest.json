@@ -1,0 +1,14 @@
+{
+  "agent_id": "policy_cold_start",
+  "files": [
+    {
+      "local_path": "정보보안_사고대응_및_원격근무_규정.md",
+      "rel_path": "정보보안_사고대응_및_원격근무_규정.md",
+      "tags": [
+        "policy",
+        "security",
+        "qualitative"
+      ]
+    }
+  ]
+}
