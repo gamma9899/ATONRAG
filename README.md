@@ -187,3 +187,10 @@ uv run uvicorn apps.siga_chat.backend.server:app --port 8000
 - **Archived v1 Spec**: [`docs/siga_rag_architecture_spec.md`](./docs/siga_rag_architecture_spec.md)
 - **Archived v2 Plan**: [`docs/siga_rag_v2_upgrade_plan.md`](./docs/siga_rag_v2_upgrade_plan.md)
 - **Live Pages**: [English](https://gamma9899.github.io/ATONRAG/en/) · [한국어](https://gamma9899.github.io/ATONRAG/)
+
+## Author & Contact
+- **Author**: Daehan Kang
+- **LinkedIn**: https://www.linkedin.com/in/daehan-kang-b1558b1aa/
+- **Email**: [gamma9899@gmail.com](mailto:gamma9899@gmail.com)
+- **GitHub**: https://github.com/gamma9899
+

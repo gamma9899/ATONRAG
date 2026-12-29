@@ -187,3 +187,10 @@ uv run uvicorn apps.siga_chat.backend.server:app --port 8000
 - **보관된 v1 스펙**: [`docs/siga_rag_architecture_spec.md`](./docs/siga_rag_architecture_spec.md)
 - **보관된 v2 업그레이드 플랜**: [`docs/siga_rag_v2_upgrade_plan.md`](./docs/siga_rag_v2_upgrade_plan.md)
 - **라이브 데모**: [한국어](https://gamma9899.github.io/ATONRAG/) · [English](https://gamma9899.github.io/ATONRAG/en/)
+
+## 작성자 및 연락처
+- **작성자**: 강대한
+- **LinkedIn**: https://www.linkedin.com/in/daehan-kang-b1558b1aa/
+- **이메일**: [gamma9899@gmail.com](mailto:gamma9899@gmail.com)
+- **GitHub**: https://github.com/gamma9899
+
